@@ -18,17 +18,22 @@ export type Police = Commun & { famille: string; usage: string; groupe: string; 
 // `apercu` : image affichée (SVG ou PNG). `telechargements` : fichiers proposés.
 export type Logo = Commun & { nom: string; apercu: string; telechargements: string[]; fond: string; note?: string }
 
+// Image utilisable dans les visuels (QR code, illustration...).
+export type Ressource = Commun & { nom: string; fichier: string }
+
 export type Manifeste = {
   versionFormat: number
   volets: Volet[]
   couleurs: Couleur[]
   polices: Police[]
   logos: Logo[]
+  images: Ressource[]
 }
 
 // Chemins des fichiers, relatifs au dossier de la bibliothèque.
 export const cheminPolice = (fichier: string) => `polices/${fichier}`
 export const cheminLogo = (fichier: string) => `logos/${fichier}`
+export const cheminImage = (fichier: string) => `images/${fichier}`
 
 // Fait passer un manifeste d'une version ancienne à la version courante.
 // Il n'existe pour l'instant que la version 1 : une autre version est refusée
@@ -64,7 +69,7 @@ export function valider(m: Manifeste, existe: (chemin: string) => boolean): stri
   }
 
   const hex = /^#[0-9a-f]{6}$/i
-  for (const section of ['volets', 'couleurs', 'polices', 'logos'] as const) {
+  for (const section of ['volets', 'couleurs', 'polices', 'logos', 'images'] as const) {
     if (!Array.isArray(m[section])) {
       erreurs.push(`la section "${section}" manque ou n'est pas une liste`)
       return erreurs
@@ -95,6 +100,10 @@ export function valider(m: Manifeste, existe: (chemin: string) => boolean): stri
       if (!existe(cheminLogo(f))) erreurs.push(`logo "${l.id}" : fichier ${f} introuvable`)
     }
     if (!hex.test(l.fond)) erreurs.push(`logo "${l.id}" : fond "${l.fond}" n'est pas un code #rrggbb`)
+  }
+  for (const i of m.images) {
+    verifierCommun('image', i)
+    if (!existe(cheminImage(i.fichier))) erreurs.push(`image "${i.id}" : fichier ${i.fichier} introuvable`)
   }
   return erreurs
 }

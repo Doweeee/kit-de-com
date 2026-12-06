@@ -111,3 +111,20 @@ label.bouton:hover { background: var(--orange); }
 .creer-modele summary { cursor: pointer; font-weight: 600; margin-bottom: 0.5rem; }
 .message { white-space: pre-line; }
 .ouvrir-projet { margin: 0 0 1rem; }
+.marque-volet { color: #a85400; }
+.taille { display: flex; align-items: center; gap: 0.4rem; font-weight: 400; }
+.taille input { flex: 1; }
+.taille button { padding: 0.25rem 0.5rem; }
+.bibliotheque { width: min(46rem, 92vw); max-height: 80vh; border: 0; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); }
+.bibliotheque::backdrop { background: rgba(0, 0, 0, 0.4); }
+.bibliotheque-entete { display: flex; justify-content: space-between; align-items: center; }
+.bibliotheque-entete h2 { margin: 0; }
+.bibliotheque h3 { font-size: 1rem; margin: 1rem 0 0.5rem; }
+.miniatures { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.miniatures button { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.4rem; font-size: 0.8rem; text-align: center; background: var(--fond); }
+.miniature { height: 5rem; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #e5e1dc; padding: 0.3rem; box-sizing: border-box; }
+.miniature img { max-width: 100%; max-height: 100%; }
+/* Pages empilées : alignées en haut de la zone qui défile (centrées, le haut
+   d'une page longue sortait de la zone sans pouvoir y revenir). */
+.editeur-corps .scene.pages { justify-content: flex-start; align-items: flex-start; }
+.editeur-corps .scene.pages .page { margin: 0 auto; }

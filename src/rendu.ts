@@ -73,22 +73,26 @@ export async function creerObjet(e: Element): Promise<FabricObject> {
 const echelleInitiale = new WeakMap<FabricObject, { echelle: number; largeur: number }>()
 
 // Règle ce que l'on peut faire de l'objet. En mode édition :
-// - un élément `libre` (ajouté dans l'éditeur) se déplace, se redimensionne,
-//   tourne et se supprime ; un texte libre ne s'élargit que par les côtés ;
-// - un texte ou une image `editable` du modèle se sélectionne mais ne bouge pas ;
-// - tout le reste est verrouillé.
+// - un texte `libre` ou `editable` se déplace, tourne et s'élargit par les
+//   côtés (sa taille se règle dans le panneau) ;
+// - une image ou une forme `libre` se déplace, tourne et se redimensionne ;
+//   une image garde ses proportions (poignées des coins seulement) ;
+// - une image `editable` du modèle se sélectionne (pour la remplacer) sans bouger ;
+// - tout le reste est verrouillé. Seuls les éléments libres se suppriment.
 export function configurer(objet: FabricObject, e: Element, edition: boolean) {
   if (e.rotation) objet.set({ angle: e.rotation })
-  const modifiable = edition && !e.libre && 'editable' in e && e.editable === true
-  if (edition && e.libre) {
+  const modifiable = edition && 'editable' in e && e.editable === true
+  const texte = objet instanceof Textbox
+  if (edition && (e.libre || (texte && modifiable))) {
     objet.set({ selectable: true, evented: true })
-    if (objet instanceof Textbox) objet.setControlsVisibility({ tl: false, tr: false, bl: false, br: false, mt: false, mb: false })
+    if (texte) objet.setControlsVisibility({ tl: false, tr: false, bl: false, br: false, mt: false, mb: false })
+    else if (e.type === 'image') objet.setControlsVisibility({ ml: false, mr: false, mt: false, mb: false })
   } else if (modifiable) {
     objet.set({ lockMovementX: true, lockMovementY: true, lockScalingX: true, lockScalingY: true, lockRotation: true, hasControls: false })
   } else {
     objet.set({ selectable: false, evented: false })
   }
-  if (objet instanceof Textbox && !(edition && (e.libre || (modifiable && e.type === 'texte')))) objet.set({ editable: false })
+  if (texte && !(edition && (e.libre || modifiable))) objet.set({ editable: false })
 }
 
 // Dessine une page du template sur le canevas. Renvoie l'élément de chaque objet.

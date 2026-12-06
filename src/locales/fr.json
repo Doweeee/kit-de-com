@@ -1,9 +1,6 @@
 {
   "site.titre": "Kit de com",
   "nav.aPropos": "À propos",
-  "accueil.titre": "Kit de com",
-  "accueil.intro": "Choisissez votre volet pour retrouver ses modèles, ses couleurs, ses polices et ses logos.",
-  "accueil.enConstruction": "Site en construction : de nouveaux modèles arrivent au fil de l'eau.",
   "aPropos.titre": "À propos",
   "aPropos.texte": "Kit de com est un outil libre (licence AGPL-3.0) de Pause IA pour créer des visuels conformes à la charte graphique. Rien n'est envoyé à un serveur : tout se passe dans votre navigateur.",
   "aPropos.code": "Code source",
@@ -31,8 +28,6 @@
   "onglet.modeles": "Modèles",
   "modeles.intro": "Ouvrez un modèle pour modifier ses textes, puis téléchargez-le en PNG, JPEG ou PDF.",
   "modeles.aucun": "Pas encore de modèle pour ce volet.",
-  "editeur.zones": "Textes modifiables",
-  "editeur.aide": "Choisissez un texte ci-dessous ou cliquez dessus dans le visuel (double clic pour écrire directement). Les éléments ajoutés se déplacent et se redimensionnent à la souris.",
   "editeur.taille": "Taille : {valeur} {unite}",
   "editeur.couleur": "Couleur",
   "editeur.telecharger": "Télécharger",
@@ -50,7 +45,6 @@
   "editeur.texte": "Texte",
   "editeur.nouveauTexte": "Votre texte",
   "editeur.image": "Image",
-  "editeur.logo": "Logo",
   "editeur.rectangle": "Rectangle",
   "editeur.rond": "Rond",
   "editeur.texteChamp": "Texte",
@@ -71,5 +65,11 @@
   "editeur.modeleErreurs": "Le modèle ne respecte pas la charte :",
   "editeur.modeleDepot": "Fichier {fichier} téléchargé. Pour le publier, déposez-le dans le dossier public/bibliotheque/templates du dépôt GitHub (voir le README).",
   "projet.ouvrir": "Ouvrir un projet enregistré",
-  "projet.aucun": "Aucun projet ouvert. Choisissez un fichier de projet enregistré depuis l'éditeur."
+  "projet.aucun": "Aucun projet ouvert. Choisissez un fichier de projet enregistré depuis l'éditeur.",
+  "editeur.bibliotheque": "Bibliothèque",
+  "editeur.logos": "Logos",
+  "editeur.images": "Images",
+  "editeur.fermer": "Fermer",
+  "editeur.plusPetit": "Texte plus petit",
+  "editeur.plusGrand": "Texte plus grand"
 }

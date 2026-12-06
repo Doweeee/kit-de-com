@@ -1192,5 +1192,37 @@
       ],
       "note": "Pour les graphistes (Adobe Illustrator)."
     }
+  ],
+  "images": [
+    {
+      "id": "qr-pauseia-campagnes",
+      "nom": "QR code vers pauseia.fr/fr/campagnes",
+      "fichier": "qr-pauseia-campagnes.svg",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "silhouettes-falaise",
+      "nom": "Silhouettes au bord de la falaise",
+      "fichier": "silhouettes-falaise.png",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fleche-courbe",
+      "nom": "Flèche courbe",
+      "fichier": "fleche-courbe.svg",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": []
+    }
   ]
 }

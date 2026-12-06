@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Canvas, Textbox, type FabricObject } from 'fabric'
 import { t } from '../i18n'
-import { cheminLogo, type Manifeste } from '../bibliotheque'
+import { cheminImage, cheminLogo, type Manifeste } from '../bibliotheque'
 import { exporterImage, exporterPdf, telecharger } from '../export'
 import { chargerPolices } from '../polices'
 import { identifiant, lireImage, telechargerJson } from '../projet'
@@ -33,11 +33,16 @@ function remettreEnPage(objet: Textbox, largeur: number) {
   objet.setCoords()
 }
 
+// Largeur voulue de chaque texte : celle du modèle, puis celle choisie à la
+// souris (poignées des côtés).
+const largeurVoulue = new WeakMap<FabricObject, number>()
+const largeurDe = (o: Objet) => largeurVoulue.get(o.objet) ?? o.element.largeur
+
 const TAILLE_HISTORIQUE = 100
 const nouvelId = () => `ajout-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 
-// Éditeur. Les textes et images marqués éditables du modèle se modifient sans
-// bouger ; les éléments ajoutés (texte, image, logo, forme) sont libres.
+// Éditeur. Les textes marqués éditables du modèle se déplacent et se
+// modifient ; les éléments ajoutés (texte, image, logo, forme) sont libres.
 // Couleurs et polices restent celles du volet. Les pages sont empilées.
 export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste: Manifeste; id?: string; document?: Template }) {
   const refScene = useRef<HTMLDivElement>(null)
@@ -84,11 +89,14 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
       c.on('selection:updated', (e) => choisir(e.selected?.[0]))
       c.on('selection:cleared', () => setSelection((s) => (s && objets.current.get(s)?.page === i ? null : s)))
       c.on('mouse:down', () => setPageActive(i))
-      c.on('object:modified', () => memoriser())
+      c.on('object:modified', (e) => {
+        if (e.target instanceof Textbox) largeurVoulue.set(e.target, e.target.width * (e.target.scaleX ?? 1))
+        memoriser()
+      })
       c.on('text:changed', (e) => {
         const o = e.target && objets.current.get(e.target)
         if (o && o.objet instanceof Textbox) {
-          remettreEnPage(o.objet, (o.element as ElementTexte).largeur)
+          remettreEnPage(o.objet, largeurDe(o))
           propagerCopies(o)
         }
         rafraichir()
@@ -209,10 +217,9 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
   function modifierTexte(proprietes: { text?: string; fontSize?: number; fill?: string; fontFamily?: string; fontWeight?: number; textAlign?: string }, immediat = false) {
     if (!actif || !(actif.objet instanceof Textbox)) return
     const { text, ...reste } = proprietes
-    const largeur = actif.objet.width * (actif.objet.scaleX ?? 1)
     if (text !== undefined) remplacerTexte(actif.objet, text)
     actif.objet.set(reste)
-    remettreEnPage(actif.objet, actif.element.libre ? largeur : (actif.element as ElementTexte).largeur)
+    remettreEnPage(actif.objet, largeurDe(actif))
     propagerCopies(actif)
     canvasDe(actif).requestRenderAll()
     rafraichir()
@@ -268,15 +275,6 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
     memoriser()
   }
 
-  function choisir(o: Objet) {
-    for (const c of canevas.current) if (c !== canvasDe(o)) { c.discardActiveObject(); c.requestRenderAll() }
-    canvasDe(o).setActiveObject(o.objet)
-    canvasDe(o).requestRenderAll()
-    canvasDe(o).getElement().scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-    setSelection(o.objet)
-    setPageActive(o.page)
-  }
-
   // ---- Exports et fichiers -----------------------------------------------
   async function exporter(type: 'png' | 'jpeg' | 'pdf') {
     if (!doc) return
@@ -300,17 +298,12 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
 
   // ---- Données pour l'affichage --------------------------------------------
   const volet = manifeste.volets.find((v) => v.id === doc.volet)
-  const couleurs = [...new Map(manifeste.couleurs.filter((c) => c.volets.includes(doc.volet)).map((c) => [c.hex.toLowerCase(), c])).values()]
   const polices = manifeste.polices.filter((p) => p.volets.includes(doc.volet))
   const tousObjets = [...objets.current.values()]
-  const textes = tousObjets.filter((o) => o.element.type === 'texte' && (o.element.editable || o.element.libre))
+  const couleurs = palette(manifeste, doc.volet, tousObjets)
   const { largeur: L, hauteur: H, unite } = doc.format
   const policeParDefaut = (tousObjets.find((o) => o.element.type === 'texte')?.element as ElementTexte | undefined)?.police ?? polices[0].famille
   const graisseParDefaut = (famille: string) => polices.find((p) => p.famille === famille)!.fichiers.find((f) => f.style === 'normal')!.poids
-  const apercu = (o: Objet) => {
-    const texte = o.objet instanceof Textbox ? (o.objet.text ?? '') : ''
-    return texte.length > 40 ? `${texte.slice(0, 40)}...` : texte
-  }
   const h = historique.current
 
   const nouveauTexte = (): ElementTexte => ({
@@ -344,10 +337,7 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
           {t('editeur.image')}
           <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) ajouter(nouvelleImage(await lireImage(f))) }} />
         </label>
-        <select value="" onChange={(e) => { if (e.target.value) ajouter(nouvelleImage(cheminLogo(e.target.value), L * 0.3)) }} aria-label={t('editeur.logo')}>
-          <option value="">{t('editeur.logo')}</option>
-          {manifeste.logos.filter((l) => l.volets.includes(doc.volet)).map((l) => <option key={l.id} value={l.apercu}>{l.nom}</option>)}
-        </select>
+        <Bibliotheque manifeste={manifeste} volet={doc.volet} choisir={(source) => ajouter(nouvelleImage(source, L * 0.3))} />
         <button type="button" onClick={() => ajouter(nouvelleForme(false))}>{t('editeur.rectangle')}</button>
         <button type="button" onClick={() => ajouter(nouvelleForme(true))}>{t('editeur.rond')}</button>
       </div>
@@ -363,16 +353,6 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
         </div>
 
         <aside className="panneau">
-          <h2>{t('editeur.zones')}</h2>
-          <p className="note">{t('editeur.aide')}</p>
-          <ul className="zones">
-            {textes.map((o) => (
-              <li key={o.element.id}>
-                <button type="button" aria-pressed={selection === o.objet} onClick={() => choisir(o)}>{apercu(o)}</button>
-              </li>
-            ))}
-          </ul>
-
           {actif && actif.objet instanceof Textbox && (
             <div className="reglages">
               <label>
@@ -381,17 +361,20 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
               </label>
               <label>
                 {t('editeur.taille', { valeur: String(Math.round(Number(actif.objet.fontSize) * 10) / 10), unite })}
-                <input
+                <span className="taille">
+                  <button type="button" aria-label={t('editeur.plusPetit')} onClick={() => modifierTexte({ fontSize: Number((actif.objet as Textbox).fontSize) / 1.1 }, true)}>A−</button>
+                  <input
                   type="range"
-                  min={(actif.element as ElementTexte).taille * 0.3}
-                  max={(actif.element as ElementTexte).taille * 3}
+                  min={Math.min(Number(actif.objet.fontSize), (actif.element as ElementTexte).taille * 0.3)}
+                  max={Math.max(Number(actif.objet.fontSize), (actif.element as ElementTexte).taille * 3)}
                   step={(actif.element as ElementTexte).taille / 100}
                   value={Number(actif.objet.fontSize)}
                   onChange={(e) => modifierTexte({ fontSize: Number(e.target.value) })}
                 />
+                  <button type="button" aria-label={t('editeur.plusGrand')} onClick={() => modifierTexte({ fontSize: Number((actif.objet as Textbox).fontSize) * 1.1 }, true)}>A+</button>
+                </span>
               </label>
-              {actif.element.libre && (
-                <label>
+              <label>
                   {t('editeur.police')}
                   <select
                     value={`${actif.objet.fontFamily}|${actif.objet.fontWeight}`}
@@ -402,8 +385,6 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
                     )))}
                   </select>
                 </label>
-              )}
-              {actif.element.libre && (
                 <fieldset>
                   <legend>{t('editeur.alignement')}</legend>
                   <div className="actions">
@@ -412,7 +393,6 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
                     ))}
                   </div>
                 </fieldset>
-              )}
               <Pastilles couleurs={couleurs} actuelle={String(actif.objet.fill)} choisir={(hex) => modifierTexte({ fill: hex }, true)} />
             </div>
           )}
@@ -548,3 +528,58 @@ function CreerModele({ lireDocument, manifeste }: { lireDocument: () => Template
   )
 }
 
+
+// Couleurs proposées : la plus foncée et l'orange du volet d'abord, puis
+// celles déjà présentes dans le visuel, puis le blanc. Toutes viennent de la
+// charte du volet.
+function palette(manifeste: Manifeste, volet: string, objets: Objet[]) {
+  // Une couleur présente dans plusieurs groupes garde son premier nom (celui de la charte).
+  const parHex = new Map<string, Manifeste['couleurs'][number]>()
+  for (const c of manifeste.couleurs) if (c.volets.includes(volet) && !parHex.has(c.hex.toLowerCase())) parHex.set(c.hex.toLowerCase(), c)
+  const luminance = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) }
+  const plusSombre = [...parHex.keys()].sort((a, b) => luminance(a) - luminance(b))[0]
+  const utilisees = objets.flatMap(({ objet }) => {
+    const liste: unknown[] = [objet.fill, objet.stroke]
+    if (objet instanceof Textbox) liste.push(...objet.getSelectionStyles(0, (objet.text ?? '').length).map((s) => s.fill))
+    return liste.filter((c): c is string => typeof c === 'string').map((c) => c.toLowerCase())
+  })
+  const voletCouleur = manifeste.volets.find((v) => v.id === volet)?.couleur.toLowerCase() ?? ''
+  return [...new Set([plusSombre, voletCouleur, ...utilisees, '#ffffff'])].filter((h) => parHex.has(h)).map((h) => parHex.get(h)!)
+}
+
+// Mini-bibliothèque : fenêtre avec les logos et images du volet en
+// miniatures ; un clic ajoute l'élément au visuel.
+function Bibliotheque({ manifeste, volet, choisir }: { manifeste: Manifeste; volet: string; choisir: (source: string) => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const base = `${import.meta.env.BASE_URL}bibliotheque/`
+  const sections = [
+    { titre: t('editeur.logos'), elements: manifeste.logos.filter((l) => l.volets.includes(volet) && !l.etiquettes.includes('source')).map((l) => ({ id: l.id, nom: l.nom, source: cheminLogo(l.apercu), fond: l.fond })) },
+    { titre: t('editeur.images'), elements: manifeste.images.filter((i) => i.volets.includes(volet)).map((i) => ({ id: i.id, nom: i.nom, source: cheminImage(i.fichier), fond: '#ffffff' })) },
+  ].filter((s) => s.elements.length)
+  return (
+    <>
+      <button type="button" onClick={() => ref.current?.showModal()}>{t('editeur.bibliotheque')}</button>
+      <dialog ref={ref} className="bibliotheque" onClick={(e) => { if (e.target === ref.current) ref.current.close() }}>
+        <div className="bibliotheque-entete">
+          <h2>{t('editeur.bibliotheque')}</h2>
+          <button type="button" onClick={() => ref.current?.close()} aria-label={t('editeur.fermer')}>×</button>
+        </div>
+        {sections.map((s) => (
+          <section key={s.titre}>
+            <h3>{s.titre}</h3>
+            <ul className="miniatures">
+              {s.elements.map((el) => (
+                <li key={el.id}>
+                  <button type="button" title={el.nom} onClick={() => { choisir(el.source); ref.current?.close() }}>
+                    <span className="miniature" style={{ background: el.fond }}><img src={base + el.source} alt="" /></span>
+                    <span>{el.nom}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </dialog>
+    </>
+  )
+}
