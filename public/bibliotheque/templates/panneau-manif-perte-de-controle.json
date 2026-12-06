@@ -1,0 +1,74 @@
+{
+  "versionFormat": 1,
+  "id": "panneau-manif-perte-de-controle",
+  "titre": "Panneau de manifestation 40 × 60 cm",
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "etiquettes": [
+    "manifestation",
+    "affiche"
+  ],
+  "format": {
+    "largeur": 400,
+    "hauteur": 600,
+    "unite": "mm"
+  },
+  "fond": "#ffffff",
+  "elements": [
+    {
+      "id": "picto",
+      "type": "image",
+      "source": "logos/picto-blanc-et-noir.svg",
+      "x": 88,
+      "y": 18,
+      "largeur": 224
+    },
+    {
+      "id": "titre-noir",
+      "type": "texte",
+      "editable": true,
+      "texte": "NOUS SOMMES\nAU BORD DE LA",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 44,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "interligne": 0.9,
+      "x": 24,
+      "y": 255,
+      "largeur": 352
+    },
+    {
+      "id": "titre-orange",
+      "type": "texte",
+      "editable": true,
+      "texte": "PERTE DE\nCONTRÔLE",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 60,
+      "couleur": "#ff9416",
+      "alignement": "centre",
+      "interligne": 0.9,
+      "x": 24,
+      "y": 346,
+      "largeur": 352
+    },
+    {
+      "id": "barre",
+      "type": "rectangle",
+      "couleur": "#ff9416",
+      "x": 24,
+      "y": 478,
+      "largeur": 352,
+      "hauteur": 14
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 75,
+      "y": 512,
+      "largeur": 250
+    }
+  ]
+}

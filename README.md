@@ -8,7 +8,7 @@ Le cahier des charges est dans [docs/cahier-des-charges.md](docs/cahier-des-char
 
 ## État
 
-Phase 1 en cours. En place : le squelette du site, le déploiement automatique, une page par volet (Pause IA, Fresque des risques de l'IA) avec ses couleurs, ses polices et ses logos, et une page de test technique (`#/test-export`) pour les polices et les exports.
+Phase 1 en cours. En place : le squelette du site, le déploiement automatique, une page par volet (Pause IA, Fresque des risques de l'IA) avec ses modèles, ses couleurs, ses polices et ses logos, et l'éditeur en mode contraint (`#/modele/<id>`) : textes modifiables (texte, taille, couleur de la charte), export PNG, JPEG et PDF.
 
 ## Développer
 
@@ -37,6 +37,18 @@ Pour ajouter une couleur, une police ou un logo : déposer le fichier dans le bo
 La construction vérifie le manifeste : format, ids en double, codes couleur, volets connus, fichiers présents. En cas d'erreur, le site n'est pas publié et le journal de GitHub Actions liste les problèmes.
 
 Les exports Canva des visuels existants sont dans `docs/references-canva/`.
+
+## Modèles (templates)
+
+Un modèle est un fichier `public/bibliotheque/templates/<id>.json`, dont le nom est son `id`. Il suffit de le déposer là : la galerie le découvre à la construction. Son adresse est `#/modele/<id>`.
+
+Contenu, voir `src/template.ts` :
+
+- `versionFormat` (1), `titre`, `volet`, `statut`, `etiquettes` ;
+- `format` : `largeur`, `hauteur` et `unite` (`mm` pour un support imprimé, `px` pour un visuel d'écran). Toutes les positions et tailles du modèle sont dans cette unité ;
+- `fond` et la liste des `elements`, dessinés dans l'ordre : `texte`, `rectangle` ou `image` (`source` : chemin dans la bibliothèque, ou image intégrée en `data:`). Un texte avec `"editable": true` se modifie dans l'éditeur ; tout le reste est verrouillé.
+
+La construction refuse un modèle dont une couleur ou une police n'appartient pas à la charte de son volet, dont une image manque, ou dont la version de format est inconnue.
 
 ## Choix techniques
 

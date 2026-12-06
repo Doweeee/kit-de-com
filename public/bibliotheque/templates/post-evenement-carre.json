@@ -1,0 +1,116 @@
+{
+  "versionFormat": 1,
+  "id": "post-evenement-carre",
+  "titre": "Post d'événement carré (réseaux sociaux)",
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "etiquettes": [
+    "evenement",
+    "reseaux-sociaux"
+  ],
+  "format": {
+    "largeur": 1080,
+    "hauteur": 1080,
+    "unite": "px"
+  },
+  "fond": "#ffffff",
+  "elements": [
+    {
+      "id": "filet",
+      "type": "rectangle",
+      "couleur": "#ff9416",
+      "x": 0,
+      "y": 0,
+      "largeur": 1080,
+      "hauteur": 24
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 72,
+      "y": 84,
+      "largeur": 300
+    },
+    {
+      "id": "surtitre",
+      "type": "texte",
+      "editable": true,
+      "texte": "SEMAINE D'ACTION INTERNATIONALE",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 34,
+      "couleur": "#a85400",
+      "alignement": "gauche",
+      "x": 72,
+      "y": 250,
+      "largeur": 936
+    },
+    {
+      "id": "titre",
+      "type": "texte",
+      "editable": true,
+      "texte": "Venez à la rencontre de votre groupe local",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 84,
+      "couleur": "#000000",
+      "alignement": "gauche",
+      "interligne": 1,
+      "x": 72,
+      "y": 310,
+      "largeur": 936
+    },
+    {
+      "id": "bloc",
+      "type": "rectangle",
+      "couleur": "#ff9416",
+      "x": 72,
+      "y": 630,
+      "largeur": 936,
+      "hauteur": 280
+    },
+    {
+      "id": "date",
+      "type": "texte",
+      "editable": true,
+      "texte": "Vendredi 25 septembre\nDe 11 h 30 à 16 h",
+      "police": "Inter",
+      "graisse": 700,
+      "taille": 46,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 112,
+      "y": 668,
+      "largeur": 856
+    },
+    {
+      "id": "lieu",
+      "type": "texte",
+      "editable": true,
+      "texte": "Place de Jaude, Clermont-Ferrand",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 42,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 112,
+      "y": 800,
+      "largeur": 856
+    },
+    {
+      "id": "site",
+      "type": "texte",
+      "editable": true,
+      "texte": "pauseia.fr",
+      "police": "Inter",
+      "graisse": 600,
+      "taille": 36,
+      "couleur": "#a85400",
+      "alignement": "gauche",
+      "x": 72,
+      "y": 965,
+      "largeur": 936
+    }
+  ]
+}

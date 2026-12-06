@@ -1,0 +1,67 @@
+import { useEffect, useState } from 'react'
+import { StaticCanvas } from 'fabric'
+import liste from 'virtual:liste-templates'
+import { t } from '../i18n'
+import type { Manifeste } from '../bibliotheque'
+import { chargerPolices } from '../polices'
+import { ajuster, chargerTemplate, dessinerTemplate } from '../rendu'
+import type { ResumeTemplate } from '../template'
+
+const TAILLE_VIGNETTE = 260
+
+// Vignette dessinée dans le navigateur à partir du template lui-même : pas
+// d'image d'aperçu à tenir à jour.
+async function vignette(id: string): Promise<string> {
+  const template = await chargerTemplate(id)
+  const canvas = new StaticCanvas(document.createElement('canvas'))
+  await dessinerTemplate(canvas, template, false)
+  ajuster(canvas, template.format, TAILLE_VIGNETTE, TAILLE_VIGNETTE)
+  const url = canvas.toDataURL({ format: 'png', multiplier: 2 })
+  canvas.dispose()
+  return url
+}
+
+const decrireFormat = (f: ResumeTemplate['format']) =>
+  f.unite === 'mm' ? `${f.largeur / 10} × ${f.hauteur / 10} cm` : `${f.largeur} × ${f.hauteur} px`
+
+export function Modeles({ manifeste, volet }: { manifeste: Manifeste; volet: string }) {
+  const modeles = liste.filter((m) => m.volet === volet && m.statut === 'officiel')
+  const [images, setImages] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    let annule = false
+    chargerPolices(manifeste).then(async () => {
+      for (const m of modeles) {
+        const url = await vignette(m.id)
+        if (!annule) setImages((i) => ({ ...i, [m.id]: url }))
+      }
+    })
+    return () => {
+      annule = true
+    }
+    // La liste des modèles ne change qu'avec le volet.
+  }, [manifeste, volet])
+
+  if (!modeles.length) return <p className="note">{t('modeles.aucun')}</p>
+
+  return (
+    <>
+      <p className="note">{t('modeles.intro')}</p>
+      <ul className="grille">
+        {modeles.map((m) => (
+          <li key={m.id} className="carte">
+            <a href={`#/modele/${m.id}`} className="lien-modele">
+              <div className="apercu-modele">
+                {images[m.id] ? <img src={images[m.id]} alt="" /> : <span className="note">{t('chargement.enCours')}</span>}
+              </div>
+              <div className="carte-corps">
+                <h3>{m.titre}</h3>
+                <p className="note">{decrireFormat(m.format)}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}

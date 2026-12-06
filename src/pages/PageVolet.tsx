@@ -2,15 +2,16 @@ import { t } from '../i18n'
 import type { Manifeste, Volet } from '../bibliotheque'
 import { Couleurs } from './Couleurs'
 import { Logos } from './Logos'
+import { Modeles } from './Modeles'
 import { Polices } from './Polices'
 
-const ONGLETS = ['couleurs', 'polices', 'logos'] as const
+const ONGLETS = ['modeles', 'couleurs', 'polices', 'logos'] as const
 type Onglet = (typeof ONGLETS)[number]
 
-// Page d'un volet (Pause IA ou Fresque) : onglets Couleurs, Polices, Logos.
-// #/pause-ia ouvre le premier onglet.
+// Page d'un volet (Pause IA ou Fresque) : onglets Modèles, Couleurs, Polices,
+// Logos. #/pause-ia ouvre le premier onglet.
 export function PageVolet({ manifeste, volet, onglet }: { manifeste: Manifeste; volet: Volet; onglet?: string }) {
-  const actif: Onglet = ONGLETS.includes(onglet as Onglet) ? (onglet as Onglet) : 'couleurs'
+  const actif: Onglet = ONGLETS.includes(onglet as Onglet) ? (onglet as Onglet) : 'modeles'
   const props = { manifeste, volet: volet.id }
 
   return (
@@ -23,6 +24,7 @@ export function PageVolet({ manifeste, volet, onglet }: { manifeste: Manifeste; 
           </a>
         ))}
       </nav>
+      {actif === 'modeles' && <Modeles {...props} />}
       {actif === 'couleurs' && <Couleurs {...props} />}
       {actif === 'polices' && <Polices {...props} />}
       {actif === 'logos' && <Logos {...props} />}

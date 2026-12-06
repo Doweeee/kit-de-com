@@ -5,7 +5,8 @@ import { useManifeste } from './useManifeste'
 import { Accueil } from './pages/Accueil'
 import { APropos } from './pages/APropos'
 import { Chargement } from './pages/Chargement'
-import { TestExport } from './pages/TestExport'
+import { Editeur } from './pages/Editeur'
+import liste from 'virtual:liste-templates'
 import { PageVolet } from './pages/PageVolet'
 
 export function App() {
@@ -20,13 +21,15 @@ export function App() {
   const { manifeste, erreur } = useManifeste()
   const [premier, second] = segments()
   const volet = manifeste?.volets.find((v) => v.id === premier)
+  // Volet mis en avant dans le menu : celui de la page, ou celui du modèle ouvert.
+  const voletActif = premier === 'modele' ? liste.find((m) => m.id === second)?.volet : premier
 
   let page
   if (!manifeste) page = <Chargement erreur={erreur} />
   else if (!premier) page = <Accueil manifeste={manifeste} />
   else if (volet) page = <PageVolet manifeste={manifeste} volet={volet} onglet={second} />
   else if (premier === 'a-propos') page = <APropos />
-  else if (premier === 'test-export') page = <TestExport />
+  else if (premier === 'modele' && second) page = <Editeur key={second} manifeste={manifeste} id={second} />
   else
     page = (
       <main>
@@ -44,7 +47,7 @@ export function App() {
         </a>
         <nav>
           {manifeste?.volets.map((v) => (
-            <a key={v.id} href={`#/${v.id}`} aria-current={premier === v.id ? 'page' : undefined}>
+            <a key={v.id} href={`#/${v.id}`} aria-current={voletActif === v.id ? 'page' : undefined}>
               {v.nom}
             </a>
           ))}
