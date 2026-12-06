@@ -529,7 +529,7 @@ function CreerModele({ lireDocument, manifeste }: { lireDocument: () => Template
 }
 
 
-// Couleurs proposées : la plus foncée et l'orange du volet d'abord, puis
+// Couleurs proposées : le noir (ou l'encre) et l'orange du volet d'abord, puis
 // celles déjà présentes dans le visuel, puis le blanc. Toutes viennent de la
 // charte du volet.
 function palette(manifeste: Manifeste, volet: string, objets: Objet[]) {
@@ -537,7 +537,11 @@ function palette(manifeste: Manifeste, volet: string, objets: Objet[]) {
   const parHex = new Map<string, Manifeste['couleurs'][number]>()
   for (const c of manifeste.couleurs) if (c.volets.includes(volet) && !parHex.has(c.hex.toLowerCase())) parHex.set(c.hex.toLowerCase(), c)
   const luminance = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) }
-  const plusSombre = [...parHex.keys()].sort((a, b) => luminance(a) - luminance(b))[0]
+  // Le noir s'il existe, sinon la couleur la plus sombre du premier groupe (l'encre).
+  const premierGroupe = manifeste.couleurs.find((c) => c.volets.includes(volet))?.groupe
+  const plusSombre = parHex.has('#000000')
+    ? '#000000'
+    : manifeste.couleurs.filter((c) => c.volets.includes(volet) && c.groupe === premierGroupe).map((c) => c.hex.toLowerCase()).sort((a, b) => luminance(a) - luminance(b))[0]
   const utilisees = objets.flatMap(({ objet }) => {
     const liste: unknown[] = [objet.fill, objet.stroke]
     if (objet instanceof Textbox) liste.push(...objet.getSelectionStyles(0, (objet.text ?? '').length).map((s) => s.fill))

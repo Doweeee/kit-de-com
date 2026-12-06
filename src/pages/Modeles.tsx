@@ -7,6 +7,7 @@ import { chargerPolices } from '../polices'
 import { ajuster, chargerTemplate, dessinerPage } from '../rendu'
 import type { ResumeTemplate } from '../template'
 import { OuvrirProjet } from './OuvrirProjet'
+import { PartirDeZero } from './PartirDeZero'
 
 const TAILLE_VIGNETTE = 260
 
@@ -43,12 +44,13 @@ export function Modeles({ manifeste, volet }: { manifeste: Manifeste; volet: str
     // La liste des modèles ne change qu'avec le volet.
   }, [manifeste, volet])
 
-  if (!modeles.length) return <p className="note">{t('modeles.aucun')}</p>
-
   return (
     <>
-      <p className="note">{t('modeles.intro')}</p>
-      <OuvrirProjet manifeste={manifeste} />
+      <div className="actions-modeles">
+        <PartirDeZero volet={volet} />
+        <OuvrirProjet manifeste={manifeste} />
+      </div>
+      <p className="note">{t(modeles.length ? 'modeles.intro' : 'modeles.aucun')}</p>
       <ul className="grille">
         {modeles.map((m) => (
           <li key={m.id} className="carte">

@@ -128,3 +128,9 @@ label.bouton:hover { background: var(--orange); }
    d'une page longue sortait de la zone sans pouvoir y revenir). */
 .editeur-corps .scene.pages { justify-content: flex-start; align-items: flex-start; }
 .editeur-corps .scene.pages .page { margin: 0 auto; }
+.actions-modeles { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; margin: 0 0 1rem; }
+.actions-modeles .ouvrir-projet { margin: 0; }
+button.principal { background: var(--orange); border-color: var(--orange); font-weight: 700; }
+button.principal:hover { background: #ffa945; }
+.formats .miniature { background: var(--fond-doux); }
+.feuille { display: block; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }

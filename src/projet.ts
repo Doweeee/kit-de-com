@@ -21,7 +21,12 @@ export async function ouvrirProjet(fichier: File, manifeste: Manifeste): Promise
   // est vérifiée ici.
   const erreurs = validerTemplate(projet, manifeste, () => true)
   if (erreurs.length) throw new Error(`Ce projet ne respecte pas la charte :\n- ${erreurs.join('\n- ')}`)
-  projetOuvert = { document: projet, numero: (projetOuvert?.numero ?? 0) + 1 }
+  ouvrirDocument(projet)
+}
+
+// Ouvre un document (projet relu ou page vierge) dans l'éditeur, sur #/projet.
+export function ouvrirDocument(document: Template) {
+  projetOuvert = { document, numero: (projetOuvert?.numero ?? 0) + 1 }
   // Déjà sur #/projet : on signale quand même le changement pour réafficher.
   if (window.location.hash === '#/projet') window.dispatchEvent(new HashChangeEvent('hashchange'))
   else window.location.hash = '#/projet'
