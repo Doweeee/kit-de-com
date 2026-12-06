@@ -8,7 +8,7 @@ Le cahier des charges est dans [docs/cahier-des-charges.md](docs/cahier-des-char
 
 ## État
 
-Phase 1 en cours. En place : le squelette du site, le déploiement automatique, une page par volet (Pause IA, Fresque des risques de l'IA) avec ses modèles, ses couleurs, ses polices et ses logos, et l'éditeur en mode contraint (`#/modele/<id>`) : textes modifiables (texte, taille, couleur de la charte), export PNG, JPEG et PDF.
+Phase 1 en cours. En place : le squelette du site, le déploiement automatique, une page par volet (Pause IA, Fresque des risques de l'IA) avec ses modèles, ses couleurs, ses polices et ses logos, et l'éditeur (`#/modele/<id>`) : textes du modèle modifiables (texte, taille, couleur de la charte), ajout de textes, images, logos et formes, annuler et rétablir, zoom, export PNG, JPEG et PDF, enregistrement et réouverture d'un projet (fichier JSON local), création d'un modèle.
 
 ## Développer
 
@@ -48,7 +48,15 @@ Contenu, voir `src/template.ts` :
 - `format` : `largeur`, `hauteur` et `unite` (`mm` pour un support imprimé, `px` pour un visuel d'écran). Toutes les positions et tailles du modèle sont dans cette unité ;
 - `pages` : une ou plusieurs pages (recto, verso...), chacune avec son `fond` et ses `elements`, dessinés dans l'ordre : `texte`, `rectangle` ou `image` (`source` : chemin dans la bibliothèque, ou image intégrée en `data:`). Un texte avec `"editable": true` se modifie dans l'éditeur ; tout le reste est verrouillé.
 - Options d'un texte : `alignement` (`gauche`, `centre`, `droite`, `justifie`), `interligne` (comme en CSS : hauteur de ligne divisée par la taille), `styles` (passages en couleur ou en gras, repérés par position de caractère), `etirement` (lettres élargies ou resserrées), `espacement` (entre les lettres, en millièmes de la taille), `copieDe` (id d'un texte éditable dont il reprend chaque modification, pour plusieurs exemplaires sur une même page).
-- Autres options : `rotation` (degrés) sur tout élément ; pour un rectangle, `contour` (`couleur`, `epaisseur`, `tirets`) et `arrondi`.
+- Autres options : `rotation` (degrés) sur tout élément ; pour un rectangle, `contour` (`couleur`, `epaisseur`, `tirets`) et `arrondi` ; pour une image, `editable` (le visiteur peut la remplacer) ; `libre` (élément ajouté dans l'éditeur, déplaçable et supprimable : n'apparaît que dans les projets).
+
+### Créer un modèle depuis le site (admins)
+
+1. Ouvrir un modèle existant, le modifier et y ajouter des éléments.
+2. En bas du panneau de droite, ouvrir « Créer un modèle à partir de ce visuel », donner un titre et cocher les textes que les visiteurs pourront modifier.
+3. « Télécharger le modèle » produit `<id>.json`.
+4. Sur GitHub, ouvrir le dossier `public/bibliotheque/templates`, « Add file » puis « Upload files », déposer le fichier et valider (« Commit changes »).
+5. Le site se reconstruit tout seul ; le modèle apparaît dans la galerie quelques minutes plus tard. Si un problème est détecté (couleur hors charte...), la construction échoue et l'onglet « Actions » du dépôt l'explique.
 
 Un fichier au format 1 (une seule page, `fond` et `elements` à la racine) est converti automatiquement à la lecture.
 

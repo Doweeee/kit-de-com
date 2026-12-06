@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Canvas, Textbox, type FabricObject } from 'fabric'
 import { t } from '../i18n'
-import type { Manifeste } from '../bibliotheque'
+import { cheminLogo, type Manifeste } from '../bibliotheque'
 import { exporterImage, exporterPdf, telecharger } from '../export'
 import { chargerPolices } from '../polices'
-import { ajuster, chargerTemplate, dessinerPage, taillesExport } from '../rendu'
-import type { ElementTexte, Template } from '../template'
+import { identifiant, lireImage, telechargerJson } from '../projet'
+import { ajuster, chargerTemplate, configurer, creerObjet, dessinerPage, lireElement, taillesExport } from '../rendu'
+import { validerTemplate, type Element, type ElementTexte, type Template } from '../template'
 
-type Texte = { objet: Textbox; element: ElementTexte; canvas: Canvas }
-// Une zone éditable et ses copies liées (`copieDe`), modifiées ensemble.
-type Zone = Texte & { copies: Texte[] }
+// Ce que l'éditeur sait de chaque objet du canevas : son élément d'origine et
+// sa page. L'état courant se relit à tout moment avec `lireElement`.
+type Objet = { objet: FabricObject; element: Element; page: number }
 
 // Remplace le texte en ne touchant qu'à la partie modifiée, pour que les mots
 // mis en valeur (couleur, gras) gardent leur style.
@@ -25,223 +26,525 @@ function remplacerTexte(objet: Textbox, nouveau: string) {
 }
 
 // Fabric élargit un texte quand un mot ne tient pas, sans le réduire ensuite :
-// on repart de la largeur du template, puis on recalcule la mise en page.
-function remettreEnPage({ objet, element }: Texte) {
-  objet.set({ width: element.largeur / (element.etirement ?? 1) })
+// on repart de la largeur voulue, puis on recalcule la mise en page.
+function remettreEnPage(objet: Textbox, largeur: number) {
+  objet.set({ width: largeur / (objet.scaleX ?? 1) })
   objet.initDimensions()
   objet.setCoords()
 }
 
-// Applique les modifications à la zone, puis recopie le résultat (texte,
-// styles, taille, couleur) dans ses copies liées.
-function appliquer(zone: Zone, proprietes: { text?: string; fontSize?: number; fill?: string }) {
-  const { text, ...reste } = proprietes
-  if (text !== undefined) remplacerTexte(zone.objet, text)
-  zone.objet.set(reste)
-  remettreEnPage(zone)
-  for (const copie of zone.copies) {
-    copie.objet.set({
-      text: zone.objet.text,
-      styles: structuredClone(zone.objet.styles),
-      fontSize: zone.objet.fontSize,
-      fill: zone.objet.fill,
-    })
-    remettreEnPage(copie)
-    copie.canvas.requestRenderAll()
-  }
-  zone.canvas.requestRenderAll()
-}
+const TAILLE_HISTORIQUE = 100
+const nouvelId = () => `ajout-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 
-// Éditeur en mode contraint : seuls les textes marqués éditables se
-// modifient (texte, taille, couleur parmi celles du volet). Le reste du
-// template est verrouillé. Les pages sont affichées les unes sous les autres.
-export function Editeur({ manifeste, id }: { manifeste: Manifeste; id: string }) {
+// Éditeur. Les textes et images marqués éditables du modèle se modifient sans
+// bouger ; les éléments ajoutés (texte, image, logo, forme) sont libres.
+// Couleurs et polices restent celles du volet. Les pages sont empilées.
+export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste: Manifeste; id?: string; document?: Template }) {
   const refScene = useRef<HTMLDivElement>(null)
   const refsCanvas = useRef<(HTMLCanvasElement | null)[]>([])
-  const [template, setTemplate] = useState<Template | null>(null)
+  const canevas = useRef<Canvas[]>([])
+  const objets = useRef(new Map<FabricObject, Objet>())
+  const historique = useRef({ pile: [] as string[], index: -1 })
+  const minuterie = useRef<number | undefined>(undefined)
+  const [doc, setDoc] = useState<Template | null>(null)
   const [erreur, setErreur] = useState<string | null>(null)
-  const [canevas, setCanevas] = useState<Canvas[]>([])
-  const [zones, setZones] = useState<Zone[]>([])
-  const [active, setActive] = useState<Zone | null>(null)
-  const [, setVersion] = useState(0)
+  const [pret, setPret] = useState(false)
+  const [selection, setSelection] = useState<FabricObject | null>(null)
+  const [pageActive, setPageActive] = useState(0)
+  const [zoom, setZoom] = useState(1)
   const [occupe, setOccupe] = useState(false)
+  const [, setVersion] = useState(0)
   const rafraichir = () => setVersion((v) => v + 1)
 
+  // ---- Chargement ------------------------------------------------------
   useEffect(() => {
     let annule = false
-    Promise.all([chargerTemplate(id), chargerPolices(manifeste)]).then(
-      ([tpl]) => !annule && setTemplate(tpl),
+    const source = documentOuvert ? Promise.resolve(structuredClone(documentOuvert)) : chargerTemplate(id!)
+    Promise.all([source, chargerPolices(manifeste)]).then(
+      ([d]) => !annule && setDoc(d),
       (e: Error) => !annule && setErreur(e.message),
     )
     return () => {
       annule = true
     }
-  }, [id, manifeste])
+  }, [id, documentOuvert, manifeste])
 
+  // Création des canevas (une fois par document chargé).
   useEffect(() => {
-    if (!template) return
-    const liste = template.pages.map(
-      (_, i) => new Canvas(refsCanvas.current[i]!, { selectionColor: 'transparent', selection: false }),
-    )
-    let annule = false
-    Promise.all(template.pages.map((page, i) => dessinerPage(liste[i], page, true))).then((parPage) => {
-      if (annule) return
-      const largeur = refScene.current!.clientWidth
-      liste.forEach((c) => ajuster(c, template.format, largeur, Math.max(320, window.innerHeight * 0.75)))
-
-      const textes: Texte[] = []
-      parPage.forEach((elements, i) =>
-        elements.forEach((element, objet) => {
-          if (element.type === 'texte' && objet instanceof Textbox) textes.push({ objet, element, canvas: liste[i] })
-        }),
-      )
-      const lesZones: Zone[] = textes
-        .filter((x) => x.element.editable)
-        .map((x) => ({ ...x, copies: textes.filter((c) => c.element.copieDe === x.element.id) }))
-      setZones(lesZones)
-
-      const trouver = (o?: FabricObject) => lesZones.find((z) => z.objet === o) ?? null
-      for (const c of liste) {
-        const selectionner = (o?: FabricObject) => {
-          // Une seule zone active à la fois, toutes pages confondues.
-          for (const autre of liste) if (autre !== c) { autre.discardActiveObject(); autre.requestRenderAll() }
-          setActive(trouver(o))
-        }
-        c.on('selection:created', (e) => selectionner(e.selected?.[0]))
-        c.on('selection:updated', (e) => selectionner(e.selected?.[0]))
-        c.on('selection:cleared', () => setActive((a) => (a?.canvas === c ? null : a)))
-        c.on('text:changed', (e) => {
-          const zone = trouver(e.target)
-          if (zone) appliquer(zone, {})
-          rafraichir()
-        })
+    if (!doc) return
+    const liste = doc.pages.map((_, i) => new Canvas(refsCanvas.current[i]!, { selectionColor: 'transparent', selection: false, preserveObjectStacking: true }))
+    canevas.current = liste
+    liste.forEach((c, i) => {
+      const choisir = (o?: FabricObject) => {
+        for (const autre of liste) if (autre !== c) { autre.discardActiveObject(); autre.requestRenderAll() }
+        setSelection(o ?? null)
+        setPageActive(i)
       }
-      setCanevas(liste)
+      c.on('selection:created', (e) => choisir(e.selected?.[0]))
+      c.on('selection:updated', (e) => choisir(e.selected?.[0]))
+      c.on('selection:cleared', () => setSelection((s) => (s && objets.current.get(s)?.page === i ? null : s)))
+      c.on('mouse:down', () => setPageActive(i))
+      c.on('object:modified', () => memoriser())
+      c.on('text:changed', (e) => {
+        const o = e.target && objets.current.get(e.target)
+        if (o && o.objet instanceof Textbox) {
+          remettreEnPage(o.objet, (o.element as ElementTexte).largeur)
+          propagerCopies(o)
+        }
+        rafraichir()
+        planifierMemoire()
+      })
+    })
+    let annule = false
+    dessinerTout(doc).then(() => {
+      if (annule) return
+      historique.current = { pile: [JSON.stringify(lireDocument())], index: 0 }
+      setPret(true)
     })
     return () => {
       annule = true
       liste.forEach((c) => c.dispose())
     }
-  }, [template])
+  }, [doc])
 
-  if (erreur) return <main><p role="alert">{erreur}</p></main>
-  const volet = manifeste.volets.find((v) => v.id === template?.volet)
-  const couleurs = manifeste.couleurs.filter((c) => c.volets.includes(template?.volet ?? ''))
+  useEffect(() => {
+    if (pret) appliquerZoom()
+  }, [zoom, pret])
 
-  function modifier(proprietes: { text?: string; fontSize?: number; fill?: string }) {
-    if (!active) return
-    appliquer(active, proprietes)
+  // Prévenir avant de quitter la page avec des modifications.
+  useEffect(() => {
+    const avant = (e: BeforeUnloadEvent) => {
+      if (historique.current.index > 0) e.preventDefault()
+    }
+    window.addEventListener('beforeunload', avant)
+    return () => window.removeEventListener('beforeunload', avant)
+  }, [])
+
+  async function dessinerTout(d: Template) {
+    objets.current.clear()
+    await Promise.all(
+      d.pages.map(async (page, i) => {
+        const elements = await dessinerPage(canevas.current[i], page, true)
+        elements.forEach((element, objet) => objets.current.set(objet, { objet, element, page: i }))
+      }),
+    )
+    appliquerZoom()
+  }
+
+  function appliquerZoom() {
+    if (!doc || !refScene.current) return
+    const largeur = refScene.current.clientWidth - 16
+    for (const c of canevas.current) ajuster(c, doc.format, largeur * zoom, Math.max(320, window.innerHeight * 0.75) * zoom)
+  }
+
+  // ---- Document courant et historique ------------------------------------
+  function lireDocument(): Template {
+    return {
+      ...doc!,
+      pages: canevas.current.map((c, i) => ({
+        fond: doc!.pages[i].fond,
+        elements: c.getObjects().flatMap((o) => {
+          const x = objets.current.get(o)
+          return x ? [lireElement(x.objet, x.element)] : []
+        }),
+      })),
+    }
+  }
+
+  function memoriser() {
+    window.clearTimeout(minuterie.current)
+    const h = historique.current
+    const etat = JSON.stringify(lireDocument())
+    if (etat === h.pile[h.index]) return
+    h.pile = [...h.pile.slice(0, h.index + 1), etat].slice(-TAILLE_HISTORIQUE)
+    h.index = h.pile.length - 1
+    rafraichir()
+  }
+  // Pour la saisie et les curseurs : une seule étape quand on s'arrête.
+  function planifierMemoire() {
+    window.clearTimeout(minuterie.current)
+    minuterie.current = window.setTimeout(memoriser, 500)
+  }
+
+  async function revenir(pas: number) {
+    window.clearTimeout(minuterie.current)
+    const h = historique.current
+    const cible = h.index + pas
+    if (cible < 0 || cible >= h.pile.length) return
+    h.index = cible
+    setSelection(null)
+    await dessinerTout(JSON.parse(h.pile[cible]))
     rafraichir()
   }
 
-  function choisir(zone: Zone) {
-    for (const c of canevas) if (c !== zone.canvas) { c.discardActiveObject(); c.requestRenderAll() }
-    zone.canvas.setActiveObject(zone.objet)
-    zone.canvas.requestRenderAll()
-    zone.canvas.getElement().scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-    setActive(zone)
+  // Raccourcis : Ctrl+Z, Ctrl+Y (ou Ctrl+Maj+Z), Suppr pour un élément ajouté.
+  useEffect(() => {
+    const touche = (e: KeyboardEvent) => {
+      const cible = e.target as HTMLElement
+      const saisie = cible.tagName === 'INPUT' || cible.tagName === 'TEXTAREA' || cible.isContentEditable
+      const enEdition = selection instanceof Textbox && selection.isEditing
+      if (saisie || enEdition) return
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); revenir(e.shiftKey ? 1 : -1) }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); revenir(1) }
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && selection) { e.preventDefault(); supprimer() }
+    }
+    window.addEventListener('keydown', touche)
+    return () => window.removeEventListener('keydown', touche)
+  })
+
+  // ---- Modifications -------------------------------------------------------
+  const actif = selection ? objets.current.get(selection) : undefined
+  const canvasDe = (o: Objet) => canevas.current[o.page]
+
+  function propagerCopies(source: Objet) {
+    if (!(source.objet instanceof Textbox)) return
+    for (const copie of objets.current.values()) {
+      if (copie.element.type !== 'texte' || copie.element.copieDe !== source.element.id || !(copie.objet instanceof Textbox)) continue
+      copie.objet.set({ text: source.objet.text, styles: structuredClone(source.objet.styles), fontSize: source.objet.fontSize, fill: source.objet.fill })
+      remettreEnPage(copie.objet, copie.element.largeur)
+      canvasDe(copie).requestRenderAll()
+    }
   }
 
+  function modifierTexte(proprietes: { text?: string; fontSize?: number; fill?: string; fontFamily?: string; fontWeight?: number; textAlign?: string }, immediat = false) {
+    if (!actif || !(actif.objet instanceof Textbox)) return
+    const { text, ...reste } = proprietes
+    const largeur = actif.objet.width * (actif.objet.scaleX ?? 1)
+    if (text !== undefined) remplacerTexte(actif.objet, text)
+    actif.objet.set(reste)
+    remettreEnPage(actif.objet, actif.element.libre ? largeur : (actif.element as ElementTexte).largeur)
+    propagerCopies(actif)
+    canvasDe(actif).requestRenderAll()
+    rafraichir()
+    immediat ? memoriser() : planifierMemoire()
+  }
+
+  function modifierForme(couleur: string) {
+    if (!actif) return
+    actif.objet.set({ fill: couleur })
+    canvasDe(actif).requestRenderAll()
+    memoriser()
+  }
+
+  async function ajouter(element: Element) {
+    const page = pageActive
+    const objet = await creerObjet(element)
+    configurer(objet, element, true)
+    const c = canevas.current[page]
+    c.add(objet)
+    objets.current.set(objet, { objet, element, page })
+    c.setActiveObject(objet)
+    c.requestRenderAll()
+    setSelection(objet)
+    memoriser()
+  }
+
+  function supprimer() {
+    if (!actif?.element.libre) return
+    const c = canvasDe(actif)
+    c.remove(actif.objet)
+    objets.current.delete(actif.objet)
+    c.discardActiveObject()
+    c.requestRenderAll()
+    setSelection(null)
+    memoriser()
+  }
+
+  async function remplacerImage(fichier: File) {
+    if (!actif || actif.element.type !== 'image') return
+    const source = await lireImage(fichier)
+    const element = { ...lireElement(actif.objet, actif.element), source } as Element
+    const objet = await creerObjet(element)
+    configurer(objet, element, true)
+    const c = canvasDe(actif)
+    const index = c.getObjects().indexOf(actif.objet)
+    c.remove(actif.objet)
+    c.insertAt(index, objet)
+    objets.current.delete(actif.objet)
+    objets.current.set(objet, { objet, element, page: actif.page })
+    c.setActiveObject(objet)
+    c.requestRenderAll()
+    setSelection(objet)
+    memoriser()
+  }
+
+  function choisir(o: Objet) {
+    for (const c of canevas.current) if (c !== canvasDe(o)) { c.discardActiveObject(); c.requestRenderAll() }
+    canvasDe(o).setActiveObject(o.objet)
+    canvasDe(o).requestRenderAll()
+    canvasDe(o).getElement().scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    setSelection(o.objet)
+    setPageActive(o.page)
+  }
+
+  // ---- Exports et fichiers -----------------------------------------------
   async function exporter(type: 'png' | 'jpeg' | 'pdf') {
-    if (!canevas.length || !template) return
+    if (!doc) return
     setOccupe(true)
-    const scene = { largeur: template.format.largeur, hauteur: template.format.hauteur }
-    const tailles = taillesExport(template.format)
+    const scene = { largeur: doc.format.largeur, hauteur: doc.format.hauteur }
+    const tailles = taillesExport(doc.format)
     if (type === 'pdf') {
-      telecharger(await exporterPdf(canevas, scene, tailles.pdfPt[0], tailles.pdfPt[1], tailles.pdfPx), `${template.id}.pdf`)
+      telecharger(await exporterPdf(canevas.current, scene, tailles.pdfPt[0], tailles.pdfPt[1], tailles.pdfPx), `${doc.id}.pdf`)
     } else {
-      // Une image par page.
-      for (const [i, c] of canevas.entries()) {
+      for (const [i, c] of canevas.current.entries()) {
         const blob = await exporterImage(c, scene, tailles.imagePx, type === 'png' ? 'image/png' : 'image/jpeg')
-        const suffixe = canevas.length > 1 ? `-page-${i + 1}` : ''
-        telecharger(blob, `${template.id}${suffixe}.${type === 'jpeg' ? 'jpg' : 'png'}`)
+        const suffixe = canevas.current.length > 1 ? `-page-${i + 1}` : ''
+        telecharger(blob, `${doc.id}${suffixe}.${type === 'jpeg' ? 'jpg' : 'png'}`)
       }
     }
     setOccupe(false)
   }
 
-  const apercuTexte = (z: Zone) => {
-    const texte = z.objet.text ?? ''
+  if (erreur) return <main><p role="alert">{erreur}</p></main>
+  if (!doc) return <main><p>{t('chargement.enCours')}</p></main>
+
+  // ---- Données pour l'affichage --------------------------------------------
+  const volet = manifeste.volets.find((v) => v.id === doc.volet)
+  const couleurs = [...new Map(manifeste.couleurs.filter((c) => c.volets.includes(doc.volet)).map((c) => [c.hex.toLowerCase(), c])).values()]
+  const polices = manifeste.polices.filter((p) => p.volets.includes(doc.volet))
+  const tousObjets = [...objets.current.values()]
+  const textes = tousObjets.filter((o) => o.element.type === 'texte' && (o.element.editable || o.element.libre))
+  const { largeur: L, hauteur: H, unite } = doc.format
+  const policeParDefaut = (tousObjets.find((o) => o.element.type === 'texte')?.element as ElementTexte | undefined)?.police ?? polices[0].famille
+  const graisseParDefaut = (famille: string) => polices.find((p) => p.famille === famille)!.fichiers.find((f) => f.style === 'normal')!.poids
+  const apercu = (o: Objet) => {
+    const texte = o.objet instanceof Textbox ? (o.objet.text ?? '') : ''
     return texte.length > 40 ? `${texte.slice(0, 40)}...` : texte
   }
-  const taille = active ? Number(active.objet.fontSize) : 0
-  const unite = template?.format.unite === 'mm' ? 'mm' : 'px'
-  const nbPages = template?.pages.length ?? 0
+  const h = historique.current
+
+  const nouveauTexte = (): ElementTexte => ({
+    id: nouvelId(), type: 'texte', libre: true, texte: t('editeur.nouveauTexte'), police: policeParDefaut, graisse: graisseParDefaut(policeParDefaut),
+    taille: Math.round((L / 18) * 10) / 10, couleur: couleurs.find((c) => c.hex === '#000000')?.hex ?? couleurs[0].hex, alignement: 'gauche',
+    x: L * 0.15, y: H * 0.4, largeur: L * 0.7,
+  })
+  const nouvelleForme = (rond: boolean): Element => {
+    const cote = Math.min(L, H) * 0.3
+    return { id: nouvelId(), type: 'rectangle', libre: true, x: (L - cote) / 2, y: (H - cote) / 2, largeur: cote, hauteur: cote, couleur: couleurs[0].hex, ...(rond && { arrondi: cote / 2 }) }
+  }
+  const nouvelleImage = (source: string, largeur = L * 0.4): Element => ({ id: nouvelId(), type: 'image', libre: true, source, x: (L - largeur) / 2, y: H * 0.3, largeur })
 
   return (
     <main className="editeur">
       <p className="fil">
-        {volet && <a href={`#/${volet.id}`}>{volet.nom}</a>} / {template?.titre ?? t('chargement.enCours')}
+        {volet && <a href={`#/${volet.id}`}>{volet.nom}</a>} / {doc.titre}
       </p>
+
+      <div className="barre-outils" role="toolbar" aria-label={t('editeur.outils')}>
+        <button type="button" onClick={() => revenir(-1)} disabled={h.index <= 0} title="Ctrl+Z">{t('editeur.annuler')}</button>
+        <button type="button" onClick={() => revenir(1)} disabled={h.index >= h.pile.length - 1} title="Ctrl+Y">{t('editeur.retablir')}</button>
+        <span className="separateur" />
+        <button type="button" onClick={() => setZoom((z) => Math.max(0.5, z / 1.25))} aria-label={t('editeur.zoomMoins')}>−</button>
+        <button type="button" onClick={() => setZoom(1)}>{Math.round(zoom * 100)} %</button>
+        <button type="button" onClick={() => setZoom((z) => Math.min(4, z * 1.25))} aria-label={t('editeur.zoomPlus')}>+</button>
+        <span className="separateur" />
+        <span className="note">{t('editeur.ajouter')}{doc.pages.length > 1 && ` (${t('editeur.surPage', { numero: String(pageActive + 1) })})`}</span>
+        <button type="button" onClick={() => ajouter(nouveauTexte())}>{t('editeur.texte')}</button>
+        <label className="bouton">
+          {t('editeur.image')}
+          <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) ajouter(nouvelleImage(await lireImage(f))) }} />
+        </label>
+        <select value="" onChange={(e) => { if (e.target.value) ajouter(nouvelleImage(cheminLogo(e.target.value), L * 0.3)) }} aria-label={t('editeur.logo')}>
+          <option value="">{t('editeur.logo')}</option>
+          {manifeste.logos.filter((l) => l.volets.includes(doc.volet)).map((l) => <option key={l.id} value={l.apercu}>{l.nom}</option>)}
+        </select>
+        <button type="button" onClick={() => ajouter(nouvelleForme(false))}>{t('editeur.rectangle')}</button>
+        <button type="button" onClick={() => ajouter(nouvelleForme(true))}>{t('editeur.rond')}</button>
+      </div>
+
       <div className="editeur-corps">
         <div className="scene pages" ref={refScene}>
-          {template?.pages.map((_, i) => (
-            <figure key={i} className="page">
+          {doc.pages.map((_, i) => (
+            <figure key={i} className={`page${i === pageActive && doc.pages.length > 1 ? ' page-active' : ''}`}>
               <canvas ref={(el) => { refsCanvas.current[i] = el }} />
-              {nbPages > 1 && <figcaption className="note">{t('editeur.page', { numero: String(i + 1), total: String(nbPages) })}</figcaption>}
+              {doc.pages.length > 1 && <figcaption className="note">{t('editeur.page', { numero: String(i + 1), total: String(doc.pages.length) })}</figcaption>}
             </figure>
           ))}
         </div>
+
         <aside className="panneau">
           <h2>{t('editeur.zones')}</h2>
           <p className="note">{t('editeur.aide')}</p>
           <ul className="zones">
-            {zones.map((z) => (
-              <li key={z.element.id}>
-                <button type="button" aria-pressed={active === z} onClick={() => choisir(z)}>
-                  {apercuTexte(z)}
-                </button>
+            {textes.map((o) => (
+              <li key={o.element.id}>
+                <button type="button" aria-pressed={selection === o.objet} onClick={() => choisir(o)}>{apercu(o)}</button>
               </li>
             ))}
           </ul>
 
-          {active && (
+          {actif && actif.objet instanceof Textbox && (
             <div className="reglages">
               <label>
-                {t('editeur.texte')}
-                <textarea rows={4} value={active.objet.text} onChange={(e) => modifier({ text: e.target.value })} />
+                {t('editeur.texteChamp')}
+                <textarea rows={4} value={actif.objet.text} onChange={(e) => modifierTexte({ text: e.target.value })} />
               </label>
               <label>
-                {t('editeur.taille', { valeur: String(Math.round(taille * 10) / 10), unite })}
+                {t('editeur.taille', { valeur: String(Math.round(Number(actif.objet.fontSize) * 10) / 10), unite })}
                 <input
                   type="range"
-                  min={active.element.taille * 0.3}
-                  max={active.element.taille * 2}
-                  step={active.element.taille / 100}
-                  value={taille}
-                  onChange={(e) => modifier({ fontSize: Number(e.target.value) })}
+                  min={(actif.element as ElementTexte).taille * 0.3}
+                  max={(actif.element as ElementTexte).taille * 3}
+                  step={(actif.element as ElementTexte).taille / 100}
+                  value={Number(actif.objet.fontSize)}
+                  onChange={(e) => modifierTexte({ fontSize: Number(e.target.value) })}
                 />
               </label>
-              <fieldset>
-                <legend>{t('editeur.couleur')}</legend>
-                <div className="pastilles">
-                  {couleurs.map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      className="pastille-couleur"
-                      style={{ background: c.hex }}
-                      title={`${c.nom} ${c.hex}`}
-                      aria-label={`${c.nom} ${c.hex}`}
-                      aria-pressed={String(active.objet.fill).toLowerCase() === c.hex.toLowerCase()}
-                      onClick={() => modifier({ fill: c.hex })}
-                    />
-                  ))}
-                </div>
-              </fieldset>
+              {actif.element.libre && (
+                <label>
+                  {t('editeur.police')}
+                  <select
+                    value={`${actif.objet.fontFamily}|${actif.objet.fontWeight}`}
+                    onChange={(e) => { const [famille, poids] = e.target.value.split('|'); modifierTexte({ fontFamily: famille, fontWeight: Number(poids) }, true) }}
+                  >
+                    {polices.flatMap((p) => p.fichiers.filter((f) => f.style === 'normal').map((f) => (
+                      <option key={`${p.id}${f.poids}`} value={`${p.famille}|${f.poids}`}>{p.famille} {f.poids}</option>
+                    )))}
+                  </select>
+                </label>
+              )}
+              {actif.element.libre && (
+                <fieldset>
+                  <legend>{t('editeur.alignement')}</legend>
+                  <div className="actions">
+                    {(['left', 'center', 'right'] as const).map((a) => (
+                      <button key={a} type="button" aria-pressed={actif.objet.get('textAlign') === a} onClick={() => modifierTexte({ textAlign: a }, true)}>{t(`editeur.aligner.${a}`)}</button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              <Pastilles couleurs={couleurs} actuelle={String(actif.objet.fill)} choisir={(hex) => modifierTexte({ fill: hex }, true)} />
             </div>
+          )}
+
+          {actif && actif.element.type === 'rectangle' && actif.element.libre && (
+            <div className="reglages">
+              <Pastilles couleurs={couleurs} actuelle={String(actif.objet.fill)} choisir={modifierForme} />
+            </div>
+          )}
+
+          {actif && actif.element.type === 'image' && (actif.element.editable || actif.element.libre) && (
+            <div className="reglages">
+              <label className="bouton">
+                {t('editeur.remplacerImage')}
+                <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) remplacerImage(f) }} />
+              </label>
+            </div>
+          )}
+
+          {actif?.element.libre && (
+            <p className="actions">
+              <button type="button" onClick={supprimer}>{t('editeur.supprimer')}</button>
+            </p>
           )}
 
           <h2>{t('editeur.telecharger')}</h2>
           <p className="actions">
-            <button type="button" disabled={!canevas.length || occupe} onClick={() => exporter('png')}>PNG</button>
-            <button type="button" disabled={!canevas.length || occupe} onClick={() => exporter('jpeg')}>JPEG</button>
-            <button type="button" disabled={!canevas.length || occupe} onClick={() => exporter('pdf')}>PDF</button>
+            <button type="button" disabled={!pret || occupe} onClick={() => exporter('png')}>PNG</button>
+            <button type="button" disabled={!pret || occupe} onClick={() => exporter('jpeg')}>JPEG</button>
+            <button type="button" disabled={!pret || occupe} onClick={() => exporter('pdf')}>PDF</button>
           </p>
-          {nbPages > 1 && <p className="note">{t('editeur.exportPages')}</p>}
+          {doc.pages.length > 1 && <p className="note">{t('editeur.exportPages')}</p>}
           {occupe && <p className="note" aria-live="polite">{t('editeur.exportEnCours')}</p>}
+
+          <h2>{t('editeur.projet')}</h2>
+          <p className="note">{t('editeur.projetAide')}</p>
+          <p className="actions">
+            <button type="button" disabled={!pret} onClick={() => telechargerJson(lireDocument(), `${doc.id}-projet.json`)}>{t('editeur.enregistrer')}</button>
+          </p>
+
+          {pret && <CreerModele lireDocument={lireDocument} manifeste={manifeste} />}
         </aside>
       </div>
     </main>
   )
 }
+
+function Pastilles({ couleurs, actuelle, choisir }: { couleurs: Manifeste['couleurs']; actuelle: string; choisir: (hex: string) => void }) {
+  return (
+    <fieldset>
+      <legend>{t('editeur.couleur')}</legend>
+      <div className="pastilles">
+        {couleurs.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            className="pastille-couleur"
+            style={{ background: c.hex }}
+            title={`${c.nom} ${c.hex}`}
+            aria-label={`${c.nom} ${c.hex}`}
+            aria-pressed={actuelle.toLowerCase() === c.hex.toLowerCase()}
+            onClick={() => choisir(c.hex)}
+          />
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+// « Enregistrer comme modèle » : l'admin choisit un titre et les textes que
+// le visiteur pourra modifier, puis télécharge le fichier à déposer dans
+// public/bibliotheque/templates/ du dépôt.
+function CreerModele({ lireDocument, manifeste }: { lireDocument: () => Template; manifeste: Manifeste }) {
+  const [ouvert, setOuvert] = useState(false)
+  const [titre, setTitre] = useState('')
+  const [modifiables, setModifiables] = useState<Record<string, boolean>>({})
+  const [message, setMessage] = useState('')
+
+  const doc = ouvert ? lireDocument() : null
+  const textes = doc?.pages.flatMap((p) => p.elements).filter((e): e is ElementTexte => e.type === 'texte' && !e.copieDe) ?? []
+  const estModifiable = (e: ElementTexte) => modifiables[e.id] ?? (e.editable === true || e.libre === true)
+
+  function telechargerModele() {
+    const d = lireDocument()
+    const id = identifiant(titre)
+    // Dans un modèle, rien n'est libre : seuls les textes cochés et les images
+    // déjà remplaçables restent modifiables.
+    const modele: Template = {
+      ...d,
+      versionFormat: 2,
+      id,
+      titre: titre.trim(),
+      statut: 'officiel',
+      pages: d.pages.map((p) => ({
+        ...p,
+        elements: p.elements.map((e) => {
+          const { libre, ...reste } = e
+          if (reste.type === 'texte' && !reste.copieDe) return { ...reste, editable: estModifiable(e as ElementTexte) || undefined }
+          if (reste.type === 'image') return { ...reste, editable: (e.type === 'image' && e.editable) || undefined }
+          return libre === undefined ? e : reste
+        }),
+      })),
+    }
+    const erreurs = validerTemplate(modele, manifeste, () => true)
+    if (erreurs.length) return setMessage(`${t('editeur.modeleErreurs')}\n- ${erreurs.join('\n- ')}`)
+    telechargerJson(modele, `${id}.json`)
+    setMessage(t('editeur.modeleDepot', { fichier: `${id}.json` }))
+  }
+
+  return (
+    <details className="creer-modele" open={ouvert} onToggle={(e) => setOuvert((e.target as HTMLDetailsElement).open)}>
+      <summary>{t('editeur.creerModele')}</summary>
+      {ouvert && (
+        <div className="reglages">
+          <label>
+            {t('editeur.titreModele')}
+            <input type="text" value={titre} onChange={(e) => setTitre(e.target.value)} />
+          </label>
+          <fieldset>
+            <legend>{t('editeur.textesModifiables')}</legend>
+            {textes.map((e) => (
+              <label key={e.id} className="case">
+                <input type="checkbox" checked={estModifiable(e)} onChange={(ev) => setModifiables((m) => ({ ...m, [e.id]: ev.target.checked }))} />
+                {e.texte.length > 40 ? `${e.texte.slice(0, 40)}...` : e.texte}
+              </label>
+            ))}
+          </fieldset>
+          <button type="button" disabled={!identifiant(titre)} onClick={telechargerModele}>{t('editeur.telechargerModele')}</button>
+          {message && <p className="note message">{message}</p>}
+        </div>
+      )}
+    </details>
+  )
+}
+

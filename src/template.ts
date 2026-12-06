@@ -13,7 +13,9 @@ export const VERSION_FORMAT_TEMPLATE = 2
 export type Format = { largeur: number; hauteur: number; unite: 'mm' | 'px' }
 
 // `rotation` : en degrés, sens horaire, autour du coin supérieur gauche.
-type Base = { id: string; x: number; y: number; largeur: number; rotation?: number }
+// `libre` : élément ajouté dans l'éditeur, que l'on peut déplacer,
+// redimensionner, tourner et supprimer.
+type Base = { id: string; x: number; y: number; largeur: number; rotation?: number; libre?: boolean }
 
 // Partie d'un texte mise en valeur : caractères de `debut` (inclus) à `fin`
 // (exclu), retours à la ligne compris.
@@ -46,8 +48,9 @@ export type ElementTexte = Base & {
 export type Contour = { couleur: string; epaisseur: number; tirets?: boolean }
 export type ElementRectangle = Base & { type: 'rectangle'; hauteur: number; couleur?: string; contour?: Contour; arrondi?: number }
 // Image : chemin dans la bibliothèque (logos/...) ou image intégrée (data:...).
-// La hauteur suit la largeur pour garder les proportions.
-export type ElementImage = Base & { type: 'image'; source: string }
+// La hauteur suit la largeur pour garder les proportions. `editable` : le
+// visiteur peut la remplacer par une image à lui, dans le même cadre.
+export type ElementImage = Base & { type: 'image'; source: string; editable?: boolean }
 
 export type Element = ElementTexte | ElementRectangle | ElementImage
 

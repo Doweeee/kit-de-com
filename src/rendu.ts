@@ -1,5 +1,5 @@
 import { FabricImage, FabricObject, Rect, Textbox, loadSVGFromURL, util, type StaticCanvas } from 'fabric'
-import { migrerTemplate, type Element, type Format, type Page, type Template } from './template'
+import { migrerTemplate, type Element, type Format, type Page, type Style, type Template } from './template'
 
 // Depuis Fabric v7, left et top désignent le centre de l'objet par défaut.
 // On revient au coin supérieur gauche, comme dans le format des templates.
@@ -15,7 +15,7 @@ const FACTEUR_LIGNE_FABRIC = 1.13
 const urlBibliotheque = (source: string) =>
   source.startsWith('data:') ? source : `${import.meta.env.BASE_URL}bibliotheque/${source}`
 
-async function creerObjet(e: Element): Promise<FabricObject> {
+export async function creerObjet(e: Element): Promise<FabricObject> {
   if (e.type === 'texte') {
     // Avec un étirement, la boîte est plus étroite avant mise à l'échelle :
     // sa largeur finale reste celle du template.
@@ -64,12 +64,34 @@ async function creerObjet(e: Element): Promise<FabricObject> {
   }
   objet.scaleToWidth(e.largeur)
   objet.set({ left: e.x, top: e.y })
+  echelleInitiale.set(objet, { echelle: objet.scaleX, largeur: e.largeur })
   return objet
 }
 
-// Dessine une page du template sur le canevas. En mode édition, seuls les
-// textes marqués `editable` peuvent être sélectionnés et modifiés ; ils ne
-// bougent pas. Tout le reste est verrouillé. Renvoie l'élément de chaque objet.
+// Échelle d'une image à sa création, pour relire sa largeur ensuite (la boîte
+// d'un SVG compte aussi l'épaisseur des traits, ce qui fausserait la mesure).
+const echelleInitiale = new WeakMap<FabricObject, { echelle: number; largeur: number }>()
+
+// Règle ce que l'on peut faire de l'objet. En mode édition :
+// - un élément `libre` (ajouté dans l'éditeur) se déplace, se redimensionne,
+//   tourne et se supprime ; un texte libre ne s'élargit que par les côtés ;
+// - un texte ou une image `editable` du modèle se sélectionne mais ne bouge pas ;
+// - tout le reste est verrouillé.
+export function configurer(objet: FabricObject, e: Element, edition: boolean) {
+  if (e.rotation) objet.set({ angle: e.rotation })
+  const modifiable = edition && !e.libre && 'editable' in e && e.editable === true
+  if (edition && e.libre) {
+    objet.set({ selectable: true, evented: true })
+    if (objet instanceof Textbox) objet.setControlsVisibility({ tl: false, tr: false, bl: false, br: false, mt: false, mb: false })
+  } else if (modifiable) {
+    objet.set({ lockMovementX: true, lockMovementY: true, lockScalingX: true, lockScalingY: true, lockRotation: true, hasControls: false })
+  } else {
+    objet.set({ selectable: false, evented: false })
+  }
+  if (objet instanceof Textbox && !(edition && (e.libre || (modifiable && e.type === 'texte')))) objet.set({ editable: false })
+}
+
+// Dessine une page du template sur le canevas. Renvoie l'élément de chaque objet.
 export async function dessinerPage(canvas: StaticCanvas, page: Page, edition: boolean) {
   canvas.clear()
   canvas.backgroundColor = page.fond
@@ -77,19 +99,62 @@ export async function dessinerPage(canvas: StaticCanvas, page: Page, edition: bo
   const objets = await Promise.all(page.elements.map(creerObjet))
   objets.forEach((objet, i) => {
     const e = page.elements[i]
-    if (e.rotation) objet.set({ angle: e.rotation })
-    const editable = edition && e.type === 'texte' && e.editable === true
-    objet.set(
-      editable
-        ? { lockMovementX: true, lockMovementY: true, lockScalingX: true, lockScalingY: true, lockRotation: true, hasControls: false }
-        : { selectable: false, evented: false },
-    )
-    if (!editable && objet instanceof Textbox) objet.set({ editable: false })
+    configurer(objet, e, edition)
     elements.set(objet, e)
     canvas.add(objet)
   })
   canvas.renderAll()
   return elements
+}
+
+const arrondi = (n: number) => Math.round(n * 100) / 100
+
+// Passages d'un texte dont la couleur ou la graisse diffèrent du texte entier.
+function lireStyles(t: Textbox): Style[] | undefined {
+  const styles: Style[] = []
+  t.getSelectionStyles(0, (t.text ?? '').length).forEach((s, i) => {
+    const couleur = s.fill && String(s.fill).toLowerCase() !== String(t.fill).toLowerCase() ? String(s.fill) : undefined
+    const graisse = s.fontWeight && Number(s.fontWeight) !== Number(t.fontWeight) ? Number(s.fontWeight) : undefined
+    if (!couleur && !graisse) return
+    const dernier = styles[styles.length - 1]
+    if (dernier && dernier.fin === i && dernier.couleur === couleur && dernier.graisse === graisse) dernier.fin = i + 1
+    else styles.push({ debut: i, fin: i + 1, ...(couleur && { couleur }), ...(graisse && { graisse }) })
+  })
+  return styles.length ? styles : undefined
+}
+
+// Relit l'état d'un objet du canevas dans le format des templates, à partir
+// de l'élément d'origine (dont il garde les réglages non modifiables).
+export function lireElement(objet: FabricObject, origine: Element): Element {
+  const commun = { x: arrondi(objet.left), y: arrondi(objet.top), rotation: objet.angle ? arrondi(objet.angle) : undefined }
+  if (origine.type === 'texte' && objet instanceof Textbox) {
+    const etirement = objet.scaleX ?? 1
+    return {
+      ...origine,
+      ...commun,
+      texte: objet.text ?? '',
+      police: objet.fontFamily,
+      graisse: Number(objet.fontWeight),
+      taille: arrondi(objet.fontSize),
+      couleur: String(objet.fill),
+      largeur: arrondi(objet.width * etirement),
+      etirement: etirement !== 1 ? arrondi(etirement * 1000) / 1000 : undefined,
+      styles: lireStyles(objet),
+    }
+  }
+  if (origine.type === 'rectangle' && objet instanceof Rect) {
+    return {
+      ...origine,
+      ...commun,
+      largeur: arrondi(objet.width * objet.scaleX),
+      hauteur: arrondi(objet.height * objet.scaleY),
+      couleur: objet.fill === 'transparent' ? undefined : String(objet.fill),
+      arrondi: objet.rx ? arrondi(objet.rx * Math.min(objet.scaleX, objet.scaleY)) : undefined,
+    }
+  }
+  const initiale = echelleInitiale.get(objet)
+  const largeur = initiale ? (initiale.largeur * objet.scaleX) / initiale.echelle : objet.getScaledWidth()
+  return { ...origine, ...commun, largeur: arrondi(largeur) }
 }
 
 // Met la scène à l'échelle pour tenir dans la largeur et la hauteur données (px).

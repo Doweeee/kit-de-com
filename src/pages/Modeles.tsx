@@ -6,6 +6,7 @@ import type { Manifeste } from '../bibliotheque'
 import { chargerPolices } from '../polices'
 import { ajuster, chargerTemplate, dessinerPage } from '../rendu'
 import type { ResumeTemplate } from '../template'
+import { OuvrirProjet } from './OuvrirProjet'
 
 const TAILLE_VIGNETTE = 260
 
@@ -47,6 +48,7 @@ export function Modeles({ manifeste, volet }: { manifeste: Manifeste; volet: str
   return (
     <>
       <p className="note">{t('modeles.intro')}</p>
+      <OuvrirProjet manifeste={manifeste} />
       <ul className="grille">
         {modeles.map((m) => (
           <li key={m.id} className="carte">

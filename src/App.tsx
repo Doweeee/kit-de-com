@@ -8,6 +8,8 @@ import { Chargement } from './pages/Chargement'
 import { Editeur } from './pages/Editeur'
 import liste from 'virtual:liste-templates'
 import { PageVolet } from './pages/PageVolet'
+import { OuvrirProjet } from './pages/OuvrirProjet'
+import { lireProjetOuvert } from './projet'
 
 export function App() {
   // On suit le hash pour redessiner à chaque changement de page.
@@ -22,7 +24,8 @@ export function App() {
   const [premier, second] = segments()
   const volet = manifeste?.volets.find((v) => v.id === premier)
   // Volet mis en avant dans le menu : celui de la page, ou celui du modèle ouvert.
-  const voletActif = premier === 'modele' ? liste.find((m) => m.id === second)?.volet : premier
+  const projet = premier === 'projet' ? lireProjetOuvert() : null
+  const voletActif = premier === 'modele' ? liste.find((m) => m.id === second)?.volet : projet ? projet.document.volet : premier
 
   let page
   if (!manifeste) page = <Chargement erreur={erreur} />
@@ -30,6 +33,15 @@ export function App() {
   else if (volet) page = <PageVolet manifeste={manifeste} volet={volet} onglet={second} />
   else if (premier === 'a-propos') page = <APropos />
   else if (premier === 'modele' && second) page = <Editeur key={second} manifeste={manifeste} id={second} />
+  else if (premier === 'projet')
+    page = projet ? (
+      <Editeur key={`projet-${projet.numero}`} manifeste={manifeste} document={projet.document} />
+    ) : (
+      <main>
+        <p>{t('projet.aucun')}</p>
+        <OuvrirProjet manifeste={manifeste} />
+      </main>
+    )
   else
     page = (
       <main>

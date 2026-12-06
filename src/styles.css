@@ -98,3 +98,16 @@ nav a[aria-current='page'] { font-weight: 700; color: var(--encre); text-decorat
 .pages { flex-direction: column; align-items: center; gap: 1.5rem; }
 .page { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
 @media (min-width: 60rem) { .panneau { position: sticky; top: 1rem; } }
+.barre-outils { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 1rem; padding: 0.5rem; background: var(--fond-doux); border-radius: 8px; position: sticky; top: 0; z-index: 5; }
+.barre-outils .separateur { width: 1px; align-self: stretch; background: #ccc6bd; margin: 0 0.3rem; }
+.barre-outils select { font: inherit; padding: 0.45rem; border-radius: 6px; border: 1px solid var(--encre); background: var(--fond); }
+label.bouton { display: inline-block; font: inherit; padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--encre); background: var(--fond); cursor: pointer; }
+label.bouton:hover { background: var(--orange); }
+.editeur-corps .scene { overflow: auto; max-height: 85vh; }
+.page-active canvas { box-shadow: 0 0 0 3px var(--orange); }
+.reglages select, .reglages input[type='text'] { font: inherit; font-weight: 400; padding: 0.4rem; }
+.case { flex-direction: row !important; align-items: center; gap: 0.4rem !important; font-weight: 400 !important; }
+.creer-modele { margin-top: 1rem; border-top: 1px solid #e5e1dc; padding-top: 0.75rem; }
+.creer-modele summary { cursor: pointer; font-weight: 600; margin-bottom: 0.5rem; }
+.message { white-space: pre-line; }
+.ouvrir-projet { margin: 0 0 1rem; }
