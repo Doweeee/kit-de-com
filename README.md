@@ -8,7 +8,7 @@ Le cahier des charges est dans [docs/cahier-des-charges.md](docs/cahier-des-char
 
 ## État
 
-Phase 1 en cours. Sont en place : le squelette du site, le déploiement automatique et une page de test technique (`#/test-export`) qui vérifie les polices de la charte et les exports.
+Phase 1 en cours. En place : le squelette du site, le déploiement automatique, les pages Couleurs, Polices et Logos (filtrables par volet et par étiquette), et une page de test technique (`#/test-export`) pour les polices et les exports.
 
 ## Développer
 
@@ -25,10 +25,16 @@ Chaque envoi sur la branche `main` reconstruit et publie le site (GitHub Actions
 
 ## Bibliothèque
 
-Les éléments de la charte sont dans `public/bibliotheque/` :
+Les éléments de la charte sont dans `public/bibliotheque/`, décrits par `manifeste.json` :
 
+- `polices/` : fichiers WOFF2 et licences (toutes sous SIL Open Font License).
 - `logos/` : logos officiels Pause IA (SVG).
-- `polices/` : Saira Condensed et Libre Franklin, sous licence SIL Open Font License (fichiers `OFL-*.txt`), reprises des dépôts de pauseia.fr et de la Fresque.
+
+Pour ajouter une couleur, une police ou un logo : déposer le fichier dans le bon dossier, puis ajouter une entrée dans `manifeste.json` en copiant une entrée existante. Chaque entrée porte un `id` unique, un ou plusieurs `volets` (`pause-ia`, `fresque`), un `statut` (`prive`, `propose` ou `officiel`) et des `etiquettes`.
+
+La construction vérifie le manifeste : format, ids en double, codes couleur, volets connus, fichiers présents. En cas d'erreur, le site n'est pas publié et le journal de GitHub Actions liste les problèmes.
+
+Les exports Canva des visuels existants sont dans `docs/references-canva/`.
 
 ## Choix techniques
 

@@ -3,6 +3,7 @@ import { Canvas, FabricObject, Rect, Textbox, loadSVGFromURL, util } from 'fabri
 import { t } from '../i18n'
 import { chargerPolices } from '../polices'
 import { exporterImage, exporterPdf, telecharger } from '../export'
+import { useManifeste } from '../useManifeste'
 
 // Page de vérification technique (étape 2 du plan) : polices de la charte dans
 // le canevas, et exports PNG, JPEG, PDF fidèles à l'écran.
@@ -111,17 +112,20 @@ export function TestExport() {
   const [occupe, setOccupe] = useState(true)
   const [detail, setDetail] = useState('')
 
+  const { manifeste } = useManifeste()
+
   useEffect(() => {
+    if (!manifeste) return
     const c = new Canvas(refCanvas.current!)
     let annule = false
-    chargerPolices().then(() => {
+    chargerPolices(manifeste).then(() => {
       if (!annule) setCanvas(c)
     })
     return () => {
       annule = true
       c.dispose()
     }
-  }, [])
+  }, [manifeste])
 
   useEffect(() => {
     if (!canvas) return

@@ -24,3 +24,24 @@ button:hover:not(:disabled) { background: var(--orange); }
 button:disabled { opacity: 0.5; cursor: wait; }
 .scene { background: var(--fond-doux); padding: 1rem; display: inline-block; }
 .scene canvas { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+:focus-visible { outline: 0.2rem solid #0097d8; outline-offset: 2px; }
+.filtres { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 1.5rem; }
+.filtres fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.filtres legend { float: left; margin-right: 0.4rem; font-weight: 600; }
+.puce { border-radius: 999px; padding: 0.3rem 0.8rem; border-color: #ccc6bd; }
+.puce[aria-pressed='true'] { background: var(--orange); border-color: var(--orange); color: #1a1a1a; font-weight: 600; }
+.grille { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.carte { border: 1px solid #e5e1dc; border-radius: 12px; overflow: hidden; background: var(--fond); }
+.carte h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.carte-corps { padding: 0.75rem; }
+.nuance { height: 6rem; border-bottom: 1px solid #e5e1dc; }
+.codes, .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 0.5rem; }
+.codes button { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; padding: 0.25rem 0.5rem; min-width: 5.5rem; }
+.carte .note { margin: 0; font-size: 0.9rem; }
+.apercu-logo { height: 9rem; display: grid; place-items: center; padding: 1rem; border-bottom: 1px solid #e5e1dc; }
+.apercu-logo img { max-width: 100%; max-height: 100%; }
+.police { border-top: 1px solid #e5e1dc; padding: 1rem 0; }
+.police h2 { margin: 0 0 0.25rem; }
+.specimen { font-size: 1.6rem; margin: 0.4rem 0; overflow-wrap: anywhere; }
+.note-graisse { display: inline-block; width: 6.5rem; font: 0.8rem system-ui, sans-serif; color: var(--gris); }
+.liens-charte { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0; list-style: none; font-size: 1.2rem; }

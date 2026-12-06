@@ -1,0 +1,94 @@
+{
+  "versionFormat": 1,
+  "volets": [
+    { "id": "pause-ia", "nom": "Pause IA" },
+    { "id": "fresque", "nom": "Fresque des risques de l'IA" }
+  ],
+  "couleurs": [
+    { "id": "pia-orange", "nom": "Orange Pause IA", "hex": "#ff9416", "volets": ["pause-ia"], "usage": "Aplats, filets, boutons. Jamais pour du texte sur blanc (contraste 2,2:1).", "statut": "officiel", "etiquettes": ["marque"] },
+    { "id": "pia-orange-fonce", "nom": "Orange foncé (texte)", "hex": "#a85400", "volets": ["pause-ia"], "usage": "Le seul orange lisible en texte sur fond clair (4,9:1). Pas en aplat.", "statut": "officiel", "etiquettes": ["marque", "texte"] },
+    { "id": "pia-orange-clair", "nom": "Orange très clair", "hex": "#fff5e8", "volets": ["pause-ia"], "usage": "Fond orangé très clair.", "statut": "officiel", "etiquettes": ["marque", "fond"] },
+    { "id": "pia-bleu-sombre", "nom": "Bleu sombre", "hex": "#0e2433", "volets": ["pause-ia"], "usage": "Couleur secondaire : fond des bandeaux. Texte blanc ou orange dessus.", "statut": "officiel", "etiquettes": ["marque", "fond"] },
+    { "id": "pia-bleu-sombre-2", "nom": "Bleu sombre 2", "hex": "#223848", "volets": ["pause-ia"], "usage": "Panneaux et séparateurs posés sur le bleu sombre.", "statut": "officiel", "etiquettes": ["fond"] },
+    { "id": "pia-encre", "nom": "Encre sur orange", "hex": "#1a1a1a", "volets": ["pause-ia"], "usage": "Texte et pictos posés sur un aplat orange (7,9:1).", "statut": "officiel", "etiquettes": ["texte"] },
+    { "id": "pia-texte-2", "nom": "Gris chaud (texte secondaire)", "hex": "#706b64", "volets": ["pause-ia"], "usage": "Texte secondaire, légendes.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
+    { "id": "pia-fond-doux", "nom": "Fond doux", "hex": "#f8f6f2", "volets": ["pause-ia"], "usage": "Fond de bande ou de liste.", "statut": "officiel", "etiquettes": ["fond", "neutre"] },
+    { "id": "blanc", "nom": "Blanc", "hex": "#ffffff", "volets": ["pause-ia", "fresque"], "usage": "Fond de page, texte sur fond sombre.", "statut": "officiel", "etiquettes": ["neutre"] },
+    { "id": "noir", "nom": "Noir", "hex": "#000000", "volets": ["pause-ia"], "usage": "Texte courant sur fond blanc.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
+
+    { "id": "fr-orange", "nom": "Orange Fresque", "hex": "#e8811c", "volets": ["fresque"], "usage": "Accent : aplats, boutons.", "statut": "officiel", "etiquettes": ["marque"] },
+    { "id": "fr-orange-fort", "nom": "Orange fort", "hex": "#c4610a", "volets": ["fresque"], "usage": "Variante appuyée de l'accent.", "statut": "officiel", "etiquettes": ["marque"] },
+    { "id": "fr-orange-texte", "nom": "Orange texte", "hex": "#b0560a", "volets": ["fresque"], "usage": "Orange assombri pour texte et liens sur fond clair.", "statut": "officiel", "etiquettes": ["marque", "texte"] },
+    { "id": "fr-orange-doux", "nom": "Orange doux", "hex": "#fbf1e4", "volets": ["fresque"], "usage": "Fond d'étiquette ou d'encadré.", "statut": "officiel", "etiquettes": ["fond"] },
+    { "id": "fr-encre", "nom": "Encre", "hex": "#1b1a17", "volets": ["fresque"], "usage": "Texte courant, et texte posé sur un aplat orange.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
+    { "id": "fr-gris", "nom": "Gris", "hex": "#6b665e", "volets": ["fresque"], "usage": "Texte secondaire.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
+    { "id": "fr-fond-doux", "nom": "Fond doux", "hex": "#faf8f4", "volets": ["fresque"], "usage": "Fond de section clair.", "statut": "officiel", "etiquettes": ["fond", "neutre"] },
+    { "id": "fr-fond-sombre", "nom": "Fond sombre", "hex": "#17150f", "volets": ["fresque"], "usage": "Fond de page en thème sombre.", "statut": "officiel", "etiquettes": ["fond"] },
+    { "id": "fr-fond-sombre-2", "nom": "Fond sombre 2", "hex": "#201d16", "volets": ["fresque"], "usage": "Surfaces et cartes sur le fond sombre.", "statut": "officiel", "etiquettes": ["fond"] },
+
+    { "id": "fr-lot1", "nom": "Lot 1", "hex": "#f7931d", "volets": ["fresque"], "usage": "Cartes du lot 1 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot1-lisere", "nom": "Lot 1, liseré", "hex": "#a3591c", "volets": ["fresque"], "usage": "Cartes du lot 1 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot2", "nom": "Lot 2", "hex": "#2f6fa8", "volets": ["fresque"], "usage": "Cartes du lot 2 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot2-lisere", "nom": "Lot 2, liseré", "hex": "#173b5c", "volets": ["fresque"], "usage": "Cartes du lot 2 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot3", "nom": "Lot 3", "hex": "#7b4b94", "volets": ["fresque"], "usage": "Cartes du lot 3 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot3-lisere", "nom": "Lot 3, liseré", "hex": "#43264f", "volets": ["fresque"], "usage": "Cartes du lot 3 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot4", "nom": "Lot 4", "hex": "#b8312a", "volets": ["fresque"], "usage": "Cartes du lot 4 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot4-lisere", "nom": "Lot 4, liseré", "hex": "#6e1712", "volets": ["fresque"], "usage": "Cartes du lot 4 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot5", "nom": "Lot 5", "hex": "#647334", "volets": ["fresque"], "usage": "Cartes du lot 5 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
+    { "id": "fr-lot5-lisere", "nom": "Lot 5, liseré", "hex": "#a99300", "volets": ["fresque"], "usage": "Cartes du lot 5 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] }
+  ],
+  "polices": [
+    {
+      "id": "libre-franklin", "famille": "Libre Franklin", "volets": ["pause-ia"], "usage": "Titres. Proche du poids du logo ; le 800 convient aux grands titres d'affiche.",
+      "licence": "LICENCE-libre-franklin.txt", "statut": "officiel", "etiquettes": ["titres"],
+      "fichiers": [
+        { "poids": 600, "style": "normal", "fichier": "libre-franklin-600-normal.woff2" },
+        { "poids": 700, "style": "normal", "fichier": "libre-franklin-700-normal.woff2" },
+        { "poids": 800, "style": "normal", "fichier": "libre-franklin-800-normal.woff2" }
+      ]
+    },
+    {
+      "id": "inter", "famille": "Inter", "volets": ["pause-ia"], "usage": "Texte courant.",
+      "licence": "LICENCE-inter.txt", "statut": "officiel", "etiquettes": ["texte"],
+      "fichiers": [
+        { "poids": 400, "style": "normal", "fichier": "inter-400-normal.woff2" },
+        { "poids": 400, "style": "italic", "fichier": "inter-400-italic.woff2" },
+        { "poids": 500, "style": "normal", "fichier": "inter-500-normal.woff2" },
+        { "poids": 600, "style": "normal", "fichier": "inter-600-normal.woff2" },
+        { "poids": 700, "style": "normal", "fichier": "inter-700-normal.woff2" },
+        { "poids": 700, "style": "italic", "fichier": "inter-700-italic.woff2" }
+      ]
+    },
+    {
+      "id": "saira-condensed", "famille": "Saira Condensed", "volets": ["fresque"], "usage": "Titres.",
+      "licence": "LICENCE-saira-condensed.txt", "statut": "officiel", "etiquettes": ["titres"],
+      "fichiers": [{ "poids": 700, "style": "normal", "fichier": "saira-condensed-700-normal.woff2" }]
+    },
+    {
+      "id": "montserrat", "famille": "Montserrat", "volets": ["fresque"], "usage": "Interface : boutons, étiquettes, sur-titres.",
+      "licence": "LICENCE-montserrat.txt", "statut": "officiel", "etiquettes": ["interface"],
+      "fichiers": [
+        { "poids": 400, "style": "normal", "fichier": "montserrat-400-normal.woff2" },
+        { "poids": 700, "style": "normal", "fichier": "montserrat-700-normal.woff2" },
+        { "poids": 900, "style": "normal", "fichier": "montserrat-900-normal.woff2" }
+      ]
+    },
+    {
+      "id": "roboto-slab", "famille": "Roboto Slab", "volets": ["fresque"], "usage": "Texte courant.",
+      "licence": "LICENCE-roboto-slab.txt", "statut": "officiel", "etiquettes": ["texte"],
+      "fichiers": [{ "poids": 300, "style": "normal", "fichier": "roboto-slab-300-normal.woff2" }]
+    },
+    {
+      "id": "caveat", "famille": "Caveat", "volets": ["fresque"], "usage": "Écriture manuscrite, annotations.",
+      "licence": "LICENCE-caveat.txt", "statut": "officiel", "etiquettes": ["manuscrite"],
+      "fichiers": [{ "poids": 400, "style": "normal", "fichier": "caveat-400-normal.woff2" }]
+    }
+  ],
+  "logos": [
+    { "id": "logo-fond-clair", "nom": "Logo, fond clair", "fichier": "logo-tshirt-blanc.svg", "fond": "#ffffff", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["logo"] },
+    { "id": "logo-fond-sombre", "nom": "Logo, fond sombre", "fichier": "logo-tshirt-noir.svg", "fond": "#1a1a1a", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["logo"] },
+    { "id": "logo-fond-orange", "nom": "Logo, fond orange", "fichier": "logo-tshirt-orange.svg", "fond": "#ff9416", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["logo"] },
+    { "id": "picto", "nom": "Pictogramme", "fichier": "picto-blanc-et-noir.svg", "fond": "#ffffff", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["picto"] },
+    { "id": "picto-fond-orange", "nom": "Pictogramme, fond orange", "fichier": "picto-tshirt-orange.svg", "fond": "#ff9416", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["picto"] }
+  ]
+}
