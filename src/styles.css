@@ -1,0 +1,26 @@
+:root {
+  --orange: #ff9416;
+  --encre: #1b1a17;
+  --gris: #6b665e;
+  --fond: #ffffff;
+  --fond-doux: #f8f6f2;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--encre);
+  background: var(--fond);
+}
+body { margin: 0; }
+a { color: #a85400; }
+.entete {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1rem; border-bottom: 3px solid var(--orange);
+}
+.marque { display: flex; gap: 0.5rem; align-items: center; font-weight: 700; color: var(--encre); text-decoration: none; }
+nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+main { max-width: 70rem; margin: 0 auto; padding: 1rem; }
+.note { color: var(--gris); }
+.outils { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1rem 0; }
+button { font: inherit; padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--encre); background: var(--fond); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--orange); }
+button:disabled { opacity: 0.5; cursor: wait; }
+.scene { background: var(--fond-doux); padding: 1rem; display: inline-block; }
+.scene canvas { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
