@@ -4,12 +4,11 @@ import { FORMATS_DEPART } from '../formats'
 import { ouvrirDocument } from '../projet'
 import type { Template } from '../template'
 
-// « Partir de zéro » : choix d'un format (orientation, recto verso), puis
-// ouverture de l'éditeur sur une page blanche à ce format.
+// « Partir de zéro » : choix d'un format et de l'orientation, puis ouverture
+// de l'éditeur sur une page blanche (des pages s'ajoutent ensuite dans l'éditeur).
 export function PartirDeZero({ volet }: { volet: string }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [paysage, setPaysage] = useState(false)
-  const [rectoVerso, setRectoVerso] = useState(false)
 
   function ouvrir(id: string) {
     const f = FORMATS_DEPART.find((x) => x.id === id)!
@@ -22,7 +21,7 @@ export function PartirDeZero({ volet }: { volet: string }) {
       statut: 'prive',
       etiquettes: [],
       format: { largeur, hauteur, unite: 'mm' },
-      pages: Array.from({ length: rectoVerso ? 2 : 1 }, () => ({ fond: '#ffffff', elements: [] })),
+      pages: [{ fond: '#ffffff', elements: [] }],
     }
     ref.current?.close()
     ouvrirDocument(document)
@@ -38,7 +37,6 @@ export function PartirDeZero({ volet }: { volet: string }) {
         </div>
         <p className="actions">
           <label className="case"><input type="checkbox" checked={paysage} onChange={(e) => setPaysage(e.target.checked)} /> {t('zero.paysage')}</label>
-          <label className="case"><input type="checkbox" checked={rectoVerso} onChange={(e) => setRectoVerso(e.target.checked)} /> {t('zero.rectoVerso')}</label>
         </p>
         <ul className="miniatures formats">
           {FORMATS_DEPART.map((f) => {

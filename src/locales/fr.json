@@ -75,6 +75,11 @@
   "zero.bouton": "Partir de zéro",
   "zero.titre": "Choisir un format",
   "zero.paysage": "Paysage",
-  "zero.rectoVerso": "Recto verso (2 pages)",
-  "zero.titreDocument": "Nouveau visuel : {format}"
+  "zero.titreDocument": "Nouveau visuel : {format}",
+  "editeur.dupliquer": "Dupliquer",
+  "editeur.supprimerAide": "Seuls les éléments ajoutés se suppriment ; ceux du modèle restent.",
+  "editeur.nbSelectionnes": "{nombre} éléments sélectionnés",
+  "editeur.ajouterPage": "+ Page",
+  "editeur.supprimerPage": "Supprimer la page {numero}",
+  "editeur.confirmerSuppressionPage": "La page {numero} contient des éléments. La supprimer quand même ?"
 }

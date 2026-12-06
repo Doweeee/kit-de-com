@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Canvas, Textbox, type FabricObject } from 'fabric'
+import { ActiveSelection, Canvas, Textbox, type FabricObject } from 'fabric'
 import { t } from '../i18n'
 import { cheminImage, cheminLogo, type Manifeste } from '../bibliotheque'
 import { exporterImage, exporterPdf, telecharger } from '../export'
@@ -55,6 +55,10 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
   const [erreur, setErreur] = useState<string | null>(null)
   const [pret, setPret] = useState(false)
   const [selection, setSelection] = useState<FabricObject | null>(null)
+  // Sélection de plusieurs éléments (cliquer-glisser ou Maj+clic).
+  const [groupe, setGroupe] = useState<FabricObject[]>([])
+  const lectureEnCours = useRef(false)
+  const pressePapiers = useRef<{ elements: Element[]; page: number }>({ elements: [], page: 0 })
   const [pageActive, setPageActive] = useState(0)
   const [zoom, setZoom] = useState(1)
   const [occupe, setOccupe] = useState(false)
@@ -77,21 +81,28 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
   // Création des canevas (une fois par document chargé).
   useEffect(() => {
     if (!doc) return
-    const liste = doc.pages.map((_, i) => new Canvas(refsCanvas.current[i]!, { selectionColor: 'transparent', selection: false, preserveObjectStacking: true }))
+    const liste = doc.pages.map((_, i) => new Canvas(refsCanvas.current[i]!, { selection: true, selectionColor: 'rgba(255, 148, 22, 0.12)', selectionBorderColor: '#ff9416', selectionLineWidth: 1, preserveObjectStacking: true }))
     canevas.current = liste
     liste.forEach((c, i) => {
-      const choisir = (o?: FabricObject) => {
+      const choisir = () => {
         for (const autre of liste) if (autre !== c) { autre.discardActiveObject(); autre.requestRenderAll() }
-        setSelection(o ?? null)
+        const actifs = c.getActiveObjects()
+        setSelection(actifs.length === 1 ? actifs[0] : null)
+        setGroupe(actifs.length > 1 ? actifs : [])
         setPageActive(i)
       }
-      c.on('selection:created', (e) => choisir(e.selected?.[0]))
-      c.on('selection:updated', (e) => choisir(e.selected?.[0]))
-      c.on('selection:cleared', () => setSelection((s) => (s && objets.current.get(s)?.page === i ? null : s)))
+      c.on('selection:created', choisir)
+      c.on('selection:updated', choisir)
+      c.on('selection:cleared', () => {
+        setSelection((s) => (s && objets.current.get(s)?.page === i ? null : s))
+        setGroupe((g) => (g.length && objets.current.get(g[0])?.page === i ? [] : g))
+      })
       c.on('mouse:down', () => setPageActive(i))
       c.on('object:modified', (e) => {
+        if (lectureEnCours.current) return
         if (e.target instanceof Textbox) largeurVoulue.set(e.target, e.target.width * (e.target.scaleX ?? 1))
-        memoriser()
+        // Après la fin du geste (Fabric termine encore le déplacement).
+        window.setTimeout(memoriser, 0)
       })
       c.on('text:changed', (e) => {
         const o = e.target && objets.current.get(e.target)
@@ -106,7 +117,8 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
     let annule = false
     dessinerTout(doc).then(() => {
       if (annule) return
-      historique.current = { pile: [JSON.stringify(lireDocument())], index: 0 }
+      // L'historique ne repart de zéro qu'au premier chargement (pas après un ajout de page).
+      if (historique.current.index < 0) historique.current = { pile: [JSON.stringify(lireDocument())], index: 0 }
       setPret(true)
     })
     return () => {
@@ -146,7 +158,28 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
   }
 
   // ---- Document courant et historique ------------------------------------
+  // Dans une sélection groupée, Fabric place les éléments par rapport au groupe :
+  // on dégroupe le temps de lire les positions réelles, puis on resélectionne.
   function lireDocument(): Template {
+    const groupes = canevas.current.map((c) => { const a = c.getActiveObject(); return a instanceof ActiveSelection ? a.getObjects() : null })
+    if (!groupes.some(Boolean)) return lireSansGroupe()
+    // Dégrouper ne doit pas relancer l'enregistrement dans l'historique.
+    lectureEnCours.current = true
+    try {
+      groupes.forEach((g, i) => { if (g) canevas.current[i].discardActiveObject() })
+      return lireSansGroupe()
+    } finally {
+      groupes.forEach((g, i) => {
+        if (!g) return
+        const c = canevas.current[i]
+        c.setActiveObject(new ActiveSelection(g, { canvas: c }))
+        c.requestRenderAll()
+        setGroupe(g)
+      })
+      lectureEnCours.current = false
+    }
+  }
+  function lireSansGroupe(): Template {
     return {
       ...doc!,
       pages: canevas.current.map((c, i) => ({
@@ -181,11 +214,20 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
     if (cible < 0 || cible >= h.pile.length) return
     h.index = cible
     setSelection(null)
-    await dessinerTout(JSON.parse(h.pile[cible]))
+    setGroupe([])
+    const d: Template = JSON.parse(h.pile[cible])
+    if (d.pages.length !== canevas.current.length) {
+      setPageActive((p) => Math.min(p, d.pages.length - 1))
+      setPret(false)
+      setDoc(d)
+      return
+    }
+    await dessinerTout(d)
     rafraichir()
   }
 
-  // Raccourcis : Ctrl+Z, Ctrl+Y (ou Ctrl+Maj+Z), Suppr pour un élément ajouté.
+  // Raccourcis : Ctrl+Z, Ctrl+Y (ou Ctrl+Maj+Z), Ctrl+C, Ctrl+V, Ctrl+D
+  // (dupliquer), Suppr (éléments ajoutés seulement).
   useEffect(() => {
     const touche = (e: KeyboardEvent) => {
       const cible = e.target as HTMLElement
@@ -194,7 +236,10 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
       if (saisie || enEdition) return
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); revenir(e.shiftKey ? 1 : -1) }
       else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); revenir(1) }
-      else if ((e.key === 'Delete' || e.key === 'Backspace') && selection) { e.preventDefault(); supprimer() }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && selectionnes().length) { e.preventDefault(); copier() }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v' && pressePapiers.current.elements.length) { e.preventDefault(); coller() }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && selectionnes().length) { e.preventDefault(); copier(); coller() }
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && selectionnes().length) { e.preventDefault(); supprimer() }
     }
     window.addEventListener('keydown', touche)
     return () => window.removeEventListener('keydown', touche)
@@ -246,15 +291,83 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
     memoriser()
   }
 
+  // Éléments sélectionnés (un seul ou un groupe), avec leur page.
+  function selectionnes(): Objet[] {
+    return (groupe.length ? groupe : selection ? [selection] : []).flatMap((o) => objets.current.get(o) ?? [])
+  }
+
+  // Seuls les éléments ajoutés se suppriment ; ceux du modèle restent.
   function supprimer() {
-    if (!actif?.element.libre) return
-    const c = canvasDe(actif)
-    c.remove(actif.objet)
-    objets.current.delete(actif.objet)
-    c.discardActiveObject()
-    c.requestRenderAll()
+    const aSupprimer = selectionnes().filter((o) => o.element.libre)
+    if (!aSupprimer.length) return
+    for (const c of canevas.current) c.discardActiveObject()
+    for (const o of aSupprimer) {
+      canvasDe(o).remove(o.objet)
+      objets.current.delete(o.objet)
+    }
+    canevas.current.forEach((c) => c.requestRenderAll())
     setSelection(null)
+    setGroupe([])
     memoriser()
+  }
+
+  // Copier garde l'état actuel des éléments ; coller en fait des éléments
+  // libres, légèrement décalés, sur la page active.
+  function copier() {
+    const choisis = selectionnes()
+    if (!choisis.length) return
+    const d = lireDocument()
+    const ids = new Set(choisis.map((o) => o.element.id))
+    pressePapiers.current = { elements: d.pages.flatMap((p) => p.elements).filter((e) => ids.has(e.id)), page: choisis[0].page }
+  }
+
+  async function coller() {
+    const { elements } = pressePapiers.current
+    if (!elements.length || !doc) return
+    const decalage = Math.min(doc.format.largeur, doc.format.hauteur) * 0.03
+    const c = canevas.current[pageActive]
+    for (const autre of canevas.current) autre.discardActiveObject()
+    const nouveaux: FabricObject[] = []
+    for (const e of elements) {
+      const element = { ...e, id: nouvelId(), libre: true, editable: undefined, copieDe: undefined, x: e.x + decalage, y: e.y + decalage } as Element
+      const objet = await creerObjet(element)
+      configurer(objet, element, true)
+      c.add(objet)
+      objets.current.set(objet, { objet, element, page: pageActive })
+      nouveaux.push(objet)
+    }
+    // Un second collage se décale encore.
+    pressePapiers.current = { ...pressePapiers.current, elements: elements.map((e) => ({ ...e, x: e.x + decalage, y: e.y + decalage })) }
+    c.setActiveObject(nouveaux.length > 1 ? new ActiveSelection(nouveaux, { canvas: c }) : nouveaux[0])
+    c.requestRenderAll()
+    setSelection(nouveaux.length === 1 ? nouveaux[0] : null)
+    setGroupe(nouveaux.length > 1 ? nouveaux : [])
+    memoriser()
+  }
+
+  // Ajout ou retrait de page : le document est relu puis réaffiché ; l'étape
+  // entre dans l'historique.
+  function changerPages(d: Template, page: number) {
+    const h = historique.current
+    h.pile = [...h.pile.slice(0, h.index + 1), JSON.stringify(d)].slice(-TAILLE_HISTORIQUE)
+    h.index = h.pile.length - 1
+    setSelection(null)
+    setGroupe([])
+    setPageActive(page)
+    setPret(false)
+    setDoc(d)
+  }
+  function ajouterPage() {
+    const d = lireDocument()
+    d.pages.splice(pageActive + 1, 0, { fond: '#ffffff', elements: [] })
+    changerPages(d, pageActive + 1)
+  }
+  function supprimerPage() {
+    const d = lireDocument()
+    if (d.pages.length < 2) return
+    if (d.pages[pageActive].elements.length && !window.confirm(t('editeur.confirmerSuppressionPage', { numero: String(pageActive + 1) }))) return
+    d.pages.splice(pageActive, 1)
+    changerPages(d, Math.max(0, pageActive - 1))
   }
 
   async function remplacerImage(fichier: File) {
@@ -330,6 +443,9 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
         <button type="button" onClick={() => setZoom((z) => Math.max(0.5, z / 1.25))} aria-label={t('editeur.zoomMoins')}>−</button>
         <button type="button" onClick={() => setZoom(1)}>{Math.round(zoom * 100)} %</button>
         <button type="button" onClick={() => setZoom((z) => Math.min(4, z * 1.25))} aria-label={t('editeur.zoomPlus')}>+</button>
+        <span className="separateur" />
+        <button type="button" onClick={ajouterPage} disabled={!pret}>{t('editeur.ajouterPage')}</button>
+        {doc.pages.length > 1 && <button type="button" onClick={supprimerPage} disabled={!pret}>{t('editeur.supprimerPage', { numero: String(pageActive + 1) })}</button>}
         <span className="separateur" />
         <span className="note">{t('editeur.ajouter')}{doc.pages.length > 1 && ` (${t('editeur.surPage', { numero: String(pageActive + 1) })})`}</span>
         <button type="button" onClick={() => ajouter(nouveauTexte())}>{t('editeur.texte')}</button>
@@ -412,9 +528,11 @@ export function Editeur({ manifeste, id, document: documentOuvert }: { manifeste
             </div>
           )}
 
-          {actif?.element.libre && (
+          {groupe.length > 1 && <p className="note">{t('editeur.nbSelectionnes', { nombre: String(groupe.length) })}</p>}
+          {(actif || groupe.length > 1) && (
             <p className="actions">
-              <button type="button" onClick={supprimer}>{t('editeur.supprimer')}</button>
+              <button type="button" onClick={() => { copier(); coller() }} title="Ctrl+D">{t('editeur.dupliquer')}</button>
+              <button type="button" onClick={supprimer} disabled={!selectionnes().some((o) => o.element.libre)} title={t('editeur.supprimerAide')}>{t('editeur.supprimer')}</button>
             </p>
           )}
 

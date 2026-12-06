@@ -22,8 +22,8 @@ async function copierTexte(valeur: string) {
   }
 }
 
-// Chaque groupe de couleurs est une section dépliante ; la première est
-// ouverte. Le bouton du titre copie tous les codes du groupe d'un coup.
+// Chaque groupe de couleurs est une section dépliante, fermée à l'ouverture.
+// Le bouton du titre copie tous les codes du groupe d'un coup.
 export function Couleurs({ manifeste, volet }: { manifeste: Manifeste; volet: string }) {
   const [copie, setCopie] = useState('')
 
@@ -39,11 +39,11 @@ export function Couleurs({ manifeste, volet }: { manifeste: Manifeste; volet: st
   return (
     <>
       <p className="note">{t('couleurs.intro')}</p>
-      {groupes.map((groupe, i) => {
+      {groupes.map((groupe) => {
         const duGroupe = couleurs.filter((c) => c.groupe === groupe)
         const tous = duGroupe.map((c) => c.hex).join(' ')
         return (
-          <details key={groupe} className="groupe" open={i === 0}>
+          <details key={groupe} className="groupe">
             <summary>
               <h2>{groupe}</h2>
               <span className="nuancier" aria-hidden="true">
