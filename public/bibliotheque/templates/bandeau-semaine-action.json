@@ -1,8 +1,7 @@
 {
-  "versionFormat": 1,
+  "versionFormat": 2,
   "volet": "pause-ia",
   "statut": "officiel",
-  "fond": "#ffffff",
   "id": "bandeau-semaine-action",
   "titre": "Bandeau semaine d’action (2 par A4)",
   "etiquettes": [
@@ -14,193 +13,274 @@
     "hauteur": 210,
     "unite": "mm"
   },
-  "elements": [
+  "pages": [
     {
-      "id": "titre",
-      "type": "texte",
-      "editable": true,
-      "texte": "Semaine d’action internationale : venez à la\nrencontre de votre groupe local pour agir ensemble !",
-      "police": "Libre Franklin",
-      "graisse": 700,
-      "taille": 7.3,
-      "couleur": "#000000",
-      "alignement": "centre",
-      "x": 9.4,
-      "y": 8.5,
-      "largeur": 182,
-      "interligne": 1.05
-    },
-    {
-      "id": "logo",
-      "type": "image",
-      "source": "logos/logo-tshirt-blanc.svg",
-      "x": 212,
-      "y": 12,
-      "largeur": 69
-    },
-    {
-      "id": "cadre",
-      "type": "rectangle",
-      "x": 9.4,
-      "y": 35,
-      "largeur": 170,
-      "hauteur": 60,
-      "contour": {
-        "couleur": "#ff9416",
-        "epaisseur": 1.2
-      },
-      "arrondi": 3
-    },
-    {
-      "id": "date",
-      "type": "texte",
-      "editable": true,
-      "texte": "Vendredi 25 septembre, Clermont-Ferrand",
-      "police": "Libre Franklin",
-      "graisse": 700,
-      "taille": 6,
-      "couleur": "#000000",
-      "alignement": "gauche",
-      "x": 13,
-      "y": 39,
-      "largeur": 162
-    },
-    {
-      "id": "message",
-      "type": "texte",
-      "editable": true,
-      "texte": "Rejoignez-nous place de Jaude de 11 h 30 à 16 h\npour vous informer et discuter des risques liés à l’intelligence artificielle (IA) avec des personnes engagées pour Pause IA !\n\nOn sera habillé en orange !",
-      "police": "Inter",
-      "graisse": 400,
-      "taille": 5.4,
-      "couleur": "#1a1a1a",
-      "alignement": "gauche",
-      "x": 13,
-      "y": 50,
-      "largeur": 162,
-      "interligne": 1.05
-    },
-    {
-      "id": "qr",
-      "type": "image",
-      "source": "images/qr-pauseia-campagnes.svg",
-      "x": 226.8,
-      "y": 37.9,
-      "largeur": 46
-    },
-    {
-      "id": "site",
-      "type": "texte",
-      "editable": true,
-      "texte": "Informez-vous sur pauseia.fr",
-      "police": "Inter",
-      "graisse": 400,
-      "taille": 4.6,
-      "couleur": "#1a1a1a",
-      "alignement": "centre",
-      "x": 212,
-      "y": 90,
-      "largeur": 75
-    },
-    {
-      "id": "decoupe",
-      "type": "rectangle",
-      "x": 0,
-      "y": 105,
-      "largeur": 297,
-      "hauteur": 0.01,
-      "contour": {
-        "couleur": "#000000",
-        "epaisseur": 0.4,
-        "tirets": true
-      }
-    },
-    {
-      "id": "titre-2",
-      "type": "texte",
-      "texte": "Semaine d’action internationale : venez à la\nrencontre de votre groupe local pour agir ensemble !",
-      "police": "Libre Franklin",
-      "graisse": 700,
-      "taille": 7.3,
-      "couleur": "#000000",
-      "alignement": "centre",
-      "x": 9.4,
-      "y": 113.5,
-      "largeur": 182,
-      "interligne": 1.05,
-      "copieDe": "titre"
-    },
-    {
-      "id": "logo-2",
-      "type": "image",
-      "source": "logos/logo-tshirt-blanc.svg",
-      "x": 212,
-      "y": 117,
-      "largeur": 69
-    },
-    {
-      "id": "cadre-2",
-      "type": "rectangle",
-      "x": 9.4,
-      "y": 140,
-      "largeur": 170,
-      "hauteur": 60,
-      "contour": {
-        "couleur": "#ff9416",
-        "epaisseur": 1.2
-      },
-      "arrondi": 3
-    },
-    {
-      "id": "date-2",
-      "type": "texte",
-      "texte": "Vendredi 25 septembre, Clermont-Ferrand",
-      "police": "Libre Franklin",
-      "graisse": 700,
-      "taille": 6,
-      "couleur": "#000000",
-      "alignement": "gauche",
-      "x": 13,
-      "y": 144,
-      "largeur": 162,
-      "copieDe": "date"
-    },
-    {
-      "id": "message-2",
-      "type": "texte",
-      "texte": "Rejoignez-nous place de Jaude de 11 h 30 à 16 h\npour vous informer et discuter des risques liés à l’intelligence artificielle (IA) avec des personnes engagées pour Pause IA !\n\nOn sera habillé en orange !",
-      "police": "Inter",
-      "graisse": 400,
-      "taille": 5.4,
-      "couleur": "#1a1a1a",
-      "alignement": "gauche",
-      "x": 13,
-      "y": 155,
-      "largeur": 162,
-      "interligne": 1.05,
-      "copieDe": "message"
-    },
-    {
-      "id": "qr-2",
-      "type": "image",
-      "source": "images/qr-pauseia-campagnes.svg",
-      "x": 226.8,
-      "y": 142.9,
-      "largeur": 46
-    },
-    {
-      "id": "site-2",
-      "type": "texte",
-      "texte": "Informez-vous sur pauseia.fr",
-      "police": "Inter",
-      "graisse": 400,
-      "taille": 4.6,
-      "couleur": "#1a1a1a",
-      "alignement": "centre",
-      "x": 212,
-      "y": 195,
-      "largeur": 75,
-      "copieDe": "site"
+      "fond": "#ffffff",
+      "elements": [
+        {
+          "id": "titre",
+          "type": "texte",
+          "editable": true,
+          "texte": "Semaine d’action internationale: venez à la\nrencontre de votre groupe local pour agir ensemble !",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 7.733,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 8.9,
+          "y": 9.82,
+          "largeur": 183,
+          "styles": [
+            {
+              "debut": 17,
+              "fin": 32,
+              "couleur": "#ff9416"
+            }
+          ]
+        },
+        {
+          "id": "cadre",
+          "type": "rectangle",
+          "x": 8.9,
+          "y": 34.8,
+          "largeur": 169.60000000000002,
+          "hauteur": 59.599999999999994,
+          "contour": {
+            "couleur": "#ff9416",
+            "epaisseur": 1.2
+          },
+          "arrondi": 3
+        },
+        {
+          "id": "date",
+          "type": "texte",
+          "editable": true,
+          "texte": "Vendredi 25 septembre - Clermont-Ferrand",
+          "police": "Roboto Slab",
+          "graisse": 700,
+          "taille": 6.236,
+          "couleur": "#000000",
+          "alignement": "gauche",
+          "interligne": 1.11,
+          "x": 12.4,
+          "y": 40.83,
+          "largeur": 161.8
+        },
+        {
+          "id": "message",
+          "type": "texte",
+          "editable": true,
+          "texte": "Rejoignez-nous Place de Jaude de 11h30 à 16h\npour vous informer et discuter des risques liés à l’Intelligence\nArtificielle (IA) avec des personnes engagées pour Pause IA !\n\nOn sera habillé en orange !",
+          "police": "Roboto Slab",
+          "graisse": 400,
+          "taille": 5.488,
+          "couleur": "#000000",
+          "alignement": "gauche",
+          "interligne": 1.09,
+          "x": 12.4,
+          "y": 53.65,
+          "largeur": 161.8,
+          "styles": [
+            {
+              "debut": 15,
+              "fin": 44,
+              "graisse": 700
+            },
+            {
+              "debut": 192,
+              "fin": 200,
+              "graisse": 700,
+              "couleur": "#ff9416"
+            }
+          ]
+        },
+        {
+          "id": "logo",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 212,
+          "y": 11.9,
+          "largeur": 71.5
+        },
+        {
+          "id": "fleche",
+          "type": "image",
+          "source": "images/fleche-courbe.svg",
+          "x": 185.6,
+          "y": 49.7,
+          "largeur": 34.5
+        },
+        {
+          "id": "qr",
+          "type": "image",
+          "source": "images/qr-pauseia-campagnes.svg",
+          "x": 226.8,
+          "y": 37.9,
+          "largeur": 46
+        },
+        {
+          "id": "site",
+          "type": "texte",
+          "editable": true,
+          "texte": "Informez vous sur pauseia.fr",
+          "police": "Open Sans",
+          "graisse": 400,
+          "taille": 4.74,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 211.5,
+          "y": 91.92,
+          "largeur": 76.6,
+          "styles": [
+            {
+              "debut": 18,
+              "fin": 28,
+              "graisse": 700,
+              "couleur": "#ff9416"
+            }
+          ]
+        },
+        {
+          "id": "decoupe",
+          "type": "rectangle",
+          "x": 0.9,
+          "y": 105.7,
+          "largeur": 295.2,
+          "hauteur": 0.01,
+          "contour": {
+            "couleur": "#000000",
+            "epaisseur": 0.6,
+            "tirets": true
+          }
+        },
+        {
+          "id": "titre-2",
+          "type": "texte",
+          "texte": "Semaine d’action internationale: venez à la\nrencontre de votre groupe local pour agir ensemble !",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 7.733,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 9.2,
+          "y": 113.92,
+          "largeur": 183,
+          "styles": [
+            {
+              "debut": 17,
+              "fin": 32,
+              "couleur": "#ff9416"
+            }
+          ],
+          "copieDe": "titre"
+        },
+        {
+          "id": "cadre-2",
+          "type": "rectangle",
+          "x": 9.2,
+          "y": 138.9,
+          "largeur": 169.60000000000002,
+          "hauteur": 59.599999999999994,
+          "contour": {
+            "couleur": "#ff9416",
+            "epaisseur": 1.2
+          },
+          "arrondi": 3
+        },
+        {
+          "id": "date-2",
+          "type": "texte",
+          "texte": "Vendredi 25 septembre - Clermont-Ferrand",
+          "police": "Roboto Slab",
+          "graisse": 700,
+          "taille": 6.236,
+          "couleur": "#000000",
+          "alignement": "gauche",
+          "interligne": 1.11,
+          "x": 14.7,
+          "y": 142.83,
+          "largeur": 161.8,
+          "copieDe": "date"
+        },
+        {
+          "id": "message-2",
+          "type": "texte",
+          "texte": "Rejoignez-nous Place de Jaude de 11h30 à 16h\npour vous informer et discuter des risques liés à l’Intelligence\nArtificielle (IA) avec des personnes engagées pour Pause IA !\n\nOn sera habillé en orange !",
+          "police": "Roboto Slab",
+          "graisse": 400,
+          "taille": 5.488,
+          "couleur": "#000000",
+          "alignement": "gauche",
+          "interligne": 1.09,
+          "x": 14.7,
+          "y": 155.65,
+          "largeur": 161.8,
+          "styles": [
+            {
+              "debut": 15,
+              "fin": 44,
+              "graisse": 700
+            },
+            {
+              "debut": 192,
+              "fin": 200,
+              "graisse": 700,
+              "couleur": "#ff9416"
+            }
+          ],
+          "copieDe": "message"
+        },
+        {
+          "id": "logo-2",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 212.3,
+          "y": 115.8,
+          "largeur": 71.5
+        },
+        {
+          "id": "fleche-2",
+          "type": "image",
+          "source": "images/fleche-courbe.svg",
+          "x": 185.6,
+          "y": 153.7,
+          "largeur": 34.5
+        },
+        {
+          "id": "qr-2",
+          "type": "image",
+          "source": "images/qr-pauseia-campagnes.svg",
+          "x": 227.2,
+          "y": 145.2,
+          "largeur": 46
+        },
+        {
+          "id": "site-2",
+          "type": "texte",
+          "texte": "Informez vous sur pauseia.fr",
+          "police": "Open Sans",
+          "graisse": 400,
+          "taille": 4.74,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 211.5,
+          "y": 197.22,
+          "largeur": 76.6,
+          "styles": [
+            {
+              "debut": 18,
+              "fin": 28,
+              "graisse": 700,
+              "couleur": "#ff9416"
+            }
+          ],
+          "copieDe": "site"
+        }
+      ]
     }
   ]
 }

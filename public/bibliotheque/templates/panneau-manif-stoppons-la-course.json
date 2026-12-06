@@ -1,123 +1,141 @@
 {
-  "versionFormat": 1,
+  "versionFormat": 2,
   "volet": "pause-ia",
   "statut": "officiel",
-  "fond": "#ffffff",
   "id": "panneau-manif-stoppons-la-course",
-  "titre": "Panneau manif : stoppons la course (paysage)",
+  "titre": "Panneau manif : stoppons la course suicidaire",
   "etiquettes": [
     "manifestation",
     "affiche"
   ],
   "format": {
-    "largeur": 600,
-    "hauteur": 400,
+    "largeur": 400,
+    "hauteur": 600,
     "unite": "mm"
   },
-  "elements": [
+  "pages": [
     {
-      "id": "silhouettes",
-      "type": "image",
-      "source": "images/silhouettes-falaise.png",
-      "x": 0,
-      "y": 84.7,
-      "largeur": 132.5
-    },
-    {
-      "id": "stoppons",
-      "type": "texte",
-      "editable": true,
-      "texte": "STOPPONS",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 71,
-      "couleur": "#ff9416",
-      "alignement": "gauche",
-      "x": 158,
-      "y": 95,
-      "largeur": 413
-    },
-    {
-      "id": "la",
-      "type": "texte",
-      "editable": true,
-      "texte": "LA",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 20,
-      "couleur": "#ff9416",
-      "alignement": "gauche",
-      "x": 158,
-      "y": 195,
-      "largeur": 40
-    },
-    {
-      "id": "course",
-      "type": "texte",
-      "editable": true,
-      "texte": "COURSE SUICIDAIRE",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 35,
-      "couleur": "#000000",
-      "alignement": "gauche",
-      "x": 193,
-      "y": 181,
-      "largeur": 395
-    },
-    {
-      "id": "vers-une",
-      "type": "texte",
-      "editable": true,
-      "texte": "VERS UNE",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 16,
-      "couleur": "#ff9416",
-      "alignement": "gauche",
-      "x": 158,
-      "y": 236.4,
-      "largeur": 100
-    },
-    {
-      "id": "ia",
-      "type": "texte",
-      "editable": true,
-      "texte": "IA TOUTE-PUISSANTE",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 27,
-      "couleur": "#000000",
-      "alignement": "gauche",
-      "x": 252,
-      "y": 226,
-      "largeur": 320
-    },
-    {
-      "id": "filet-gauche",
-      "type": "rectangle",
-      "x": 133,
-      "y": 347,
-      "largeur": 97,
-      "hauteur": 3,
-      "couleur": "#ff9416"
-    },
-    {
-      "id": "logo",
-      "type": "image",
-      "source": "logos/logo-tshirt-blanc.svg",
-      "x": 240,
-      "y": 323,
-      "largeur": 197
-    },
-    {
-      "id": "filet-droit",
-      "type": "rectangle",
-      "x": 447,
-      "y": 347,
-      "largeur": 97,
-      "hauteur": 3,
-      "couleur": "#ff9416"
+      "fond": "#ffffff",
+      "elements": [
+        {
+          "id": "silhouettes",
+          "type": "image",
+          "source": "images/silhouettes-falaise.png",
+          "x": 84.7,
+          "y": 600,
+          "largeur": 132.5,
+          "rotation": -90
+        },
+        {
+          "id": "stoppons",
+          "type": "texte",
+          "editable": true,
+          "texte": "STOPPONS",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 139.86,
+          "couleur": "#ff9416",
+          "alignement": "centre",
+          "etirement": 0.751,
+          "x": 43.41,
+          "y": 447.85,
+          "largeur": 420,
+          "rotation": -90
+        },
+        {
+          "id": "la",
+          "type": "texte",
+          "editable": true,
+          "texte": "LA",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 34,
+          "couleur": "#ff9416",
+          "alignement": "centre",
+          "etirement": 0.777,
+          "x": 186.03,
+          "y": 449.35,
+          "largeur": 40,
+          "rotation": -90
+        },
+        {
+          "id": "course",
+          "type": "texte",
+          "editable": true,
+          "texte": "COURSE SUICIDAIRE",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 67.29,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 0.786,
+          "x": 168,
+          "y": 413.25,
+          "largeur": 390,
+          "rotation": -90
+        },
+        {
+          "id": "vers-une",
+          "type": "texte",
+          "editable": true,
+          "texte": "VERS UNE",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 28.71,
+          "couleur": "#ff9416",
+          "alignement": "centre",
+          "etirement": 0.831,
+          "x": 244.33,
+          "y": 451.6,
+          "largeur": 100,
+          "rotation": -90
+        },
+        {
+          "id": "ia",
+          "type": "texte",
+          "editable": true,
+          "texte": "IA TOUTE-PUISSANTE",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 51.29,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 0.793,
+          "x": 232.23,
+          "y": 354.55,
+          "largeur": 330,
+          "rotation": -90
+        },
+        {
+          "id": "filet-gauche",
+          "type": "rectangle",
+          "x": 346.3,
+          "y": 472,
+          "largeur": 103,
+          "hauteur": 2.6,
+          "couleur": "#ff9416",
+          "rotation": -90
+        },
+        {
+          "id": "logo",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 323.3,
+          "y": 359.8,
+          "largeur": 202,
+          "rotation": -90
+        },
+        {
+          "id": "filet-droit",
+          "type": "rectangle",
+          "x": 346.3,
+          "y": 156.6,
+          "largeur": 105.3,
+          "hauteur": 2.6,
+          "couleur": "#ff9416",
+          "rotation": -90
+        }
+      ]
     }
   ]
 }

@@ -37,5 +37,8 @@
   "editeur.taille": "Taille : {valeur} {unite}",
   "editeur.couleur": "Couleur",
   "editeur.telecharger": "Télécharger",
-  "editeur.exportEnCours": "Préparation du fichier..."
+  "editeur.exportEnCours": "Préparation du fichier...",
+  "modeles.pages": "{nombre} pages",
+  "editeur.page": "Page {numero} sur {total}",
+  "editeur.exportPages": "Le PDF contient toutes les pages. En PNG et JPEG, chaque page est un fichier."
 }

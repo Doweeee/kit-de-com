@@ -26,7 +26,7 @@ function lireBibliotheque(): ResumeTemplate[] {
         const t = migrerTemplate(JSON.parse(readFileSync(join(DOSSIER_TEMPLATES, fichier), 'utf8')))
         if (`${t.id}.json` !== fichier) erreurs.push(`templates/${fichier} : l'id "${t.id}" doit être le nom du fichier`)
         erreurs.push(...validerTemplate(t, manifeste, existe))
-        liste.push({ id: t.id, titre: t.titre, volet: t.volet, statut: t.statut, etiquettes: t.etiquettes, format: t.format })
+        liste.push({ id: t.id, titre: t.titre, volet: t.volet, statut: t.statut, etiquettes: t.etiquettes, format: t.format, nbPages: t.pages.length })
       } catch (e) {
         erreurs.push(`templates/${fichier} : ${(e as Error).message}`)
       }

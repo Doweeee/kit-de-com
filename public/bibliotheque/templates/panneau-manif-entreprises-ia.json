@@ -1,8 +1,7 @@
 {
-  "versionFormat": 1,
+  "versionFormat": 2,
   "volet": "pause-ia",
   "statut": "officiel",
-  "fond": "#ffffff",
   "id": "panneau-manif-entreprises-ia",
   "titre": "Panneau manif : les entreprises d’IA jouent avec nos vies",
   "etiquettes": [
@@ -14,98 +13,103 @@
     "hauteur": 600,
     "unite": "mm"
   },
-  "elements": [
+  "pages": [
     {
-      "id": "ligne-1",
-      "type": "texte",
-      "editable": true,
-      "texte": "Les",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 70,
-      "couleur": "#000000",
-      "alignement": "centre",
-      "x": 24,
-      "y": 45,
-      "largeur": 352,
-      "interligne": 0.85
-    },
-    {
-      "id": "ligne-2",
-      "type": "texte",
-      "editable": true,
-      "texte": "ENTREPRISES",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 47,
-      "couleur": "#000000",
-      "alignement": "centre",
-      "x": 24,
-      "y": 124,
-      "largeur": 352,
-      "interligne": 0.85
-    },
-    {
-      "id": "ligne-3",
-      "type": "texte",
-      "editable": true,
-      "texte": "D’IA",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 106,
-      "couleur": "#ff9416",
-      "alignement": "centre",
-      "x": 24,
-      "y": 182,
-      "largeur": 352,
-      "interligne": 0.85
-    },
-    {
-      "id": "ligne-4",
-      "type": "texte",
-      "editable": true,
-      "texte": "JOUENT AVEC",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 49,
-      "couleur": "#000000",
-      "alignement": "centre",
-      "x": 24,
-      "y": 294,
-      "largeur": 352,
-      "interligne": 0.85
-    },
-    {
-      "id": "ligne-5",
-      "type": "texte",
-      "editable": true,
-      "texte": "NOS VIES",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 72,
-      "couleur": "#ff9416",
-      "alignement": "centre",
-      "x": 24,
-      "y": 354,
-      "largeur": 352,
-      "interligne": 0.85
-    },
-    {
-      "id": "barre",
-      "type": "rectangle",
-      "x": 35,
-      "y": 440,
-      "largeur": 330,
-      "hauteur": 18,
-      "couleur": "#ff9416"
-    },
-    {
-      "id": "logo",
-      "type": "image",
-      "source": "logos/logo-tshirt-blanc.svg",
-      "x": 62,
-      "y": 490,
-      "largeur": 276
+      "fond": "#ffffff",
+      "elements": [
+        {
+          "id": "ligne-1",
+          "type": "texte",
+          "editable": true,
+          "texte": "Les",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 76.71,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 1.114,
+          "x": 10.95,
+          "y": 52.34,
+          "largeur": 380
+        },
+        {
+          "id": "ligne-2",
+          "type": "texte",
+          "editable": true,
+          "texte": "ENTREPRISES",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 82.71,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 0.809,
+          "x": 10.55,
+          "y": 117.2,
+          "largeur": 380
+        },
+        {
+          "id": "ligne-3",
+          "type": "texte",
+          "editable": true,
+          "texte": "D’IA",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 121.29,
+          "couleur": "#ff9416",
+          "alignement": "centre",
+          "etirement": 1.183,
+          "x": 10.4,
+          "y": 176.37,
+          "largeur": 380
+        },
+        {
+          "id": "ligne-4",
+          "type": "texte",
+          "editable": true,
+          "texte": "JOUENT AVEC",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 73.71,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 0.899,
+          "x": 10,
+          "y": 284.97,
+          "largeur": 380
+        },
+        {
+          "id": "ligne-5",
+          "type": "texte",
+          "editable": true,
+          "texte": "NOS VIES",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 97.57,
+          "couleur": "#ff9416",
+          "alignement": "centre",
+          "etirement": 1.012,
+          "x": 10.15,
+          "y": 342.91,
+          "largeur": 380
+        },
+        {
+          "id": "barre",
+          "type": "rectangle",
+          "x": 35.2,
+          "y": 445,
+          "largeur": 329.6,
+          "hauteur": 19.3,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "logo",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 61.1,
+          "y": 486.8,
+          "largeur": 277.3
+        }
+      ]
     }
   ]
 }

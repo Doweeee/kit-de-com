@@ -4,7 +4,7 @@ import liste from 'virtual:liste-templates'
 import { t } from '../i18n'
 import type { Manifeste } from '../bibliotheque'
 import { chargerPolices } from '../polices'
-import { ajuster, chargerTemplate, dessinerTemplate } from '../rendu'
+import { ajuster, chargerTemplate, dessinerPage } from '../rendu'
 import type { ResumeTemplate } from '../template'
 
 const TAILLE_VIGNETTE = 260
@@ -14,7 +14,7 @@ const TAILLE_VIGNETTE = 260
 async function vignette(id: string): Promise<string> {
   const template = await chargerTemplate(id)
   const canvas = new StaticCanvas(document.createElement('canvas'))
-  await dessinerTemplate(canvas, template, false)
+  await dessinerPage(canvas, template.pages[0], false)
   ajuster(canvas, template.format, TAILLE_VIGNETTE, TAILLE_VIGNETTE)
   const url = canvas.toDataURL({ format: 'png', multiplier: 2 })
   canvas.dispose()
@@ -56,7 +56,7 @@ export function Modeles({ manifeste, volet }: { manifeste: Manifeste; volet: str
               </div>
               <div className="carte-corps">
                 <h3>{m.titre}</h3>
-                <p className="note">{decrireFormat(m.format)}</p>
+                <p className="note">{decrireFormat(m.format)}{m.nbPages > 1 && ` · ${t('modeles.pages', { nombre: String(m.nbPages) })}`}</p>
               </div>
             </a>
           </li>

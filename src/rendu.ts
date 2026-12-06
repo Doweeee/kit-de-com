@@ -1,29 +1,41 @@
 import { FabricImage, FabricObject, Rect, Textbox, loadSVGFromURL, util, type StaticCanvas } from 'fabric'
-import { migrerTemplate, type Element, type Format, type Template } from './template'
+import { migrerTemplate, type Element, type Format, type Page, type Template } from './template'
 
 // Depuis Fabric v7, left et top désignent le centre de l'objet par défaut.
 // On revient au coin supérieur gauche, comme dans le format des templates.
 FabricObject.ownDefaults.originX = 'left'
 FabricObject.ownDefaults.originY = 'top'
 
-const ALIGNEMENTS = { gauche: 'left', centre: 'center', droite: 'right' } as const
+const ALIGNEMENTS = { gauche: 'left', centre: 'center', droite: 'right', justifie: 'justify-left' } as const
+
+// `interligne` suit la convention CSS (hauteur de ligne / taille du texte).
+// Fabric multiplie en plus par un facteur fixe (1,13) : on le compense.
+const FACTEUR_LIGNE_FABRIC = 1.13
 
 const urlBibliotheque = (source: string) =>
   source.startsWith('data:') ? source : `${import.meta.env.BASE_URL}bibliotheque/${source}`
 
 async function creerObjet(e: Element): Promise<FabricObject> {
   if (e.type === 'texte') {
-    return new Textbox(e.texte, {
+    // Avec un étirement, la boîte est plus étroite avant mise à l'échelle :
+    // sa largeur finale reste celle du template.
+    const etirement = e.etirement ?? 1
+    const texte = new Textbox(e.texte, {
       left: e.x,
       top: e.y,
-      width: e.largeur,
+      width: e.largeur / etirement,
+      scaleX: etirement,
       fontFamily: e.police,
       fontWeight: e.graisse,
       fontSize: e.taille,
       fill: e.couleur,
       textAlign: ALIGNEMENTS[e.alignement],
-      lineHeight: e.interligne ?? 1,
+      lineHeight: (e.interligne ?? FACTEUR_LIGNE_FABRIC) / FACTEUR_LIGNE_FABRIC,
     })
+    for (const s of e.styles ?? []) {
+      texte.setSelectionStyles({ ...(s.couleur && { fill: s.couleur }), ...(s.graisse && { fontWeight: s.graisse }) }, s.debut, s.fin)
+    }
+    return texte
   }
   if (e.type === 'rectangle') {
     const c = e.contour
@@ -54,16 +66,16 @@ async function creerObjet(e: Element): Promise<FabricObject> {
   return objet
 }
 
-// Dessine le template sur le canevas. En mode édition, seuls les textes
-// marqués `editable` peuvent être sélectionnés et modifiés ; ils ne bougent
-// pas. Tout le reste est verrouillé. Renvoie l'élément de chaque objet.
-export async function dessinerTemplate(canvas: StaticCanvas, t: Template, edition: boolean) {
+// Dessine une page du template sur le canevas. En mode édition, seuls les
+// textes marqués `editable` peuvent être sélectionnés et modifiés ; ils ne
+// bougent pas. Tout le reste est verrouillé. Renvoie l'élément de chaque objet.
+export async function dessinerPage(canvas: StaticCanvas, page: Page, edition: boolean) {
   canvas.clear()
-  canvas.backgroundColor = t.fond
+  canvas.backgroundColor = page.fond
   const elements = new Map<FabricObject, Element>()
-  const objets = await Promise.all(t.elements.map(creerObjet))
+  const objets = await Promise.all(page.elements.map(creerObjet))
   objets.forEach((objet, i) => {
-    const e = t.elements[i]
+    const e = page.elements[i]
     if (e.rotation) objet.set({ angle: e.rotation })
     const editable = edition && e.type === 'texte' && e.editable === true
     objet.set(

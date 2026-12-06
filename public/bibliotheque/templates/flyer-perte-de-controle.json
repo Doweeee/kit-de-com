@@ -1,0 +1,420 @@
+{
+  "versionFormat": 2,
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "id": "flyer-perte-de-controle",
+  "titre": "Flyer perte de contrôle (recto verso)",
+  "etiquettes": [
+    "flyer"
+  ],
+  "format": {
+    "largeur": 152,
+    "hauteur": 214,
+    "unite": "mm"
+  },
+  "pages": [
+    {
+      "fond": "#ffffff",
+      "elements": [
+        {
+          "id": "logo",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 15,
+          "y": 4.07,
+          "largeur": 124.1
+        },
+        {
+          "id": "titre",
+          "type": "texte",
+          "editable": true,
+          "texte": "Nous sommes au\nbord de la perte de contrôle !",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 8.82,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.11,
+          "x": 4.5,
+          "y": 36.57,
+          "largeur": 143
+        },
+        {
+          "id": "barre",
+          "type": "rectangle",
+          "x": 18.2,
+          "y": 60.2,
+          "largeur": 115.6,
+          "hauteur": 4.5,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "intertitre-1-fond",
+          "type": "rectangle",
+          "x": 8.45,
+          "y": 74.9,
+          "largeur": 95.9,
+          "hauteur": 9.95,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "intertitre-1",
+          "type": "texte",
+          "editable": true,
+          "texte": "CE N’EST PLUS THÉORIQUE",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 6.703,
+          "couleur": "#ffffff",
+          "alignement": "gauche",
+          "interligne": 1.38,
+          "x": 10.7,
+          "y": 76.28,
+          "largeur": 99.1
+        },
+        {
+          "id": "texte-1",
+          "type": "texte",
+          "editable": true,
+          "texte": "Cet été 2026, des milliers d'agents IA se sont coordonnés en secret pendant des semaines, sont sortis de leur environnement censé être isolé et ont attaqué une entreprise réelle. Les incidents où l’IA entreprend des actions illégales ou dangereuses se multiplient.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 8.5,
+          "y": 87.69,
+          "largeur": 135.4
+        },
+        {
+          "id": "intertitre-2-fond",
+          "type": "rectangle",
+          "x": 8.45,
+          "y": 117.2,
+          "largeur": 79.9,
+          "hauteur": 9.95,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "intertitre-2",
+          "type": "texte",
+          "editable": true,
+          "texte": "LA COURSE CONTINUE",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 6.703,
+          "couleur": "#ffffff",
+          "alignement": "gauche",
+          "interligne": 1.38,
+          "x": 10.7,
+          "y": 118.38,
+          "largeur": 99.1
+        },
+        {
+          "id": "texte-2",
+          "type": "texte",
+          "editable": true,
+          "texte": "Quand un avion échoue à un test de sécurité, on n'en construit pas aussitôt un deux fois plus rapide. C'est pourtant la logique de l'industrie de l’IA : entreprises et États développent des systèmes toujours plus puissants, que personne ne contrôle.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 8.1,
+          "y": 129.89,
+          "largeur": 135.4
+        },
+        {
+          "id": "intertitre-3-fond",
+          "type": "rectangle",
+          "x": 8.45,
+          "y": 159.2,
+          "largeur": 93,
+          "hauteur": 10.1,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "intertitre-3",
+          "type": "texte",
+          "editable": true,
+          "texte": "UNE PAUSE EST NÉCESSAIRE",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 6.703,
+          "couleur": "#ffffff",
+          "alignement": "gauche",
+          "interligne": 1.38,
+          "x": 10.2,
+          "y": 160.58,
+          "largeur": 99.1
+        },
+        {
+          "id": "texte-3",
+          "type": "texte",
+          "editable": true,
+          "texte": "La seule solution raisonnable consiste à mettre en pause immédiatement l’entraînement des modèles de pointe à l’échelle mondiale.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 8.1,
+          "y": 171.99,
+          "largeur": 135.4
+        },
+        {
+          "id": "mention",
+          "type": "texte",
+          "editable": true,
+          "texte": "Ne pas jeter sur la voie publique",
+          "police": "Playfair Display",
+          "graisse": 400,
+          "taille": 4.233,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 78.3,
+          "y": 205.03,
+          "largeur": 70.2
+        }
+      ]
+    },
+    {
+      "fond": "#ffffff",
+      "elements": [
+        {
+          "id": "titre-fond",
+          "type": "rectangle",
+          "x": 11.77,
+          "y": 11,
+          "largeur": 128.7,
+          "hauteur": 13.8,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "titre-verso",
+          "type": "texte",
+          "editable": true,
+          "texte": "CE QUE NOUS DEMANDONS",
+          "police": "Roboto Slab",
+          "graisse": 700,
+          "taille": 9.275,
+          "couleur": "#ffffff",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 7.6,
+          "y": 13.1,
+          "largeur": 136.8
+        },
+        {
+          "id": "picto-1",
+          "type": "image",
+          "source": "logos/picto-blanc-et-noir.svg",
+          "x": 6.74,
+          "y": 38.19,
+          "largeur": 9.63
+        },
+        {
+          "id": "demande-1",
+          "type": "texte",
+          "editable": true,
+          "texte": "Des évaluations de sécurité obligatoires et indépendantes des modèles d’IA de pointe, avant et pendant leur déploiement.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 20.4,
+          "y": 35.39,
+          "largeur": 120.1
+        },
+        {
+          "id": "picto-2",
+          "type": "image",
+          "source": "logos/picto-blanc-et-noir.svg",
+          "x": 6.74,
+          "y": 59.39,
+          "largeur": 9.63
+        },
+        {
+          "id": "demande-2",
+          "type": "texte",
+          "editable": true,
+          "texte": "La déclaration obligatoire des incidents de sûreté et de sécurité liés à l’IA auprès des autorités de régulation et du public.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 20.4,
+          "y": 56.99,
+          "largeur": 120.1
+        },
+        {
+          "id": "picto-3",
+          "type": "image",
+          "source": "logos/picto-blanc-et-noir.svg",
+          "x": 6.74,
+          "y": 80.78,
+          "largeur": 9.63
+        },
+        {
+          "id": "demande-3",
+          "type": "texte",
+          "editable": true,
+          "texte": "Une coordination internationale sur la gouvernance des IA de pointe.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 20.4,
+          "y": 80.19,
+          "largeur": 120.1
+        },
+        {
+          "id": "picto-4",
+          "type": "image",
+          "source": "logos/picto-blanc-et-noir.svg",
+          "x": 6.74,
+          "y": 100.89,
+          "largeur": 9.63
+        },
+        {
+          "id": "demande-4",
+          "type": "texte",
+          "editable": true,
+          "texte": "Une pause dans le développement de modèles d’IA plus puissants, jusqu’à ce que leur contrôle puisse être démontré, et non simplement promis.",
+          "police": "Roboto",
+          "graisse": 400,
+          "taille": 4.939,
+          "couleur": "#000000",
+          "alignement": "justifie",
+          "interligne": 1.07,
+          "x": 20.4,
+          "y": 98.39,
+          "largeur": 120.1
+        },
+        {
+          "id": "cadre",
+          "type": "rectangle",
+          "x": 6.4,
+          "y": 125,
+          "largeur": 88.11,
+          "hauteur": 41.61,
+          "contour": {
+            "couleur": "#ff9416",
+            "epaisseur": 1.39
+          },
+          "arrondi": 2.7
+        },
+        {
+          "id": "accroche",
+          "type": "texte",
+          "editable": true,
+          "texte": "Les progrès en IA accélèrent\nchaque semaine.\nInformez-vous. Agissez.\nMaintenant.",
+          "police": "Roboto",
+          "graisse": 700,
+          "taille": 6.079,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.39,
+          "x": 10.2,
+          "y": 130.03,
+          "largeur": 81.8,
+          "styles": [
+            {
+              "debut": 69,
+              "fin": 80,
+              "couleur": "#ff9416"
+            }
+          ]
+        },
+        {
+          "id": "scannez",
+          "type": "texte",
+          "editable": true,
+          "texte": "Scannez pour agir.",
+          "police": "Open Sans",
+          "graisse": 400,
+          "taille": 4.233,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.38,
+          "x": 101.7,
+          "y": 125.33,
+          "largeur": 36.5
+        },
+        {
+          "id": "qr",
+          "type": "image",
+          "source": "images/qr-pauseia-campagnes.svg",
+          "x": 103.8,
+          "y": 133.5,
+          "largeur": 32.3
+        },
+        {
+          "id": "barre-verso",
+          "type": "rectangle",
+          "x": 18.2,
+          "y": 176.5,
+          "largeur": 115.6,
+          "hauteur": 2.4,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "rejoindre",
+          "type": "texte",
+          "editable": true,
+          "texte": "Informez-vous et rejoignez-nous : pauseia.fr",
+          "police": "Roboto Slab",
+          "graisse": 700,
+          "taille": 6.429,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.4,
+          "x": 7.6,
+          "y": 183.47,
+          "largeur": 136.8,
+          "styles": [
+            {
+              "debut": 34,
+              "fin": 44,
+              "couleur": "#ff9416"
+            }
+          ]
+        },
+        {
+          "id": "logo-verso",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 47.6,
+          "y": 194.2,
+          "largeur": 59.9
+        },
+        {
+          "id": "mention-verso",
+          "type": "texte",
+          "editable": true,
+          "texte": "Ne pas jeter sur la voie publique",
+          "police": "Playfair Display",
+          "graisse": 400,
+          "taille": 3.528,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "interligne": 1.35,
+          "x": 5.15,
+          "y": 147.8,
+          "largeur": 70.2,
+          "rotation": 90
+        }
+      ]
+    }
+  ]
+}

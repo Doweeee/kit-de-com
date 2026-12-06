@@ -44,10 +44,13 @@ Un modèle est un fichier `public/bibliotheque/templates/<id>.json`, dont le nom
 
 Contenu, voir `src/template.ts` :
 
-- `versionFormat` (1), `titre`, `volet`, `statut`, `etiquettes` ;
+- `versionFormat` (2), `titre`, `volet`, `statut`, `etiquettes` ;
 - `format` : `largeur`, `hauteur` et `unite` (`mm` pour un support imprimé, `px` pour un visuel d'écran). Toutes les positions et tailles du modèle sont dans cette unité ;
-- `fond` et la liste des `elements`, dessinés dans l'ordre : `texte`, `rectangle` ou `image` (`source` : chemin dans la bibliothèque, ou image intégrée en `data:`). Un texte avec `"editable": true` se modifie dans l'éditeur ; tout le reste est verrouillé.
-- Options : `rotation` (degrés) sur tout élément ; pour un rectangle, `contour` (`couleur`, `epaisseur`, `tirets`) et `arrondi` ; pour un texte, `copieDe` (id d'un texte éditable dont il reprend chaque modification, utile pour plusieurs exemplaires sur une même page).
+- `pages` : une ou plusieurs pages (recto, verso...), chacune avec son `fond` et ses `elements`, dessinés dans l'ordre : `texte`, `rectangle` ou `image` (`source` : chemin dans la bibliothèque, ou image intégrée en `data:`). Un texte avec `"editable": true` se modifie dans l'éditeur ; tout le reste est verrouillé.
+- Options d'un texte : `alignement` (`gauche`, `centre`, `droite`, `justifie`), `interligne` (comme en CSS : hauteur de ligne divisée par la taille), `styles` (passages en couleur ou en gras, repérés par position de caractère), `etirement` (lettres élargies ou resserrées), `copieDe` (id d'un texte éditable dont il reprend chaque modification, pour plusieurs exemplaires sur une même page).
+- Autres options : `rotation` (degrés) sur tout élément ; pour un rectangle, `contour` (`couleur`, `epaisseur`, `tirets`) et `arrondi`.
+
+Un fichier au format 1 (une seule page, `fond` et `elements` à la racine) est converti automatiquement à la lecture.
 
 Les images propres aux modèles (QR code, illustrations) sont dans `public/bibliotheque/images/`. Le QR code `qr-pauseia-campagnes.svg` mène à https://pauseia.fr/fr/campagnes.
 

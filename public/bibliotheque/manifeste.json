@@ -564,7 +564,8 @@
           "style": "normal",
           "fichier": "libre-franklin-800-normal.woff2"
         }
-      ]
+      ],
+      "groupe": "Charte"
     },
     {
       "id": "inter",
@@ -609,7 +610,8 @@
           "style": "italic",
           "fichier": "inter-700-italic.woff2"
         }
-      ]
+      ],
+      "groupe": "Charte"
     },
     {
       "id": "saira-condensed",
@@ -629,7 +631,8 @@
           "style": "normal",
           "fichier": "saira-condensed-700-normal.woff2"
         }
-      ]
+      ],
+      "groupe": "Charte"
     },
     {
       "id": "montserrat",
@@ -659,7 +662,8 @@
           "style": "normal",
           "fichier": "montserrat-900-normal.woff2"
         }
-      ]
+      ],
+      "groupe": "Charte"
     },
     {
       "id": "roboto-slab",
@@ -679,7 +683,8 @@
           "style": "normal",
           "fichier": "roboto-slab-300-normal.woff2"
         }
-      ]
+      ],
+      "groupe": "Charte"
     },
     {
       "id": "caveat",
@@ -698,6 +703,127 @@
           "poids": 400,
           "style": "normal",
           "fichier": "caveat-400-normal.woff2"
+        }
+      ],
+      "groupe": "Charte"
+    },
+    {
+      "id": "barlow-condensed",
+      "famille": "Barlow Condensed",
+      "volets": [
+        "pause-ia"
+      ],
+      "groupe": "Polices des modèles",
+      "usage": "Reprise des visuels Canva existants.",
+      "licence": "LICENCE-barlow-condensed.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "canva"
+      ],
+      "fichiers": [
+        {
+          "poids": 900,
+          "style": "normal",
+          "fichier": "barlow-condensed-900-normal.woff2"
+        }
+      ]
+    },
+    {
+      "id": "roboto",
+      "famille": "Roboto",
+      "volets": [
+        "pause-ia"
+      ],
+      "groupe": "Polices des modèles",
+      "usage": "Reprise des visuels Canva existants.",
+      "licence": "LICENCE-roboto.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "canva"
+      ],
+      "fichiers": [
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "roboto-400-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "roboto-700-normal.woff2"
+        }
+      ]
+    },
+    {
+      "id": "roboto-slab-canva",
+      "famille": "Roboto Slab",
+      "volets": [
+        "pause-ia"
+      ],
+      "groupe": "Polices des modèles",
+      "usage": "Reprise des visuels Canva existants.",
+      "licence": "LICENCE-roboto-slab.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "canva"
+      ],
+      "fichiers": [
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "roboto-slab-400-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "roboto-slab-700-normal.woff2"
+        }
+      ]
+    },
+    {
+      "id": "open-sans",
+      "famille": "Open Sans",
+      "volets": [
+        "pause-ia"
+      ],
+      "groupe": "Polices des modèles",
+      "usage": "Reprise des visuels Canva existants.",
+      "licence": "LICENCE-open-sans.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "canva"
+      ],
+      "fichiers": [
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "open-sans-400-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "open-sans-700-normal.woff2"
+        }
+      ]
+    },
+    {
+      "id": "playfair-display",
+      "famille": "Playfair Display",
+      "volets": [
+        "pause-ia"
+      ],
+      "groupe": "Polices des modèles",
+      "usage": "Reprise des visuels Canva existants.",
+      "licence": "LICENCE-playfair-display.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "canva"
+      ],
+      "fichiers": [
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "playfair-display-400-normal.woff2"
         }
       ]
     }
@@ -718,6 +844,23 @@
       "etiquettes": [
         "logo"
       ]
+    },
+    {
+      "id": "logo-texte-noir",
+      "nom": "Logo, texte noir",
+      "apercu": "logo-texte-noir.svg",
+      "telechargements": [
+        "logo-texte-noir.svg"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ],
+      "note": "Version des affiches et du fichier source Illustrator."
     },
     {
       "id": "logo-fond-sombre",
@@ -872,7 +1015,7 @@
     {
       "id": "source-illustrator",
       "nom": "Fichier source Illustrator",
-      "apercu": "logo-tshirt-blanc.svg",
+      "apercu": "logo-texte-noir.svg",
       "telechargements": [
         "logo-source-illustrator.ai"
       ],
@@ -884,7 +1027,7 @@
       "etiquettes": [
         "source"
       ],
-      "note": "Pour les graphistes (Adobe Illustrator). Aperçu indicatif : dans ce fichier, tout le texte « PAUSE IA » est en noir."
+      "note": "Pour les graphistes (Adobe Illustrator)."
     }
   ]
 }

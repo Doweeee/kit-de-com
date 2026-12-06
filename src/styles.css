@@ -34,7 +34,7 @@ button:disabled { opacity: 0.5; cursor: wait; }
 .codes button { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; padding: 0.25rem 0.5rem; min-width: 5.5rem; }
 .carte .note { margin: 0; font-size: 0.9rem; }
 .police { border-top: 1px solid #e5e1dc; padding: 1rem 0; }
-.police h2 { margin: 0 0 0.25rem; }
+.police h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
 .specimen { font-size: 1.6rem; margin: 0.4rem 0; overflow-wrap: anywhere; }
 .liens-charte { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0; list-style: none; font-size: 1.2rem; }
 nav a[aria-current='page'] { font-weight: 700; color: var(--encre); text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
@@ -95,3 +95,6 @@ nav a[aria-current='page'] { font-weight: 700; color: var(--encre); text-decorat
 .pastille-couleur { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
 .pastille-couleur[aria-pressed='true'] { outline: 3px solid var(--encre); outline-offset: 2px; }
 .pastille-couleur:hover:not(:disabled) { background: inherit; transform: scale(1.1); }
+.pages { flex-direction: column; align-items: center; gap: 1.5rem; }
+.page { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+@media (min-width: 60rem) { .panneau { position: sticky; top: 1rem; } }

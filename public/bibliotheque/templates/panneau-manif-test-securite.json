@@ -1,8 +1,7 @@
 {
-  "versionFormat": 1,
+  "versionFormat": 2,
   "volet": "pause-ia",
   "statut": "officiel",
-  "fond": "#ffffff",
   "id": "panneau-manif-test-securite",
   "titre": "Panneau manif : test de sécurité échoué",
   "etiquettes": [
@@ -14,66 +13,101 @@
     "hauteur": 600,
     "unite": "mm"
   },
-  "elements": [
+  "pages": [
     {
-      "id": "rond",
-      "type": "rectangle",
-      "x": 106,
-      "y": 43,
-      "largeur": 188,
-      "hauteur": 188,
-      "couleur": "#ff9416",
-      "arrondi": 94
-    },
-    {
-      "id": "point-exclamation-barre",
-      "type": "rectangle",
-      "x": 181,
-      "y": 73,
-      "largeur": 39,
-      "hauteur": 88,
-      "couleur": "#ffffff"
-    },
-    {
-      "id": "point-exclamation-point",
-      "type": "rectangle",
-      "x": 182,
-      "y": 169,
-      "largeur": 37,
-      "hauteur": 33,
-      "couleur": "#ffffff"
-    },
-    {
-      "id": "titre",
-      "type": "texte",
-      "editable": true,
-      "texte": "TEST DE\nSÉCURITÉ\nÉCHOUÉ",
-      "police": "Libre Franklin",
-      "graisse": 800,
-      "taille": 67,
-      "couleur": "#000000",
-      "alignement": "centre",
-      "x": 24,
-      "y": 240,
-      "largeur": 352,
-      "interligne": 0.9
-    },
-    {
-      "id": "barre",
-      "type": "rectangle",
-      "x": 35,
-      "y": 462,
-      "largeur": 330,
-      "hauteur": 18,
-      "couleur": "#ff9416"
-    },
-    {
-      "id": "logo",
-      "type": "image",
-      "source": "logos/logo-tshirt-blanc.svg",
-      "x": 61,
-      "y": 503,
-      "largeur": 277
+      "fond": "#ffffff",
+      "elements": [
+        {
+          "id": "rond",
+          "type": "rectangle",
+          "x": 105.3,
+          "y": 43.7,
+          "largeur": 188.9,
+          "hauteur": 188.9,
+          "couleur": "#ff9416",
+          "arrondi": 94.45
+        },
+        {
+          "id": "exclamation-barre",
+          "type": "rectangle",
+          "x": 180.7,
+          "y": 73.3,
+          "largeur": 38.9,
+          "hauteur": 87.5,
+          "couleur": "#ffffff"
+        },
+        {
+          "id": "exclamation-point",
+          "type": "rectangle",
+          "x": 181.5,
+          "y": 169.3,
+          "largeur": 36.8,
+          "hauteur": 33.1,
+          "couleur": "#ffffff"
+        },
+        {
+          "id": "ligne-1",
+          "type": "texte",
+          "editable": true,
+          "texte": "TEST DE",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 85,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 1.146,
+          "x": 9.5,
+          "y": 224.92,
+          "largeur": 380
+        },
+        {
+          "id": "ligne-2",
+          "type": "texte",
+          "editable": true,
+          "texte": "SÉCURITÉ",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 81.29,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 1.135,
+          "x": 10.55,
+          "y": 299.49,
+          "largeur": 380
+        },
+        {
+          "id": "ligne-3",
+          "type": "texte",
+          "editable": true,
+          "texte": "ÉCHOUÉ",
+          "police": "Barlow Condensed",
+          "graisse": 900,
+          "taille": 93,
+          "couleur": "#000000",
+          "alignement": "centre",
+          "etirement": 1.237,
+          "x": 10.25,
+          "y": 367.96,
+          "largeur": 380
+        },
+        {
+          "id": "barre",
+          "type": "rectangle",
+          "x": 35.4,
+          "y": 462.7,
+          "largeur": 328.9,
+          "hauteur": 18.5,
+          "couleur": "#ff9416"
+        },
+        {
+          "id": "logo",
+          "type": "image",
+          "source": "logos/logo-texte-noir.svg",
+          "x": 61.1,
+          "y": 501.3,
+          "largeur": 277.3
+        }
+      ]
     }
   ]
 }

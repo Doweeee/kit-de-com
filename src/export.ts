@@ -50,31 +50,33 @@ export async function exporterImage(
   return versBlob(rendreBande(canvas, scene, largeurPx, 0, hauteurPx(scene, largeurPx)), type)
 }
 
-// PDF d'une page aux dimensions données (en points), contenant la scène rendue
-// à la largeur demandée en pixels.
+// PDF avec une page par canevas, aux dimensions données (en points), chaque
+// scène étant rendue à la largeur demandée en pixels.
 export async function exporterPdf(
-  canvas: StaticCanvas,
+  canevas: StaticCanvas[],
   scene: TailleScene,
   largeurPt: number,
   hauteurPt: number,
   largeurPx: number,
 ): Promise<Blob> {
-  preparer(canvas)
   const totalPx = hauteurPx(scene, largeurPx)
   const ptParPx = hauteurPt / totalPx
 
   const pdf = await PDFDocument.create()
-  const page = pdf.addPage([largeurPt, hauteurPt])
-  for (let hautPx = 0; hautPx < totalPx; hautPx += BANDE_MAX_PX) {
-    const bandePx = Math.min(BANDE_MAX_PX, totalPx - hautPx)
-    const el = rendreBande(canvas, scene, largeurPx, hautPx, bandePx)
-    const image = await pdf.embedPng(await (await versBlob(el, 'image/png')).arrayBuffer())
-    page.drawImage(image, {
-      x: 0,
-      y: hauteurPt - (hautPx + bandePx) * ptParPx,
-      width: largeurPt,
-      height: bandePx * ptParPx,
-    })
+  for (const canvas of canevas) {
+    preparer(canvas)
+    const page = pdf.addPage([largeurPt, hauteurPt])
+    for (let hautPx = 0; hautPx < totalPx; hautPx += BANDE_MAX_PX) {
+      const bandePx = Math.min(BANDE_MAX_PX, totalPx - hautPx)
+      const el = rendreBande(canvas, scene, largeurPx, hautPx, bandePx)
+      const image = await pdf.embedPng(await (await versBlob(el, 'image/png')).arrayBuffer())
+      page.drawImage(image, {
+        x: 0,
+        y: hauteurPt - (hautPx + bandePx) * ptParPx,
+        width: largeurPt,
+        height: bandePx * ptParPx,
+      })
+    }
   }
   return new Blob([(await pdf.save()) as Uint8Array<ArrayBuffer>], { type: 'application/pdf' })
 }

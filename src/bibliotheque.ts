@@ -13,7 +13,8 @@ export type Volet = { id: string; nom: string; description: string; couleur: str
 // `groupe` : titre de la section où la couleur est affichée.
 export type Couleur = Commun & { nom: string; hex: string; usage: string; groupe: string }
 export type FichierPolice = { poids: number; style: 'normal' | 'italic'; fichier: string }
-export type Police = Commun & { famille: string; usage: string; licence: string; fichiers: FichierPolice[] }
+// `groupe` : titre de la section où la police est affichée.
+export type Police = Commun & { famille: string; usage: string; groupe: string; licence: string; fichiers: FichierPolice[] }
 // `apercu` : image affichée (SVG ou PNG). `telechargements` : fichiers proposés.
 export type Logo = Commun & { nom: string; apercu: string; telechargements: string[]; fond: string; note?: string }
 
@@ -81,6 +82,7 @@ export function valider(m: Manifeste, existe: (chemin: string) => boolean): stri
   }
   for (const p of m.polices) {
     verifierCommun('police', p)
+    if (!p.groupe) erreurs.push(`police "${p.id}" : "groupe" manquant`)
     if (!existe(cheminPolice(p.licence))) erreurs.push(`police "${p.id}" : licence ${p.licence} introuvable`)
     for (const f of p.fichiers ?? []) {
       if (!existe(cheminPolice(f.fichier))) erreurs.push(`police "${p.id}" : fichier ${f.fichier} introuvable`)
