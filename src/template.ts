@@ -35,6 +35,8 @@ export type ElementTexte = Base & {
   // Étirement horizontal des lettres (1 = normal), pour reproduire un
   // lettrage d'origine plus large ou plus serré que la police.
   etirement?: number
+  // Espacement entre les lettres, en millièmes de la taille (négatif : serré).
+  espacement?: number
   styles?: Style[]
   editable?: boolean
   copieDe?: string
@@ -120,6 +122,7 @@ export function validerTemplate(t: Template, m: Manifeste, existe: (chemin: stri
         if (!['gauche', 'centre', 'droite', 'justifie'].includes(e.alignement)) erreurs.push(`${el} : alignement "${e.alignement}" inconnu`)
         if (!(e.taille > 0)) erreurs.push(`${el} : taille invalide`)
         if (e.etirement !== undefined && !(e.etirement > 0)) erreurs.push(`${el} : étirement invalide`)
+        if (e.espacement !== undefined && typeof e.espacement !== 'number') erreurs.push(`${el} : espacement invalide`)
         for (const s of e.styles ?? []) {
           if (!(s.debut >= 0 && s.fin > s.debut && s.fin <= e.texte.length)) erreurs.push(`${el} : style ${s.debut}-${s.fin} hors du texte`)
           if (s.couleur !== undefined && !couleurValide(s.couleur)) erreurs.push(`${el} : couleur de style "${s.couleur}" hors de la charte du volet`)

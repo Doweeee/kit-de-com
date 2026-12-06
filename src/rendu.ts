@@ -25,6 +25,7 @@ async function creerObjet(e: Element): Promise<FabricObject> {
       top: e.y,
       width: e.largeur / etirement,
       scaleX: etirement,
+      charSpacing: e.espacement ?? 0,
       fontFamily: e.police,
       fontWeight: e.graisse,
       fontSize: e.taille,

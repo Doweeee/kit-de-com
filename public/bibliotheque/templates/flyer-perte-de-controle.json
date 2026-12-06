@@ -19,7 +19,7 @@
         {
           "id": "logo",
           "type": "image",
-          "source": "logos/logo-texte-noir.svg",
+          "source": "logos/logo-visuels.svg",
           "x": 15,
           "y": 4.07,
           "largeur": 124.1
@@ -46,7 +46,7 @@
           "y": 60.2,
           "largeur": 115.6,
           "hauteur": 4.5,
-          "couleur": "#ff9416"
+          "couleur": "#f3900f"
         },
         {
           "id": "intertitre-1-fond",
@@ -55,7 +55,7 @@
           "y": 74.9,
           "largeur": 95.9,
           "hauteur": 9.95,
-          "couleur": "#ff9416"
+          "couleur": "#f3900f"
         },
         {
           "id": "intertitre-1",
@@ -94,7 +94,7 @@
           "y": 117.2,
           "largeur": 79.9,
           "hauteur": 9.95,
-          "couleur": "#ff9416"
+          "couleur": "#f3900f"
         },
         {
           "id": "intertitre-2",
@@ -133,7 +133,7 @@
           "y": 159.2,
           "largeur": 93,
           "hauteur": 10.1,
-          "couleur": "#ff9416"
+          "couleur": "#f3900f"
         },
         {
           "id": "intertitre-3",
@@ -192,7 +192,7 @@
           "y": 11,
           "largeur": 128.7,
           "hauteur": 13.8,
-          "couleur": "#ff9416"
+          "couleur": "#f3900f"
         },
         {
           "id": "titre-verso",
@@ -211,11 +211,31 @@
         },
         {
           "id": "picto-1",
-          "type": "image",
-          "source": "logos/picto-blanc-et-noir.svg",
+          "type": "rectangle",
           "x": 6.74,
           "y": 38.19,
-          "largeur": 9.63
+          "largeur": 9.63,
+          "hauteur": 9.63,
+          "couleur": "#fd7d01",
+          "arrondi": 4.815
+        },
+        {
+          "id": "picto-1-barre-1",
+          "type": "rectangle",
+          "x": 9.77345,
+          "y": 40.93455,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
+        },
+        {
+          "id": "picto-1-barre-2",
+          "type": "rectangle",
+          "x": 12.0365,
+          "y": 40.93455,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
         },
         {
           "id": "demande-1",
@@ -234,11 +254,31 @@
         },
         {
           "id": "picto-2",
-          "type": "image",
-          "source": "logos/picto-blanc-et-noir.svg",
+          "type": "rectangle",
           "x": 6.74,
           "y": 59.39,
-          "largeur": 9.63
+          "largeur": 9.63,
+          "hauteur": 9.63,
+          "couleur": "#fd7d01",
+          "arrondi": 4.815
+        },
+        {
+          "id": "picto-2-barre-1",
+          "type": "rectangle",
+          "x": 9.77345,
+          "y": 62.134550000000004,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
+        },
+        {
+          "id": "picto-2-barre-2",
+          "type": "rectangle",
+          "x": 12.0365,
+          "y": 62.134550000000004,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
         },
         {
           "id": "demande-2",
@@ -257,11 +297,31 @@
         },
         {
           "id": "picto-3",
-          "type": "image",
-          "source": "logos/picto-blanc-et-noir.svg",
+          "type": "rectangle",
           "x": 6.74,
           "y": 80.78,
-          "largeur": 9.63
+          "largeur": 9.63,
+          "hauteur": 9.63,
+          "couleur": "#fd7d01",
+          "arrondi": 4.815
+        },
+        {
+          "id": "picto-3-barre-1",
+          "type": "rectangle",
+          "x": 9.77345,
+          "y": 83.52455,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
+        },
+        {
+          "id": "picto-3-barre-2",
+          "type": "rectangle",
+          "x": 12.0365,
+          "y": 83.52455,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
         },
         {
           "id": "demande-3",
@@ -280,11 +340,31 @@
         },
         {
           "id": "picto-4",
-          "type": "image",
-          "source": "logos/picto-blanc-et-noir.svg",
+          "type": "rectangle",
           "x": 6.74,
           "y": 100.89,
-          "largeur": 9.63
+          "largeur": 9.63,
+          "hauteur": 9.63,
+          "couleur": "#fd7d01",
+          "arrondi": 4.815
+        },
+        {
+          "id": "picto-4-barre-1",
+          "type": "rectangle",
+          "x": 9.77345,
+          "y": 103.63455,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
+        },
+        {
+          "id": "picto-4-barre-2",
+          "type": "rectangle",
+          "x": 12.0365,
+          "y": 103.63455,
+          "largeur": 1.20375,
+          "hauteur": 4.285350000000001,
+          "couleur": "#ffffff"
         },
         {
           "id": "demande-4",
@@ -366,7 +446,7 @@
           "y": 176.5,
           "largeur": 115.6,
           "hauteur": 2.4,
-          "couleur": "#ff9416"
+          "couleur": "#f3900f"
         },
         {
           "id": "rejoindre",
@@ -386,14 +466,14 @@
             {
               "debut": 34,
               "fin": 44,
-              "couleur": "#ff9416"
+              "couleur": "#f7931d"
             }
           ]
         },
         {
           "id": "logo-verso",
           "type": "image",
-          "source": "logos/logo-texte-noir.svg",
+          "source": "logos/logo-visuels.svg",
           "x": 47.6,
           "y": 194.2,
           "largeur": 59.9

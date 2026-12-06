@@ -60,6 +60,18 @@
       ]
     },
     {
+      "id": "pia-orange-pauseai",
+      "nom": "Orange PauseAI",
+      "hex": "#f7931d",
+      "groupe": "Marque",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Couleur de PauseAI, utilisée dans les visuels existants.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
       "id": "pia-bleu-sombre",
       "nom": "Bleu sombre",
       "hex": "#0e2433",
@@ -189,6 +201,150 @@
       "etiquettes": [
         "texte"
       ]
+    },
+    {
+      "id": "aff-orange",
+      "nom": "Orange des affiches",
+      "hex": "#fd7f02",
+      "groupe": "Affiches",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Titres en couleur, rond, point d’exclamation et barre des panneaux de manifestation.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "aff-noir",
+      "nom": "Noir",
+      "hex": "#000000",
+      "groupe": "Affiches",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Titres des panneaux.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "aff-blanc",
+      "nom": "Blanc",
+      "hex": "#ffffff",
+      "groupe": "Affiches",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Fond, barres du pictogramme et point d’exclamation.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "aff-logo-orange",
+      "nom": "Orange du logo",
+      "hex": "#f3900f",
+      "groupe": "Affiches",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Rond du logo sur les affiches et les flyers.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "aff-logo-encre",
+      "nom": "Encre du logo",
+      "hex": "#1a1916",
+      "groupe": "Affiches",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte « PAUSE » du logo.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "aff-logo-ia",
+      "nom": "Encre du logo, IA",
+      "hex": "#10131c",
+      "groupe": "Affiches",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte « IA » du logo.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fly-orange-bandeaux",
+      "nom": "Orange des bandeaux",
+      "hex": "#f3900f",
+      "groupe": "Flyers et bandeaux",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Fonds des intertitres et du titre du verso, filets.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fly-orange-cadres",
+      "nom": "Orange des cadres",
+      "hex": "#ff9416",
+      "groupe": "Flyers et bandeaux",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Cadres, QR code, mots en valeur (« internationale: », « orange ! », « Maintenant. »).",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fly-orange-pauseai",
+      "nom": "Orange PauseAI",
+      "hex": "#f7931d",
+      "groupe": "Flyers et bandeaux",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Lien pauseia.fr, flèche du bandeau.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fly-orange-pictos",
+      "nom": "Orange des pictogrammes",
+      "hex": "#fd7d01",
+      "groupe": "Flyers et bandeaux",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Pictogrammes des demandes, au verso du flyer.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fly-noir",
+      "nom": "Noir",
+      "hex": "#000000",
+      "groupe": "Flyers et bandeaux",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Textes.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fly-blanc",
+      "nom": "Blanc",
+      "hex": "#ffffff",
+      "groupe": "Flyers et bandeaux",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Fond, intertitres sur les bandeaux orange.",
+      "statut": "officiel",
+      "etiquettes": []
     },
     {
       "id": "fr-blanc",
@@ -708,23 +864,21 @@
       "groupe": "Charte"
     },
     {
-      "id": "barlow-condensed",
-      "famille": "Barlow Condensed",
+      "id": "barlow",
+      "famille": "Barlow",
       "volets": [
         "pause-ia"
       ],
-      "groupe": "Polices des modèles",
-      "usage": "Reprise des visuels Canva existants.",
-      "licence": "LICENCE-barlow-condensed.txt",
+      "groupe": "Affiches",
+      "usage": "Titres des panneaux de manifestation. Leur lettrage d’origine est une image : Barlow 900, lettres resserrées, est la police libre la plus proche.",
+      "licence": "LICENCE-barlow.txt",
       "statut": "officiel",
-      "etiquettes": [
-        "canva"
-      ],
+      "etiquettes": [],
       "fichiers": [
         {
           "poids": 900,
           "style": "normal",
-          "fichier": "barlow-condensed-900-normal.woff2"
+          "fichier": "barlow-900-normal.woff2"
         }
       ]
     },
@@ -734,13 +888,11 @@
       "volets": [
         "pause-ia"
       ],
-      "groupe": "Polices des modèles",
-      "usage": "Reprise des visuels Canva existants.",
+      "groupe": "Flyers et bandeaux",
+      "usage": "Titres, intertitres et textes des flyers et bandeaux.",
       "licence": "LICENCE-roboto.txt",
       "statut": "officiel",
-      "etiquettes": [
-        "canva"
-      ],
+      "etiquettes": [],
       "fichiers": [
         {
           "poids": 400,
@@ -760,13 +912,11 @@
       "volets": [
         "pause-ia"
       ],
-      "groupe": "Polices des modèles",
-      "usage": "Reprise des visuels Canva existants.",
+      "groupe": "Flyers et bandeaux",
+      "usage": "Titre du verso du flyer, textes du bandeau.",
       "licence": "LICENCE-roboto-slab.txt",
       "statut": "officiel",
-      "etiquettes": [
-        "canva"
-      ],
+      "etiquettes": [],
       "fichiers": [
         {
           "poids": 400,
@@ -786,13 +936,11 @@
       "volets": [
         "pause-ia"
       ],
-      "groupe": "Polices des modèles",
-      "usage": "Reprise des visuels Canva existants.",
+      "groupe": "Flyers et bandeaux",
+      "usage": "Petites mentions (« Scannez pour agir. », « Informez vous sur pauseia.fr »).",
       "licence": "LICENCE-open-sans.txt",
       "statut": "officiel",
-      "etiquettes": [
-        "canva"
-      ],
+      "etiquettes": [],
       "fichiers": [
         {
           "poids": 400,
@@ -812,13 +960,11 @@
       "volets": [
         "pause-ia"
       ],
-      "groupe": "Polices des modèles",
-      "usage": "Reprise des visuels Canva existants.",
+      "groupe": "Flyers et bandeaux",
+      "usage": "Mention « Ne pas jeter sur la voie publique ».",
       "licence": "LICENCE-playfair-display.txt",
       "statut": "officiel",
-      "etiquettes": [
-        "canva"
-      ],
+      "etiquettes": [],
       "fichiers": [
         {
           "poids": 400,
@@ -861,6 +1007,23 @@
         "logo"
       ],
       "note": "Version des affiches et du fichier source Illustrator."
+    },
+    {
+      "id": "logo-visuels",
+      "nom": "Logo des affiches et flyers",
+      "apercu": "logo-visuels.svg",
+      "telechargements": [
+        "logo-visuels.svg"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ],
+      "note": "Couleurs relevées sur les affiches et flyers existants."
     },
     {
       "id": "logo-fond-sombre",
