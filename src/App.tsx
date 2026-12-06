@@ -1,33 +1,39 @@
 import { useEffect, useState } from 'react'
 import { t } from './i18n'
-import { cheminCourant } from './routage'
+import { segments } from './routage'
+import { useManifeste } from './useManifeste'
 import { Accueil } from './pages/Accueil'
 import { APropos } from './pages/APropos'
-import { Couleurs } from './pages/Couleurs'
-import { Logos } from './pages/Logos'
-import { Polices } from './pages/Polices'
+import { Chargement } from './pages/Chargement'
 import { TestExport } from './pages/TestExport'
-
-const PAGES: Record<string, () => React.ReactNode> = {
-  '/': () => <Accueil />,
-  '/couleurs': () => <Couleurs />,
-  '/polices': () => <Polices />,
-  '/logos': () => <Logos />,
-  '/a-propos': () => <APropos />,
-  '/test-export': () => <TestExport />,
-}
+import { PageVolet } from './pages/PageVolet'
 
 export function App() {
-  // On suit le hash complet (chemin et filtres) pour redessiner à chaque changement.
+  // On suit le hash pour redessiner à chaque changement de page.
   const [, setHash] = useState(window.location.hash)
-
   useEffect(() => {
     const surChangement = () => setHash(window.location.hash)
     window.addEventListener('hashchange', surChangement)
     return () => window.removeEventListener('hashchange', surChangement)
   }, [])
 
-  const page = PAGES[cheminCourant()]
+  const { manifeste, erreur } = useManifeste()
+  const [premier, second] = segments()
+  const volet = manifeste?.volets.find((v) => v.id === premier)
+
+  let page
+  if (!manifeste) page = <Chargement erreur={erreur} />
+  else if (!premier) page = <Accueil manifeste={manifeste} />
+  else if (volet) page = <PageVolet manifeste={manifeste} volet={volet} onglet={second} />
+  else if (premier === 'a-propos') page = <APropos />
+  else if (premier === 'test-export') page = <TestExport />
+  else
+    page = (
+      <main>
+        <h1>{t('introuvable.titre')}</h1>
+        <a href="#/">{t('introuvable.retour')}</a>
+      </main>
+    )
 
   return (
     <>
@@ -37,20 +43,17 @@ export function App() {
           {t('site.titre')}
         </a>
         <nav>
-          <a href="#/couleurs">{t('nav.couleurs')}</a>
-          <a href="#/polices">{t('nav.polices')}</a>
-          <a href="#/logos">{t('nav.logos')}</a>
-          <a href="#/a-propos">{t('nav.aPropos')}</a>
+          {manifeste?.volets.map((v) => (
+            <a key={v.id} href={`#/${v.id}`} aria-current={premier === v.id ? 'page' : undefined}>
+              {v.nom}
+            </a>
+          ))}
+          <a href="#/a-propos" aria-current={premier === 'a-propos' ? 'page' : undefined}>
+            {t('nav.aPropos')}
+          </a>
         </nav>
       </header>
-      {page ? (
-        page()
-      ) : (
-        <main>
-          <h1>{t('introuvable.titre')}</h1>
-          <a href="#/">{t('introuvable.retour')}</a>
-        </main>
-      )}
+      {page}
     </>
   )
 }

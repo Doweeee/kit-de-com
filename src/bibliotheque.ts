@@ -9,11 +9,13 @@ export type Statut = (typeof STATUTS)[number]
 
 type Commun = { id: string; volets: string[]; statut: Statut; etiquettes: string[] }
 
-export type Volet = { id: string; nom: string }
-export type Couleur = Commun & { nom: string; hex: string; usage: string }
+export type Volet = { id: string; nom: string; description: string; couleur: string }
+// `groupe` : titre de la section où la couleur est affichée.
+export type Couleur = Commun & { nom: string; hex: string; usage: string; groupe: string }
 export type FichierPolice = { poids: number; style: 'normal' | 'italic'; fichier: string }
 export type Police = Commun & { famille: string; usage: string; licence: string; fichiers: FichierPolice[] }
-export type Logo = Commun & { nom: string; fichier: string; fond: string }
+// `apercu` : image affichée (SVG ou PNG). `telechargements` : fichiers proposés.
+export type Logo = Commun & { nom: string; apercu: string; telechargements: string[]; fond: string; note?: string }
 
 export type Manifeste = {
   versionFormat: number
@@ -69,9 +71,13 @@ export function valider(m: Manifeste, existe: (chemin: string) => boolean): stri
     verifierIdsUniques(section, m[section])
   }
 
+  for (const v of m.volets) {
+    if (!hex.test(v.couleur)) erreurs.push(`volet "${v.id}" : couleur "${v.couleur}" n'est pas un code #rrggbb`)
+  }
   for (const c of m.couleurs) {
     verifierCommun('couleur', c)
     if (!hex.test(c.hex)) erreurs.push(`couleur "${c.id}" : "${c.hex}" n'est pas un code #rrggbb`)
+    if (!c.groupe) erreurs.push(`couleur "${c.id}" : "groupe" manquant`)
   }
   for (const p of m.polices) {
     verifierCommun('police', p)
@@ -83,7 +89,9 @@ export function valider(m: Manifeste, existe: (chemin: string) => boolean): stri
   }
   for (const l of m.logos) {
     verifierCommun('logo', l)
-    if (!existe(cheminLogo(l.fichier))) erreurs.push(`logo "${l.id}" : fichier ${l.fichier} introuvable`)
+    for (const f of [l.apercu, ...(l.telechargements ?? [])]) {
+      if (!existe(cheminLogo(f))) erreurs.push(`logo "${l.id}" : fichier ${f} introuvable`)
+    }
     if (!hex.test(l.fond)) erreurs.push(`logo "${l.id}" : fond "${l.fond}" n'est pas un code #rrggbb`)
   }
   return erreurs

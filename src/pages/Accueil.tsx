@@ -1,17 +1,23 @@
 import { t } from '../i18n'
+import type { Manifeste } from '../bibliotheque'
 
-export function Accueil() {
+export function Accueil({ manifeste }: { manifeste: Manifeste }) {
   return (
     <main>
       <h1>{t('accueil.titre')}</h1>
       <p>{t('accueil.intro')}</p>
-      <p className="note">{t('accueil.enConstruction')}</p>
-      <ul className="liens-charte">
-        <li><a href="#/couleurs">{t('nav.couleurs')}</a></li>
-        <li><a href="#/polices">{t('nav.polices')}</a></li>
-        <li><a href="#/logos">{t('nav.logos')}</a></li>
+      <ul className="choix-volet">
+        {manifeste.volets.map((v) => (
+          <li key={v.id}>
+            <a href={`#/${v.id}`} className="carte-volet" style={{ borderColor: v.couleur }}>
+              <span className="pastille" style={{ background: v.couleur }} aria-hidden="true" />
+              <strong>{v.nom}</strong>
+              <span className="note">{v.description}</span>
+            </a>
+          </li>
+        ))}
       </ul>
-      <p className="note"><a href="#/test-export">{t('accueil.testExport')}</a></p>
+      <p className="note">{t('accueil.enConstruction')}</p>
     </main>
   )
 }

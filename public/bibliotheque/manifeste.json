@@ -1,94 +1,890 @@
 {
   "versionFormat": 1,
   "volets": [
-    { "id": "pause-ia", "nom": "Pause IA" },
-    { "id": "fresque", "nom": "Fresque des risques de l'IA" }
+    {
+      "id": "pause-ia",
+      "nom": "Pause IA",
+      "description": "Campagnes, manifestations, événements (pauseia.fr).",
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "fresque",
+      "nom": "Fresque des risques de l'IA",
+      "description": "Ateliers de la Fresque animés par les Groupes Locaux (fresquedelia.org).",
+      "couleur": "#e8811c"
+    }
   ],
   "couleurs": [
-    { "id": "pia-orange", "nom": "Orange Pause IA", "hex": "#ff9416", "volets": ["pause-ia"], "usage": "Aplats, filets, boutons. Jamais pour du texte sur blanc (contraste 2,2:1).", "statut": "officiel", "etiquettes": ["marque"] },
-    { "id": "pia-orange-fonce", "nom": "Orange foncé (texte)", "hex": "#a85400", "volets": ["pause-ia"], "usage": "Le seul orange lisible en texte sur fond clair (4,9:1). Pas en aplat.", "statut": "officiel", "etiquettes": ["marque", "texte"] },
-    { "id": "pia-orange-clair", "nom": "Orange très clair", "hex": "#fff5e8", "volets": ["pause-ia"], "usage": "Fond orangé très clair.", "statut": "officiel", "etiquettes": ["marque", "fond"] },
-    { "id": "pia-bleu-sombre", "nom": "Bleu sombre", "hex": "#0e2433", "volets": ["pause-ia"], "usage": "Couleur secondaire : fond des bandeaux. Texte blanc ou orange dessus.", "statut": "officiel", "etiquettes": ["marque", "fond"] },
-    { "id": "pia-bleu-sombre-2", "nom": "Bleu sombre 2", "hex": "#223848", "volets": ["pause-ia"], "usage": "Panneaux et séparateurs posés sur le bleu sombre.", "statut": "officiel", "etiquettes": ["fond"] },
-    { "id": "pia-encre", "nom": "Encre sur orange", "hex": "#1a1a1a", "volets": ["pause-ia"], "usage": "Texte et pictos posés sur un aplat orange (7,9:1).", "statut": "officiel", "etiquettes": ["texte"] },
-    { "id": "pia-texte-2", "nom": "Gris chaud (texte secondaire)", "hex": "#706b64", "volets": ["pause-ia"], "usage": "Texte secondaire, légendes.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
-    { "id": "pia-fond-doux", "nom": "Fond doux", "hex": "#f8f6f2", "volets": ["pause-ia"], "usage": "Fond de bande ou de liste.", "statut": "officiel", "etiquettes": ["fond", "neutre"] },
-    { "id": "blanc", "nom": "Blanc", "hex": "#ffffff", "volets": ["pause-ia", "fresque"], "usage": "Fond de page, texte sur fond sombre.", "statut": "officiel", "etiquettes": ["neutre"] },
-    { "id": "noir", "nom": "Noir", "hex": "#000000", "volets": ["pause-ia"], "usage": "Texte courant sur fond blanc.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
-
-    { "id": "fr-orange", "nom": "Orange Fresque", "hex": "#e8811c", "volets": ["fresque"], "usage": "Accent : aplats, boutons.", "statut": "officiel", "etiquettes": ["marque"] },
-    { "id": "fr-orange-fort", "nom": "Orange fort", "hex": "#c4610a", "volets": ["fresque"], "usage": "Variante appuyée de l'accent.", "statut": "officiel", "etiquettes": ["marque"] },
-    { "id": "fr-orange-texte", "nom": "Orange texte", "hex": "#b0560a", "volets": ["fresque"], "usage": "Orange assombri pour texte et liens sur fond clair.", "statut": "officiel", "etiquettes": ["marque", "texte"] },
-    { "id": "fr-orange-doux", "nom": "Orange doux", "hex": "#fbf1e4", "volets": ["fresque"], "usage": "Fond d'étiquette ou d'encadré.", "statut": "officiel", "etiquettes": ["fond"] },
-    { "id": "fr-encre", "nom": "Encre", "hex": "#1b1a17", "volets": ["fresque"], "usage": "Texte courant, et texte posé sur un aplat orange.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
-    { "id": "fr-gris", "nom": "Gris", "hex": "#6b665e", "volets": ["fresque"], "usage": "Texte secondaire.", "statut": "officiel", "etiquettes": ["texte", "neutre"] },
-    { "id": "fr-fond-doux", "nom": "Fond doux", "hex": "#faf8f4", "volets": ["fresque"], "usage": "Fond de section clair.", "statut": "officiel", "etiquettes": ["fond", "neutre"] },
-    { "id": "fr-fond-sombre", "nom": "Fond sombre", "hex": "#17150f", "volets": ["fresque"], "usage": "Fond de page en thème sombre.", "statut": "officiel", "etiquettes": ["fond"] },
-    { "id": "fr-fond-sombre-2", "nom": "Fond sombre 2", "hex": "#201d16", "volets": ["fresque"], "usage": "Surfaces et cartes sur le fond sombre.", "statut": "officiel", "etiquettes": ["fond"] },
-
-    { "id": "fr-lot1", "nom": "Lot 1", "hex": "#f7931d", "volets": ["fresque"], "usage": "Cartes du lot 1 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot1-lisere", "nom": "Lot 1, liseré", "hex": "#a3591c", "volets": ["fresque"], "usage": "Cartes du lot 1 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot2", "nom": "Lot 2", "hex": "#2f6fa8", "volets": ["fresque"], "usage": "Cartes du lot 2 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot2-lisere", "nom": "Lot 2, liseré", "hex": "#173b5c", "volets": ["fresque"], "usage": "Cartes du lot 2 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot3", "nom": "Lot 3", "hex": "#7b4b94", "volets": ["fresque"], "usage": "Cartes du lot 3 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot3-lisere", "nom": "Lot 3, liseré", "hex": "#43264f", "volets": ["fresque"], "usage": "Cartes du lot 3 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot4", "nom": "Lot 4", "hex": "#b8312a", "volets": ["fresque"], "usage": "Cartes du lot 4 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot4-lisere", "nom": "Lot 4, liseré", "hex": "#6e1712", "volets": ["fresque"], "usage": "Cartes du lot 4 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot5", "nom": "Lot 5", "hex": "#647334", "volets": ["fresque"], "usage": "Cartes du lot 5 : couleur principale.", "statut": "officiel", "etiquettes": ["cartes"] },
-    { "id": "fr-lot5-lisere", "nom": "Lot 5, liseré", "hex": "#a99300", "volets": ["fresque"], "usage": "Cartes du lot 5 : liseré.", "statut": "officiel", "etiquettes": ["cartes"] }
+    {
+      "id": "pia-orange",
+      "nom": "Orange Pause IA",
+      "hex": "#ff9416",
+      "groupe": "Marque",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Aplats, filets, boutons, puces, bordures. Jamais pour du texte sur blanc (contraste 2,2:1).",
+      "statut": "officiel",
+      "etiquettes": [
+        "marque"
+      ]
+    },
+    {
+      "id": "pia-orange-fonce",
+      "nom": "Orange foncé (texte)",
+      "hex": "#a85400",
+      "groupe": "Marque",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Le seul orange lisible en texte sur fond clair (4,9:1). Pas en aplat.",
+      "statut": "officiel",
+      "etiquettes": [
+        "marque",
+        "texte"
+      ]
+    },
+    {
+      "id": "pia-orange-clair",
+      "nom": "Orange très clair",
+      "hex": "#fff5e8",
+      "groupe": "Marque",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Fond orangé très clair.",
+      "statut": "officiel",
+      "etiquettes": [
+        "marque",
+        "fond"
+      ]
+    },
+    {
+      "id": "pia-bleu-sombre",
+      "nom": "Bleu sombre",
+      "hex": "#0e2433",
+      "groupe": "Marque",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Couleur secondaire : fond des bandeaux. Texte blanc (15,9:1) ou orange (7,2:1) dessus.",
+      "statut": "officiel",
+      "etiquettes": [
+        "marque",
+        "fond"
+      ]
+    },
+    {
+      "id": "pia-bleu-sombre-2",
+      "nom": "Bleu sombre 2",
+      "hex": "#223848",
+      "groupe": "Marque",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Panneaux et séparateurs posés sur le bleu sombre.",
+      "statut": "officiel",
+      "etiquettes": [
+        "fond"
+      ]
+    },
+    {
+      "id": "pia-blanc",
+      "nom": "Blanc",
+      "hex": "#ffffff",
+      "groupe": "Neutres et surfaces",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Fond de page. Texte sur un fond sombre fixe.",
+      "statut": "officiel",
+      "etiquettes": [
+        "neutre",
+        "fond"
+      ]
+    },
+    {
+      "id": "pia-fond-doux",
+      "nom": "Fond doux",
+      "hex": "#f8f6f2",
+      "groupe": "Neutres et surfaces",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Fond de bande ou de liste, et des citations. Pas un fond de carte.",
+      "statut": "officiel",
+      "etiquettes": [
+        "neutre",
+        "fond"
+      ]
+    },
+    {
+      "id": "pia-bordure",
+      "nom": "Bordure",
+      "hex": "#e5e1dc",
+      "groupe": "Neutres et surfaces",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Bordures et filets.",
+      "statut": "officiel",
+      "etiquettes": [
+        "neutre"
+      ]
+    },
+    {
+      "id": "pia-noir",
+      "nom": "Noir",
+      "hex": "#000000",
+      "groupe": "Neutres et surfaces",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte courant.",
+      "statut": "officiel",
+      "etiquettes": [
+        "neutre",
+        "texte"
+      ]
+    },
+    {
+      "id": "pia-texte-2",
+      "nom": "Gris chaud",
+      "hex": "#706b64",
+      "groupe": "Neutres et surfaces",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte secondaire, chapô, légendes.",
+      "statut": "officiel",
+      "etiquettes": [
+        "neutre",
+        "texte"
+      ]
+    },
+    {
+      "id": "pia-encre",
+      "nom": "Encre sur orange",
+      "hex": "#1a1a1a",
+      "groupe": "Texte sur un aplat orange",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte et pictos posés sur un aplat orange (7,9:1). Le blanc n'y donne que 2,2:1.",
+      "statut": "officiel",
+      "etiquettes": [
+        "texte"
+      ]
+    },
+    {
+      "id": "pia-encre-2",
+      "nom": "Encre secondaire sur orange",
+      "hex": "#3a2600",
+      "groupe": "Texte sur un aplat orange",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte secondaire sur un aplat orange.",
+      "statut": "officiel",
+      "etiquettes": [
+        "texte"
+      ]
+    },
+    {
+      "id": "fr-blanc",
+      "nom": "Blanc",
+      "hex": "#ffffff",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --bg et --surface (fonds pleins : cartes, champs, panneau menu).",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-fond-doux",
+      "nom": "Fond doux",
+      "hex": "#faf8f4",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --bg-doux.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-ligne",
+      "nom": "Ligne",
+      "hex": "#ece9e2",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --ligne.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-encre",
+      "nom": "Encre",
+      "hex": "#1b1a17",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --ink, et --sur-accent : texte ou icône posé sur un aplat orange.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-encre-douce",
+      "nom": "Encre douce",
+      "hex": "#35322c",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --ink-doux : texte adouci (chapô, prose).",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-gris",
+      "nom": "Gris",
+      "hex": "#6b665e",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --gris.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-gris-clair",
+      "nom": "Gris clair",
+      "hex": "#9a948a",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --gris-clair.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-orange",
+      "nom": "Orange",
+      "hex": "#e8811c",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent et --accent-aplat, commenté « orange Pause IA ». En aplat, avec l'encre par-dessus (6,3:1).",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-orange-fort",
+      "nom": "Orange fort",
+      "hex": "#c4610a",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent-fort.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-orange-aplat-survol",
+      "nom": "Orange aplat, survol",
+      "hex": "#cf710d",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent-aplat-fort : survol d'un aplat, encre lisible (5:1).",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-orange-texte",
+      "nom": "Orange texte",
+      "hex": "#b0560a",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent-txt : orange assombri pour texte et liens sur fond clair (5:1).",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-orange-texte-survol",
+      "nom": "Orange texte, survol",
+      "hex": "#8a4200",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent-txt-fort : survol d'un lien, contraste renforcé.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-orange-doux",
+      "nom": "Orange doux",
+      "hex": "#fbf1e4",
+      "groupe": "Site, thème clair",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent-doux.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-sombre-fond",
+      "nom": "Fond sombre",
+      "hex": "#17150f",
+      "groupe": "Site, thème sombre",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --bg en thème sombre.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-sombre-fond-doux",
+      "nom": "Fond sombre doux",
+      "hex": "#201d16",
+      "groupe": "Site, thème sombre",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --bg-doux et --surface en thème sombre.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-sombre-encre",
+      "nom": "Encre claire",
+      "hex": "#f2efe8",
+      "groupe": "Site, thème sombre",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --ink en thème sombre.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-sombre-orange-texte",
+      "nom": "Orange texte, thème sombre",
+      "hex": "#f0a860",
+      "groupe": "Site, thème sombre",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Source : site.css de fresquedelia.org, --accent-txt en thème sombre.",
+      "statut": "officiel",
+      "etiquettes": []
+    },
+    {
+      "id": "fr-lot1",
+      "nom": "Lot 1",
+      "hex": "#f7931d",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 1 : couleur principale.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot1-lisere",
+      "nom": "Lot 1, liseré",
+      "hex": "#a3591c",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 1 : liseré.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot2",
+      "nom": "Lot 2",
+      "hex": "#2f6fa8",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 2 : couleur principale.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot2-lisere",
+      "nom": "Lot 2, liseré",
+      "hex": "#173b5c",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 2 : liseré.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot3",
+      "nom": "Lot 3",
+      "hex": "#7b4b94",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 3 : couleur principale.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot3-lisere",
+      "nom": "Lot 3, liseré",
+      "hex": "#43264f",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 3 : liseré.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot4",
+      "nom": "Lot 4",
+      "hex": "#b8312a",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 4 : couleur principale.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot4-lisere",
+      "nom": "Lot 4, liseré",
+      "hex": "#6e1712",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 4 : liseré.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot5",
+      "nom": "Lot 5",
+      "hex": "#647334",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 5 : couleur principale.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    },
+    {
+      "id": "fr-lot5-lisere",
+      "nom": "Lot 5, liseré",
+      "hex": "#a99300",
+      "groupe": "Cartes de la Fresque",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Cartes du lot 5 : liseré.",
+      "statut": "officiel",
+      "etiquettes": [
+        "cartes"
+      ]
+    }
   ],
   "polices": [
     {
-      "id": "libre-franklin", "famille": "Libre Franklin", "volets": ["pause-ia"], "usage": "Titres. Proche du poids du logo ; le 800 convient aux grands titres d'affiche.",
-      "licence": "LICENCE-libre-franklin.txt", "statut": "officiel", "etiquettes": ["titres"],
+      "id": "libre-franklin",
+      "famille": "Libre Franklin",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Titres. De la lignée Franklin Gothic, chasse étroite, proche du poids du logo (charte Pause IA).",
+      "licence": "LICENCE-libre-franklin.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "titres"
+      ],
       "fichiers": [
-        { "poids": 600, "style": "normal", "fichier": "libre-franklin-600-normal.woff2" },
-        { "poids": 700, "style": "normal", "fichier": "libre-franklin-700-normal.woff2" },
-        { "poids": 800, "style": "normal", "fichier": "libre-franklin-800-normal.woff2" }
+        {
+          "poids": 600,
+          "style": "normal",
+          "fichier": "libre-franklin-600-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "libre-franklin-700-normal.woff2"
+        },
+        {
+          "poids": 800,
+          "style": "normal",
+          "fichier": "libre-franklin-800-normal.woff2"
+        }
       ]
     },
     {
-      "id": "inter", "famille": "Inter", "volets": ["pause-ia"], "usage": "Texte courant.",
-      "licence": "LICENCE-inter.txt", "statut": "officiel", "etiquettes": ["texte"],
+      "id": "inter",
+      "famille": "Inter",
+      "volets": [
+        "pause-ia"
+      ],
+      "usage": "Texte courant, dessinée pour l'écran (charte Pause IA).",
+      "licence": "LICENCE-inter.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "texte"
+      ],
       "fichiers": [
-        { "poids": 400, "style": "normal", "fichier": "inter-400-normal.woff2" },
-        { "poids": 400, "style": "italic", "fichier": "inter-400-italic.woff2" },
-        { "poids": 500, "style": "normal", "fichier": "inter-500-normal.woff2" },
-        { "poids": 600, "style": "normal", "fichier": "inter-600-normal.woff2" },
-        { "poids": 700, "style": "normal", "fichier": "inter-700-normal.woff2" },
-        { "poids": 700, "style": "italic", "fichier": "inter-700-italic.woff2" }
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "inter-400-normal.woff2"
+        },
+        {
+          "poids": 400,
+          "style": "italic",
+          "fichier": "inter-400-italic.woff2"
+        },
+        {
+          "poids": 500,
+          "style": "normal",
+          "fichier": "inter-500-normal.woff2"
+        },
+        {
+          "poids": 600,
+          "style": "normal",
+          "fichier": "inter-600-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "inter-700-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "italic",
+          "fichier": "inter-700-italic.woff2"
+        }
       ]
     },
     {
-      "id": "saira-condensed", "famille": "Saira Condensed", "volets": ["fresque"], "usage": "Titres.",
-      "licence": "LICENCE-saira-condensed.txt", "statut": "officiel", "etiquettes": ["titres"],
-      "fichiers": [{ "poids": 700, "style": "normal", "fichier": "saira-condensed-700-normal.woff2" }]
-    },
-    {
-      "id": "montserrat", "famille": "Montserrat", "volets": ["fresque"], "usage": "Interface : boutons, étiquettes, sur-titres.",
-      "licence": "LICENCE-montserrat.txt", "statut": "officiel", "etiquettes": ["interface"],
+      "id": "saira-condensed",
+      "famille": "Saira Condensed",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Titres (--f-titre dans site.css de fresquedelia.org).",
+      "licence": "LICENCE-saira-condensed.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "titres"
+      ],
       "fichiers": [
-        { "poids": 400, "style": "normal", "fichier": "montserrat-400-normal.woff2" },
-        { "poids": 700, "style": "normal", "fichier": "montserrat-700-normal.woff2" },
-        { "poids": 900, "style": "normal", "fichier": "montserrat-900-normal.woff2" }
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "saira-condensed-700-normal.woff2"
+        }
       ]
     },
     {
-      "id": "roboto-slab", "famille": "Roboto Slab", "volets": ["fresque"], "usage": "Texte courant.",
-      "licence": "LICENCE-roboto-slab.txt", "statut": "officiel", "etiquettes": ["texte"],
-      "fichiers": [{ "poids": 300, "style": "normal", "fichier": "roboto-slab-300-normal.woff2" }]
+      "id": "montserrat",
+      "famille": "Montserrat",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Interface : boutons, navigation, sur-titres (--f-ui dans site.css de fresquedelia.org).",
+      "licence": "LICENCE-montserrat.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "interface"
+      ],
+      "fichiers": [
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "montserrat-400-normal.woff2"
+        },
+        {
+          "poids": 700,
+          "style": "normal",
+          "fichier": "montserrat-700-normal.woff2"
+        },
+        {
+          "poids": 900,
+          "style": "normal",
+          "fichier": "montserrat-900-normal.woff2"
+        }
+      ]
     },
     {
-      "id": "caveat", "famille": "Caveat", "volets": ["fresque"], "usage": "Écriture manuscrite, annotations.",
-      "licence": "LICENCE-caveat.txt", "statut": "officiel", "etiquettes": ["manuscrite"],
-      "fichiers": [{ "poids": 400, "style": "normal", "fichier": "caveat-400-normal.woff2" }]
+      "id": "roboto-slab",
+      "famille": "Roboto Slab",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Texte courant (--f-texte dans site.css de fresquedelia.org).",
+      "licence": "LICENCE-roboto-slab.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "texte"
+      ],
+      "fichiers": [
+        {
+          "poids": 300,
+          "style": "normal",
+          "fichier": "roboto-slab-300-normal.woff2"
+        }
+      ]
+    },
+    {
+      "id": "caveat",
+      "famille": "Caveat",
+      "volets": [
+        "fresque"
+      ],
+      "usage": "Listée parmi les polices du site de la Fresque, usage non précisé.",
+      "licence": "LICENCE-caveat.txt",
+      "statut": "officiel",
+      "etiquettes": [
+        "manuscrite"
+      ],
+      "fichiers": [
+        {
+          "poids": 400,
+          "style": "normal",
+          "fichier": "caveat-400-normal.woff2"
+        }
+      ]
     }
   ],
   "logos": [
-    { "id": "logo-fond-clair", "nom": "Logo, fond clair", "fichier": "logo-tshirt-blanc.svg", "fond": "#ffffff", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["logo"] },
-    { "id": "logo-fond-sombre", "nom": "Logo, fond sombre", "fichier": "logo-tshirt-noir.svg", "fond": "#1a1a1a", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["logo"] },
-    { "id": "logo-fond-orange", "nom": "Logo, fond orange", "fichier": "logo-tshirt-orange.svg", "fond": "#ff9416", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["logo"] },
-    { "id": "picto", "nom": "Pictogramme", "fichier": "picto-blanc-et-noir.svg", "fond": "#ffffff", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["picto"] },
-    { "id": "picto-fond-orange", "nom": "Pictogramme, fond orange", "fichier": "picto-tshirt-orange.svg", "fond": "#ff9416", "volets": ["pause-ia"], "statut": "officiel", "etiquettes": ["picto"] }
+    {
+      "id": "logo-fond-clair",
+      "nom": "Logo, fond clair",
+      "apercu": "logo-tshirt-blanc.svg",
+      "telechargements": [
+        "logo-tshirt-blanc.svg"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ]
+    },
+    {
+      "id": "logo-fond-sombre",
+      "nom": "Logo, fond sombre",
+      "apercu": "logo-tshirt-noir.svg",
+      "telechargements": [
+        "logo-tshirt-noir.svg"
+      ],
+      "fond": "#1a1a1a",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ]
+    },
+    {
+      "id": "logo-fond-orange",
+      "nom": "Logo, fond orange",
+      "apercu": "logo-tshirt-orange.svg",
+      "telechargements": [
+        "logo-tshirt-orange.svg"
+      ],
+      "fond": "#ff9416",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ]
+    },
+    {
+      "id": "logo-noir-et-blanc",
+      "nom": "Logo, noir et blanc",
+      "apercu": "logo-noir-et-blanc.png",
+      "telechargements": [
+        "logo-noir-et-blanc.png",
+        "logo-noir-et-blanc.pdf"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ],
+      "note": "Pour une impression sans couleur."
+    },
+    {
+      "id": "banniere",
+      "nom": "Bannière (petite taille)",
+      "apercu": "banniere-pause-ia.png",
+      "telechargements": [
+        "banniere-pause-ia.png"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "logo"
+      ],
+      "note": "256 x 66 px, pour les petits affichages. Sinon, préférer le logo fond clair."
+    },
+    {
+      "id": "picto",
+      "nom": "Pictogramme",
+      "apercu": "picto-blanc-et-noir.svg",
+      "telechargements": [
+        "picto-blanc-et-noir.svg"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "picto"
+      ]
+    },
+    {
+      "id": "picto-fond-orange",
+      "nom": "Pictogramme, fond orange",
+      "apercu": "picto-tshirt-orange.svg",
+      "telechargements": [
+        "picto-tshirt-orange.svg"
+      ],
+      "fond": "#ff9416",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "picto"
+      ]
+    },
+    {
+      "id": "picto-rond-barres-blanches",
+      "nom": "Pictogramme rond, barres blanches",
+      "apercu": "picto-rond-barres-blanches.svg",
+      "telechargements": [
+        "picto-rond-barres-blanches.svg",
+        "picto-rond-barres-blanches.png"
+      ],
+      "fond": "#1a1a1a",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "picto"
+      ],
+      "note": "Les barres restent blanches sur tous les fonds."
+    },
+    {
+      "id": "picto-rond",
+      "nom": "Pictogramme rond",
+      "apercu": "picto-rond-orange.png",
+      "telechargements": [
+        "picto-rond-orange.png"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "picto"
+      ]
+    },
+    {
+      "id": "picto-carre",
+      "nom": "Pictogramme carré",
+      "apercu": "picto-carre-orange.png",
+      "telechargements": [
+        "picto-carre-orange.png"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "picto"
+      ],
+      "note": "Par exemple pour une photo de profil."
+    },
+    {
+      "id": "source-illustrator",
+      "nom": "Fichier source Illustrator",
+      "apercu": "logo-tshirt-blanc.svg",
+      "telechargements": [
+        "logo-source-illustrator.ai"
+      ],
+      "fond": "#ffffff",
+      "volets": [
+        "pause-ia"
+      ],
+      "statut": "officiel",
+      "etiquettes": [
+        "source"
+      ],
+      "note": "Pour les graphistes (Adobe Illustrator). Aperçu indicatif : dans ce fichier, tout le texte « PAUSE IA » est en noir."
+    }
   ]
 }

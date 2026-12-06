@@ -1,55 +1,60 @@
 import { t } from '../i18n'
-import { cheminLogo, type Logo } from '../bibliotheque'
+import { cheminLogo, type Logo, type Manifeste } from '../bibliotheque'
 import { telecharger } from '../export'
-import { Filtres, filtrer } from '../filtres'
-import { useManifeste } from '../useManifeste'
-import { Chargement } from './Chargement'
 
 const LARGEUR_PNG = 2000
 
-// Convertit le SVG en PNG de 2000 px de large, fond transparent.
+// Convertit un SVG en PNG de 2000 px de large, fond transparent.
 async function telechargerPng(url: string, logo: Logo) {
   const image = new Image()
   image.src = url
   await image.decode()
-  const largeur = LARGEUR_PNG
-  const hauteur = Math.round((image.naturalHeight / image.naturalWidth) * largeur)
+  const hauteur = Math.round((image.naturalHeight / image.naturalWidth) * LARGEUR_PNG)
   const canevas = document.createElement('canvas')
-  canevas.width = largeur
+  canevas.width = LARGEUR_PNG
   canevas.height = hauteur
-  canevas.getContext('2d')!.drawImage(image, 0, 0, largeur, hauteur)
+  canevas.getContext('2d')!.drawImage(image, 0, 0, LARGEUR_PNG, hauteur)
   canevas.toBlob((blob) => blob && telecharger(blob, `${logo.id}.png`), 'image/png')
 }
 
-export function Logos() {
-  const { manifeste, erreur } = useManifeste()
-  if (!manifeste) return <Chargement erreur={erreur} />
+const extension = (fichier: string) => fichier.split('.').pop()!.toLowerCase()
 
+export function Logos({ manifeste, volet }: { manifeste: Manifeste; volet: string }) {
+  const logos = manifeste.logos.filter((l) => l.volets.includes(volet))
   const base = `${import.meta.env.BASE_URL}bibliotheque/`
+
+  if (!logos.length) return <p className="note">{t('logos.aucun')}</p>
+
   return (
-    <main>
-      <h1>{t('logos.titre')}</h1>
+    <>
       <p className="note">{t('logos.intro')}</p>
-      <Filtres volets={manifeste.volets} elements={manifeste.logos} />
       <ul className="grille">
-        {filtrer(manifeste.logos).map((l) => {
-          const url = base + cheminLogo(l.fichier)
-          return (
-            <li key={l.id} className="carte">
-              <div className="apercu-logo" style={{ background: l.fond }}>
-                <img src={url} alt={l.nom} />
-              </div>
-              <div className="carte-corps">
-                <h2>{l.nom}</h2>
-                <p className="actions">
-                  <a href={url} download={`${l.id}.svg`}>{t('logos.svg')}</a>
-                  <button type="button" onClick={() => telechargerPng(url, l)}>{t('logos.png')}</button>
-                </p>
-              </div>
-            </li>
-          )
-        })}
+        {logos.map((l) => (
+          <li key={l.id} className="carte">
+            <div className="apercu-logo" style={{ background: l.fond }}>
+              <img src={base + cheminLogo(l.apercu)} alt={l.nom} />
+            </div>
+            <div className="carte-corps">
+              <h3>{l.nom}</h3>
+              {l.note && <p className="note">{l.note}</p>}
+              <p className="actions">
+                {l.telechargements.map((f) => (
+                  <a key={f} href={base + cheminLogo(f)} download>
+                    {t('logos.telecharger', { format: extension(f).toUpperCase() })}
+                  </a>
+                ))}
+                {l.telechargements
+                  .filter((f) => extension(f) === 'svg')
+                  .map((f) => (
+                    <button key={`png-${f}`} type="button" onClick={() => telechargerPng(base + cheminLogo(f), l)}>
+                      {t('logos.pngGenere')}
+                    </button>
+                  ))}
+              </p>
+            </div>
+          </li>
+        ))}
       </ul>
-    </main>
+    </>
   )
 }

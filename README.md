@@ -8,7 +8,7 @@ Le cahier des charges est dans [docs/cahier-des-charges.md](docs/cahier-des-char
 
 ## État
 
-Phase 1 en cours. En place : le squelette du site, le déploiement automatique, les pages Couleurs, Polices et Logos (filtrables par volet et par étiquette), et une page de test technique (`#/test-export`) pour les polices et les exports.
+Phase 1 en cours. En place : le squelette du site, le déploiement automatique, une page par volet (Pause IA, Fresque des risques de l'IA) avec ses couleurs, ses polices et ses logos, et une page de test technique (`#/test-export`) pour les polices et les exports.
 
 ## Développer
 
@@ -28,7 +28,9 @@ Chaque envoi sur la branche `main` reconstruit et publie le site (GitHub Actions
 Les éléments de la charte sont dans `public/bibliotheque/`, décrits par `manifeste.json` :
 
 - `polices/` : fichiers WOFF2 et licences (toutes sous SIL Open Font License).
-- `logos/` : logos officiels Pause IA (SVG).
+- `logos/` : logos officiels Pause IA (SVG, PNG, PDF et source Illustrator).
+
+Les couleurs s'affichent par `groupe` (titre de section). Un logo a une image d'`apercu` et une liste de `telechargements`.
 
 Pour ajouter une couleur, une police ou un logo : déposer le fichier dans le bon dossier, puis ajouter une entrée dans `manifeste.json` en copiant une entrée existante. Chaque entrée porte un `id` unique, un ou plusieurs `volets` (`pause-ia`, `fresque`), un `statut` (`prive`, `propose` ou `officiel`) et des `etiquettes`.
 
