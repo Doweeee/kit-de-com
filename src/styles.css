@@ -33,12 +33,9 @@ button:disabled { opacity: 0.5; cursor: wait; }
 .codes, .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 0.5rem; }
 .codes button { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; padding: 0.25rem 0.5rem; min-width: 5.5rem; }
 .carte .note { margin: 0; font-size: 0.9rem; }
-.apercu-logo { height: 9rem; display: grid; place-items: center; padding: 1rem; border-bottom: 1px solid #e5e1dc; }
-.apercu-logo img { max-width: 100%; max-height: 100%; }
 .police { border-top: 1px solid #e5e1dc; padding: 1rem 0; }
 .police h2 { margin: 0 0 0.25rem; }
 .specimen { font-size: 1.6rem; margin: 0.4rem 0; overflow-wrap: anywhere; }
-.note-graisse { display: inline-block; width: 6.5rem; font: 0.8rem system-ui, sans-serif; color: var(--gris); }
 .liens-charte { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0; list-style: none; font-size: 1.2rem; }
 nav a[aria-current='page'] { font-weight: 700; color: var(--encre); text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
 .choix-volet { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
@@ -50,4 +47,29 @@ nav a[aria-current='page'] { font-weight: 700; color: var(--encre); text-decorat
 .onglets a { padding: 0.6rem 1rem; color: var(--encre); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .onglets a[aria-current='page'] { border-bottom-color: var(--orange); font-weight: 700; }
 .carte h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
-section > h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+.groupe { border-bottom: 1px solid #e5e1dc; }
+.groupe summary { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; cursor: pointer; list-style: none; }
+.groupe summary::-webkit-details-marker { display: none; }
+.groupe summary::before { content: '▸'; color: var(--gris); transition: transform 0.15s; }
+.groupe[open] summary::before { transform: rotate(90deg); }
+.groupe summary h2 { font-size: 1.2rem; margin: 0; }
+.nuancier { display: flex; flex: 1; }
+.nuancier span { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); margin-left: -0.3rem; }
+.copier-tout { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+.apercu-logo { position: relative; height: 9rem; display: flex; align-items: center; justify-content: center; padding: 1rem; border-bottom: 1px solid #e5e1dc; box-sizing: border-box; overflow: hidden; }
+.apercu-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.telechargements { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0.4rem; padding: 0.75rem; background: rgba(26, 26, 26, 0.85); }
+.telechargements p { width: 100%; margin: 0 0 0.25rem; color: #fff; font-size: 0.85rem; text-align: center; }
+.telechargements a, .telechargements button { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 6px; border: 0; background: #fff; color: #1a1a1a; text-decoration: none; font-weight: 600; cursor: pointer; }
+.telechargements a:hover, .telechargements button:hover { background: var(--orange); }
+@media (hover: hover) {
+  .telechargements { opacity: 0; transition: opacity 0.15s; }
+  .apercu-logo:hover .telechargements, .apercu-logo:focus-within .telechargements { opacity: 1; }
+}
+@media (hover: none) {
+  .apercu-logo { height: auto; flex-direction: column; gap: 0.75rem; }
+  .apercu-logo img { max-height: 7rem; }
+  .telechargements { position: static; background: none; padding: 0; }
+  .telechargements p { color: var(--gris); }
+  .telechargements a, .telechargements button { border: 1px solid var(--encre); }
+}

@@ -19,6 +19,8 @@ async function telechargerPng(url: string, logo: Logo) {
 
 const extension = (fichier: string) => fichier.split('.').pop()!.toLowerCase()
 
+// Carte : image et titre. Les boutons de téléchargement apparaissent sur
+// l'image au survol ou au clavier (toujours visibles sur écran tactile).
 export function Logos({ manifeste, volet }: { manifeste: Manifeste; volet: string }) {
   const logos = manifeste.logos.filter((l) => l.volets.includes(volet))
   const base = `${import.meta.env.BASE_URL}bibliotheque/`
@@ -33,24 +35,24 @@ export function Logos({ manifeste, volet }: { manifeste: Manifeste; volet: strin
           <li key={l.id} className="carte">
             <div className="apercu-logo" style={{ background: l.fond }}>
               <img src={base + cheminLogo(l.apercu)} alt={l.nom} />
-            </div>
-            <div className="carte-corps">
-              <h3>{l.nom}</h3>
-              {l.note && <p className="note">{l.note}</p>}
-              <p className="actions">
+              <div className="telechargements">
+                {l.note && <p>{l.note}</p>}
                 {l.telechargements.map((f) => (
-                  <a key={f} href={base + cheminLogo(f)} download>
-                    {t('logos.telecharger', { format: extension(f).toUpperCase() })}
+                  <a key={f} href={base + cheminLogo(f)} download aria-label={`${l.nom} : ${extension(f).toUpperCase()}`}>
+                    {extension(f).toUpperCase()}
                   </a>
                 ))}
                 {l.telechargements
                   .filter((f) => extension(f) === 'svg')
                   .map((f) => (
-                    <button key={`png-${f}`} type="button" onClick={() => telechargerPng(base + cheminLogo(f), l)}>
+                    <button key={`png-${f}`} type="button" onClick={() => telechargerPng(base + cheminLogo(f), l)} aria-label={`${l.nom} : ${t('logos.pngGenere')}`}>
                       {t('logos.pngGenere')}
                     </button>
                   ))}
-              </p>
+              </div>
+            </div>
+            <div className="carte-corps">
+              <h3>{l.nom}</h3>
             </div>
           </li>
         ))}

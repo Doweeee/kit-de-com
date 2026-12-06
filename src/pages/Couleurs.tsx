@@ -22,6 +22,8 @@ async function copierTexte(valeur: string) {
   }
 }
 
+// Chaque groupe de couleurs est une section dépliante ; la première est
+// ouverte. Le bouton du titre copie tous les codes du groupe d'un coup.
 export function Couleurs({ manifeste, volet }: { manifeste: Manifeste; volet: string }) {
   const [copie, setCopie] = useState('')
 
@@ -37,13 +39,33 @@ export function Couleurs({ manifeste, volet }: { manifeste: Manifeste; volet: st
   return (
     <>
       <p className="note">{t('couleurs.intro')}</p>
-      {groupes.map((groupe) => (
-        <section key={groupe}>
-          <h2>{groupe}</h2>
-          <ul className="grille">
-            {couleurs
-              .filter((c) => c.groupe === groupe)
-              .map((c) => {
+      {groupes.map((groupe, i) => {
+        const duGroupe = couleurs.filter((c) => c.groupe === groupe)
+        const tous = duGroupe.map((c) => c.hex).join(' ')
+        return (
+          <details key={groupe} className="groupe" open={i === 0}>
+            <summary>
+              <h2>{groupe}</h2>
+              <span className="nuancier" aria-hidden="true">
+                {duGroupe.map((c) => (
+                  <span key={c.id} style={{ background: c.hex }} />
+                ))}
+              </span>
+              <button
+                type="button"
+                className="copier-tout"
+                onClick={(e) => {
+                  e.preventDefault()
+                  copier(tous)
+                }}
+                aria-label={t('couleurs.copierGroupe', { groupe })}
+                title={t('couleurs.copierGroupe', { groupe })}
+              >
+                {copie === tous ? t('couleurs.copie') : <IconeCopier />}
+              </button>
+            </summary>
+            <ul className="grille">
+              {duGroupe.map((c) => {
                 const rvb = `rgb(${enRvb(c.hex)})`
                 return (
                   <li key={c.id} className="carte">
@@ -63,9 +85,19 @@ export function Couleurs({ manifeste, volet }: { manifeste: Manifeste; volet: st
                   </li>
                 )
               })}
-          </ul>
-        </section>
-      ))}
+            </ul>
+          </details>
+        )
+      })}
     </>
+  )
+}
+
+function IconeCopier() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+    </svg>
   )
 }
