@@ -7,7 +7,20 @@ import { chargerPolices } from '../polices'
 import { ajuster, chargerTemplate, dessinerTemplate, taillesExport } from '../rendu'
 import type { ElementTexte, Template } from '../template'
 
-type Zone = { objet: Textbox; element: ElementTexte }
+type Texte = { objet: Textbox; element: ElementTexte }
+// Une zone éditable et ses copies liées (`copieDe`), modifiées ensemble.
+type Zone = Texte & { copies: Texte[] }
+
+// Applique les propriétés à la zone et à ses copies. Fabric élargit un texte
+// quand un mot ne tient pas, sans le réduire ensuite : on repart de la largeur
+// du template, puis on recalcule les retours à la ligne et l'alignement.
+function appliquer(zone: Zone, proprietes: Partial<Textbox>) {
+  for (const { objet, element } of [zone, ...zone.copies]) {
+    objet.set({ ...proprietes, width: element.largeur })
+    objet.initDimensions()
+    objet.setCoords()
+  }
+}
 
 // Éditeur en mode contraint : seuls les textes marqués éditables se
 // modifient (texte, taille, couleur parmi celles du volet). Le reste du
@@ -43,10 +56,13 @@ export function Editeur({ manifeste, id }: { manifeste: Manifeste; id: string })
       if (annule) return
       const largeur = refScene.current!.clientWidth
       ajuster(c, template.format, largeur, Math.max(320, window.innerHeight * 0.75))
-      const liste: Zone[] = []
+      const textes: Texte[] = []
       elements.forEach((element, objet) => {
-        if (element.type === 'texte' && element.editable && objet instanceof Textbox) liste.push({ objet, element })
+        if (element.type === 'texte' && objet instanceof Textbox) textes.push({ objet, element })
       })
+      const liste: Zone[] = textes
+        .filter((x) => x.element.editable)
+        .map((x) => ({ ...x, copies: textes.filter((c) => c.element.copieDe === x.element.id) }))
       setZones(liste)
       const trouver = (o?: FabricObject) => liste.find((z) => z.objet === o) ?? null
       c.on('selection:created', (e) => setActive(trouver(e.selected?.[0])))
@@ -54,10 +70,8 @@ export function Editeur({ manifeste, id }: { manifeste: Manifeste; id: string })
       c.on('selection:cleared', () => setActive(null))
       c.on('text:changed', (e) => {
         const zone = trouver(e.target)
-        if (zone) {
-          zone.objet.set({ width: zone.element.largeur })
-          zone.objet.initDimensions()
-        }
+        if (zone) appliquer(zone, { text: zone.objet.text })
+        c.requestRenderAll()
         rafraichir()
       })
       setCanvas(c)
@@ -74,12 +88,7 @@ export function Editeur({ manifeste, id }: { manifeste: Manifeste; id: string })
 
   function modifier(proprietes: Partial<Textbox>) {
     if (!active || !canvas) return
-    // Fabric élargit la zone quand un mot ne tient pas, sans la réduire
-    // ensuite : on repart de la largeur du template, puis on recalcule les
-    // retours à la ligne et l'alignement.
-    active.objet.set({ ...proprietes, width: active.element.largeur })
-    active.objet.initDimensions()
-    active.objet.setCoords()
+    appliquer(active, proprietes)
     canvas.requestRenderAll()
     rafraichir()
   }

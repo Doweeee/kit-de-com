@@ -47,6 +47,9 @@ Contenu, voir `src/template.ts` :
 - `versionFormat` (1), `titre`, `volet`, `statut`, `etiquettes` ;
 - `format` : `largeur`, `hauteur` et `unite` (`mm` pour un support imprimé, `px` pour un visuel d'écran). Toutes les positions et tailles du modèle sont dans cette unité ;
 - `fond` et la liste des `elements`, dessinés dans l'ordre : `texte`, `rectangle` ou `image` (`source` : chemin dans la bibliothèque, ou image intégrée en `data:`). Un texte avec `"editable": true` se modifie dans l'éditeur ; tout le reste est verrouillé.
+- Options : `rotation` (degrés) sur tout élément ; pour un rectangle, `contour` (`couleur`, `epaisseur`, `tirets`) et `arrondi` ; pour un texte, `copieDe` (id d'un texte éditable dont il reprend chaque modification, utile pour plusieurs exemplaires sur une même page).
+
+Les images propres aux modèles (QR code, illustrations) sont dans `public/bibliotheque/images/`. Le QR code `qr-pauseia-campagnes.svg` mène à https://pauseia.fr/fr/campagnes.
 
 La construction refuse un modèle dont une couleur ou une police n'appartient pas à la charte de son volet, dont une image manque, ou dont la version de format est inconnue.
 

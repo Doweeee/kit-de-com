@@ -9,10 +9,13 @@ export const VERSION_FORMAT_TEMPLATE = 1
 // pour un support imprimé, pixels pour un visuel d'écran.
 export type Format = { largeur: number; hauteur: number; unite: 'mm' | 'px' }
 
-type Base = { id: string; x: number; y: number; largeur: number }
+// `rotation` : en degrés, sens horaire, autour du coin supérieur gauche.
+type Base = { id: string; x: number; y: number; largeur: number; rotation?: number }
 
 // Texte. S'il est `editable`, le visiteur peut changer le texte, la taille et
 // la couleur (parmi celles du volet). Sinon il est verrouillé.
+// `copieDe` : id d'un texte éditable dont celui-ci reprend chaque
+// modification (par exemple le second exemplaire d'un bandeau à découper).
 export type ElementTexte = Base & {
   type: 'texte'
   texte: string
@@ -23,8 +26,12 @@ export type ElementTexte = Base & {
   alignement: 'gauche' | 'centre' | 'droite'
   interligne?: number
   editable?: boolean
+  copieDe?: string
 }
-export type ElementRectangle = Base & { type: 'rectangle'; hauteur: number; couleur: string }
+// Rectangle plein (`couleur`), encadré (`contour`), ou les deux. `arrondi` :
+// rayon des coins ; un carré d'arrondi égal à la moitié de son côté est un rond.
+export type Contour = { couleur: string; epaisseur: number; tirets?: boolean }
+export type ElementRectangle = Base & { type: 'rectangle'; hauteur: number; couleur?: string; contour?: Contour; arrondi?: number }
 // Image : chemin dans la bibliothèque (logos/...) ou image intégrée (data:...).
 // La hauteur suit la largeur pour garder les proportions.
 export type ElementImage = Base & { type: 'image'; source: string }
@@ -89,8 +96,16 @@ export function validerTemplate(t: Template, m: Manifeste, existe: (chemin: stri
       if (!couleurs.has(String(e.couleur).toLowerCase())) erreurs.push(`${el} : couleur "${e.couleur}" hors de la charte du volet`)
       if (!['gauche', 'centre', 'droite'].includes(e.alignement)) erreurs.push(`${el} : alignement "${e.alignement}" inconnu`)
       if (!(e.taille > 0)) erreurs.push(`${el} : taille invalide`)
+      if (e.copieDe) {
+        const source = t.elements.find((s) => s.id === e.copieDe)
+        if (!source || source.type !== 'texte' || !source.editable) erreurs.push(`${el} : copieDe "${e.copieDe}" doit désigner un texte éditable`)
+        if (e.editable) erreurs.push(`${el} : une copie ne peut pas être elle-même éditable`)
+      }
     } else if (e.type === 'rectangle') {
-      if (!couleurs.has(String(e.couleur).toLowerCase())) erreurs.push(`${el} : couleur "${e.couleur}" hors de la charte du volet`)
+      if (e.couleur === undefined && !e.contour) erreurs.push(`${el} : il faut une couleur, un contour ou les deux`)
+      if (e.couleur !== undefined && !couleurs.has(e.couleur.toLowerCase())) erreurs.push(`${el} : couleur "${e.couleur}" hors de la charte du volet`)
+      if (e.contour && !couleurs.has(String(e.contour.couleur).toLowerCase())) erreurs.push(`${el} : couleur de contour "${e.contour.couleur}" hors de la charte du volet`)
+      if (e.contour && !(e.contour.epaisseur > 0)) erreurs.push(`${el} : épaisseur de contour invalide`)
       if (!(e.hauteur > 0)) erreurs.push(`${el} : hauteur invalide`)
     } else if (e.type === 'image') {
       if (!e.source.startsWith('data:image/') && !existe(e.source)) erreurs.push(`${el} : image ${e.source} introuvable`)

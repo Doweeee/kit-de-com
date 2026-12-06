@@ -1,0 +1,239 @@
+{
+  "versionFormat": 1,
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "fond": "#ffffff",
+  "id": "flyer-perte-de-controle-verso",
+  "titre": "Flyer perte de contrôle, verso",
+  "etiquettes": [
+    "flyer"
+  ],
+  "format": {
+    "largeur": 152,
+    "hauteur": 214,
+    "unite": "mm"
+  },
+  "elements": [
+    {
+      "id": "titre-fond",
+      "type": "rectangle",
+      "x": 11.8,
+      "y": 11,
+      "largeur": 128.7,
+      "hauteur": 13.8,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "titre",
+      "type": "texte",
+      "editable": true,
+      "texte": "CE QUE NOUS DEMANDONS",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 8.5,
+      "couleur": "#1a1a1a",
+      "alignement": "centre",
+      "x": 11.8,
+      "y": 13.1,
+      "largeur": 128.7
+    },
+    {
+      "id": "picto-1",
+      "type": "image",
+      "source": "logos/picto-blanc-et-noir.svg",
+      "x": 6.7,
+      "y": 38.2,
+      "largeur": 9.7
+    },
+    {
+      "id": "demande-1",
+      "type": "texte",
+      "editable": true,
+      "texte": "Des évaluations de sécurité obligatoires et indépendantes des modèles d’IA de pointe, avant et pendant leur déploiement.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 20.5,
+      "y": 35.8,
+      "largeur": 120
+    },
+    {
+      "id": "picto-2",
+      "type": "image",
+      "source": "logos/picto-blanc-et-noir.svg",
+      "x": 6.7,
+      "y": 59.4,
+      "largeur": 9.7
+    },
+    {
+      "id": "demande-2",
+      "type": "texte",
+      "editable": true,
+      "texte": "La déclaration obligatoire des incidents de sûreté et de sécurité liés à l’IA auprès des autorités de régulation et du public.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 20.5,
+      "y": 57.5,
+      "largeur": 120
+    },
+    {
+      "id": "picto-3",
+      "type": "image",
+      "source": "logos/picto-blanc-et-noir.svg",
+      "x": 6.7,
+      "y": 80.8,
+      "largeur": 9.7
+    },
+    {
+      "id": "demande-3",
+      "type": "texte",
+      "editable": true,
+      "texte": "Une coordination internationale sur la gouvernance des IA de pointe.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 20.5,
+      "y": 80.8,
+      "largeur": 120
+    },
+    {
+      "id": "picto-4",
+      "type": "image",
+      "source": "logos/picto-blanc-et-noir.svg",
+      "x": 6.7,
+      "y": 100.9,
+      "largeur": 9.7
+    },
+    {
+      "id": "demande-4",
+      "type": "texte",
+      "editable": true,
+      "texte": "Une pause dans le développement de modèles d’IA plus puissants, jusqu’à ce que leur contrôle puisse être démontré, et non simplement promis.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 20.5,
+      "y": 99,
+      "largeur": 120
+    },
+    {
+      "id": "cadre",
+      "type": "rectangle",
+      "x": 6.7,
+      "y": 125,
+      "largeur": 88.8,
+      "hauteur": 42.8,
+      "contour": {
+        "couleur": "#ff9416",
+        "epaisseur": 1.4
+      },
+      "arrondi": 3
+    },
+    {
+      "id": "accroche",
+      "type": "texte",
+      "editable": true,
+      "texte": "Les progrès en IA accélèrent\nchaque semaine.\nInformez-vous. Agissez.",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 5.8,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 8,
+      "y": 129,
+      "largeur": 86,
+      "interligne": 1.25
+    },
+    {
+      "id": "maintenant",
+      "type": "texte",
+      "editable": true,
+      "texte": "Maintenant.",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 5.8,
+      "couleur": "#a85400",
+      "alignement": "centre",
+      "x": 8,
+      "y": 154.5,
+      "largeur": 86
+    },
+    {
+      "id": "scannez",
+      "type": "texte",
+      "editable": true,
+      "texte": "Scannez pour agir.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.2,
+      "couleur": "#1a1a1a",
+      "alignement": "centre",
+      "x": 100,
+      "y": 125,
+      "largeur": 40
+    },
+    {
+      "id": "qr",
+      "type": "image",
+      "source": "images/qr-pauseia-campagnes.svg",
+      "x": 103.8,
+      "y": 133.5,
+      "largeur": 32.3
+    },
+    {
+      "id": "barre",
+      "type": "rectangle",
+      "x": 18.2,
+      "y": 176.5,
+      "largeur": 115.5,
+      "hauteur": 2.3,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "rejoindre",
+      "type": "texte",
+      "editable": true,
+      "texte": "Informez-vous et rejoignez-nous : pauseia.fr",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 6.3,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 8.5,
+      "y": 183,
+      "largeur": 135
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 47.6,
+      "y": 194.5,
+      "largeur": 56.7
+    },
+    {
+      "id": "mention",
+      "type": "texte",
+      "editable": true,
+      "texte": "Ne pas jeter sur la voie publique",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 3.3,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 5.3,
+      "y": 146,
+      "largeur": 62,
+      "rotation": 90
+    }
+  ]
+}

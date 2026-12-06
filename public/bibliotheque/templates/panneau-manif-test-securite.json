@@ -1,0 +1,79 @@
+{
+  "versionFormat": 1,
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "fond": "#ffffff",
+  "id": "panneau-manif-test-securite",
+  "titre": "Panneau manif : test de sécurité échoué",
+  "etiquettes": [
+    "manifestation",
+    "affiche"
+  ],
+  "format": {
+    "largeur": 400,
+    "hauteur": 600,
+    "unite": "mm"
+  },
+  "elements": [
+    {
+      "id": "rond",
+      "type": "rectangle",
+      "x": 106,
+      "y": 43,
+      "largeur": 188,
+      "hauteur": 188,
+      "couleur": "#ff9416",
+      "arrondi": 94
+    },
+    {
+      "id": "point-exclamation-barre",
+      "type": "rectangle",
+      "x": 181,
+      "y": 73,
+      "largeur": 39,
+      "hauteur": 88,
+      "couleur": "#ffffff"
+    },
+    {
+      "id": "point-exclamation-point",
+      "type": "rectangle",
+      "x": 182,
+      "y": 169,
+      "largeur": 37,
+      "hauteur": 33,
+      "couleur": "#ffffff"
+    },
+    {
+      "id": "titre",
+      "type": "texte",
+      "editable": true,
+      "texte": "TEST DE\nSÉCURITÉ\nÉCHOUÉ",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 67,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 24,
+      "y": 240,
+      "largeur": 352,
+      "interligne": 0.9
+    },
+    {
+      "id": "barre",
+      "type": "rectangle",
+      "x": 35,
+      "y": 462,
+      "largeur": 330,
+      "hauteur": 18,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 61,
+      "y": 503,
+      "largeur": 277
+    }
+  ]
+}

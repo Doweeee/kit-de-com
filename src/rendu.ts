@@ -26,7 +26,19 @@ async function creerObjet(e: Element): Promise<FabricObject> {
     })
   }
   if (e.type === 'rectangle') {
-    return new Rect({ left: e.x, top: e.y, width: e.largeur, height: e.hauteur, fill: e.couleur })
+    const c = e.contour
+    return new Rect({
+      left: e.x,
+      top: e.y,
+      width: e.largeur,
+      height: e.hauteur,
+      fill: e.couleur ?? 'transparent',
+      rx: e.arrondi ?? 0,
+      ry: e.arrondi ?? 0,
+      stroke: c?.couleur,
+      strokeWidth: c?.epaisseur ?? 0,
+      strokeDashArray: c?.tirets ? [c.epaisseur * 4, c.epaisseur * 3] : undefined,
+    })
   }
   const url = urlBibliotheque(e.source)
   let objet: FabricObject
@@ -52,6 +64,7 @@ export async function dessinerTemplate(canvas: StaticCanvas, t: Template, editio
   const objets = await Promise.all(t.elements.map(creerObjet))
   objets.forEach((objet, i) => {
     const e = t.elements[i]
+    if (e.rotation) objet.set({ angle: e.rotation })
     const editable = edition && e.type === 'texte' && e.editable === true
     objet.set(
       editable

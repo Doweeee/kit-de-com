@@ -1,0 +1,111 @@
+{
+  "versionFormat": 1,
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "fond": "#ffffff",
+  "id": "panneau-manif-entreprises-ia",
+  "titre": "Panneau manif : les entreprises d’IA jouent avec nos vies",
+  "etiquettes": [
+    "manifestation",
+    "affiche"
+  ],
+  "format": {
+    "largeur": 400,
+    "hauteur": 600,
+    "unite": "mm"
+  },
+  "elements": [
+    {
+      "id": "ligne-1",
+      "type": "texte",
+      "editable": true,
+      "texte": "Les",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 70,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 24,
+      "y": 45,
+      "largeur": 352,
+      "interligne": 0.85
+    },
+    {
+      "id": "ligne-2",
+      "type": "texte",
+      "editable": true,
+      "texte": "ENTREPRISES",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 47,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 24,
+      "y": 124,
+      "largeur": 352,
+      "interligne": 0.85
+    },
+    {
+      "id": "ligne-3",
+      "type": "texte",
+      "editable": true,
+      "texte": "D’IA",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 106,
+      "couleur": "#ff9416",
+      "alignement": "centre",
+      "x": 24,
+      "y": 182,
+      "largeur": 352,
+      "interligne": 0.85
+    },
+    {
+      "id": "ligne-4",
+      "type": "texte",
+      "editable": true,
+      "texte": "JOUENT AVEC",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 49,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 24,
+      "y": 294,
+      "largeur": 352,
+      "interligne": 0.85
+    },
+    {
+      "id": "ligne-5",
+      "type": "texte",
+      "editable": true,
+      "texte": "NOS VIES",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 72,
+      "couleur": "#ff9416",
+      "alignement": "centre",
+      "x": 24,
+      "y": 354,
+      "largeur": 352,
+      "interligne": 0.85
+    },
+    {
+      "id": "barre",
+      "type": "rectangle",
+      "x": 35,
+      "y": 440,
+      "largeur": 330,
+      "hauteur": 18,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 62,
+      "y": 490,
+      "largeur": 276
+    }
+  ]
+}

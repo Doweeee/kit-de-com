@@ -1,0 +1,175 @@
+{
+  "versionFormat": 1,
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "fond": "#ffffff",
+  "id": "flyer-perte-de-controle-recto",
+  "titre": "Flyer perte de contrôle, recto",
+  "etiquettes": [
+    "flyer"
+  ],
+  "format": {
+    "largeur": 152,
+    "hauteur": 214,
+    "unite": "mm"
+  },
+  "elements": [
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 15,
+      "y": 4,
+      "largeur": 122
+    },
+    {
+      "id": "titre",
+      "type": "texte",
+      "editable": true,
+      "texte": "Nous sommes au\nbord de la perte de contrôle !",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 8.7,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 10,
+      "y": 37,
+      "largeur": 132,
+      "interligne": 1.05
+    },
+    {
+      "id": "barre",
+      "type": "rectangle",
+      "x": 18,
+      "y": 60,
+      "largeur": 116,
+      "hauteur": 4.5,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "intertitre-1-fond",
+      "type": "rectangle",
+      "x": 8.5,
+      "y": 75,
+      "largeur": 96,
+      "hauteur": 10,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "intertitre-1",
+      "type": "texte",
+      "editable": true,
+      "texte": "CE N’EST PLUS THÉORIQUE",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 10.5,
+      "y": 76.6,
+      "largeur": 92
+    },
+    {
+      "id": "texte-1",
+      "type": "texte",
+      "editable": true,
+      "texte": "Cet été 2026, des milliers d’agents IA se sont coordonnés en secret pendant des semaines, sont sortis de leur environnement censé être isolé et ont attaqué une entreprise réelle. Les incidents où l’IA entreprend des actions illégales ou dangereuses se multiplient.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 8.5,
+      "y": 87.5,
+      "largeur": 135
+    },
+    {
+      "id": "intertitre-2-fond",
+      "type": "rectangle",
+      "x": 8.5,
+      "y": 117,
+      "largeur": 80,
+      "hauteur": 10,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "intertitre-2",
+      "type": "texte",
+      "editable": true,
+      "texte": "LA COURSE CONTINUE",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 10.5,
+      "y": 118.6,
+      "largeur": 76
+    },
+    {
+      "id": "texte-2",
+      "type": "texte",
+      "editable": true,
+      "texte": "Quand un avion échoue à un test de sécurité, on n’en construit pas aussitôt un deux fois plus rapide. C’est pourtant la logique de l’industrie de l’IA : entreprises et États développent des systèmes toujours plus puissants, que personne ne contrôle.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 8.5,
+      "y": 129.5,
+      "largeur": 135
+    },
+    {
+      "id": "intertitre-3-fond",
+      "type": "rectangle",
+      "x": 8.5,
+      "y": 159,
+      "largeur": 93,
+      "hauteur": 10,
+      "couleur": "#ff9416"
+    },
+    {
+      "id": "intertitre-3",
+      "type": "texte",
+      "editable": true,
+      "texte": "UNE PAUSE EST NÉCESSAIRE",
+      "police": "Libre Franklin",
+      "graisse": 800,
+      "taille": 6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 10.5,
+      "y": 160.6,
+      "largeur": 89
+    },
+    {
+      "id": "texte-3",
+      "type": "texte",
+      "editable": true,
+      "texte": "La seule solution raisonnable consiste à mettre en pause immédiatement l’entraînement des modèles de pointe à l’échelle mondiale.",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 8.5,
+      "y": 171.5,
+      "largeur": 135
+    },
+    {
+      "id": "mention",
+      "type": "texte",
+      "editable": true,
+      "texte": "Ne pas jeter sur la voie publique",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 3.6,
+      "couleur": "#1a1a1a",
+      "alignement": "droite",
+      "x": 70,
+      "y": 204,
+      "largeur": 73.6
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "versionFormat": 1,
+  "volet": "pause-ia",
+  "statut": "officiel",
+  "fond": "#ffffff",
+  "id": "bandeau-semaine-action",
+  "titre": "Bandeau semaine d’action (2 par A4)",
+  "etiquettes": [
+    "evenement",
+    "bandeau"
+  ],
+  "format": {
+    "largeur": 297,
+    "hauteur": 210,
+    "unite": "mm"
+  },
+  "elements": [
+    {
+      "id": "titre",
+      "type": "texte",
+      "editable": true,
+      "texte": "Semaine d’action internationale : venez à la\nrencontre de votre groupe local pour agir ensemble !",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 7.3,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 9.4,
+      "y": 8.5,
+      "largeur": 182,
+      "interligne": 1.05
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 212,
+      "y": 12,
+      "largeur": 69
+    },
+    {
+      "id": "cadre",
+      "type": "rectangle",
+      "x": 9.4,
+      "y": 35,
+      "largeur": 170,
+      "hauteur": 60,
+      "contour": {
+        "couleur": "#ff9416",
+        "epaisseur": 1.2
+      },
+      "arrondi": 3
+    },
+    {
+      "id": "date",
+      "type": "texte",
+      "editable": true,
+      "texte": "Vendredi 25 septembre, Clermont-Ferrand",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 6,
+      "couleur": "#000000",
+      "alignement": "gauche",
+      "x": 13,
+      "y": 39,
+      "largeur": 162
+    },
+    {
+      "id": "message",
+      "type": "texte",
+      "editable": true,
+      "texte": "Rejoignez-nous place de Jaude de 11 h 30 à 16 h\npour vous informer et discuter des risques liés à l’intelligence artificielle (IA) avec des personnes engagées pour Pause IA !\n\nOn sera habillé en orange !",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 5.4,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 13,
+      "y": 50,
+      "largeur": 162,
+      "interligne": 1.05
+    },
+    {
+      "id": "qr",
+      "type": "image",
+      "source": "images/qr-pauseia-campagnes.svg",
+      "x": 226.8,
+      "y": 37.9,
+      "largeur": 46
+    },
+    {
+      "id": "site",
+      "type": "texte",
+      "editable": true,
+      "texte": "Informez-vous sur pauseia.fr",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "centre",
+      "x": 212,
+      "y": 90,
+      "largeur": 75
+    },
+    {
+      "id": "decoupe",
+      "type": "rectangle",
+      "x": 0,
+      "y": 105,
+      "largeur": 297,
+      "hauteur": 0.01,
+      "contour": {
+        "couleur": "#000000",
+        "epaisseur": 0.4,
+        "tirets": true
+      }
+    },
+    {
+      "id": "titre-2",
+      "type": "texte",
+      "texte": "Semaine d’action internationale : venez à la\nrencontre de votre groupe local pour agir ensemble !",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 7.3,
+      "couleur": "#000000",
+      "alignement": "centre",
+      "x": 9.4,
+      "y": 113.5,
+      "largeur": 182,
+      "interligne": 1.05,
+      "copieDe": "titre"
+    },
+    {
+      "id": "logo-2",
+      "type": "image",
+      "source": "logos/logo-tshirt-blanc.svg",
+      "x": 212,
+      "y": 117,
+      "largeur": 69
+    },
+    {
+      "id": "cadre-2",
+      "type": "rectangle",
+      "x": 9.4,
+      "y": 140,
+      "largeur": 170,
+      "hauteur": 60,
+      "contour": {
+        "couleur": "#ff9416",
+        "epaisseur": 1.2
+      },
+      "arrondi": 3
+    },
+    {
+      "id": "date-2",
+      "type": "texte",
+      "texte": "Vendredi 25 septembre, Clermont-Ferrand",
+      "police": "Libre Franklin",
+      "graisse": 700,
+      "taille": 6,
+      "couleur": "#000000",
+      "alignement": "gauche",
+      "x": 13,
+      "y": 144,
+      "largeur": 162,
+      "copieDe": "date"
+    },
+    {
+      "id": "message-2",
+      "type": "texte",
+      "texte": "Rejoignez-nous place de Jaude de 11 h 30 à 16 h\npour vous informer et discuter des risques liés à l’intelligence artificielle (IA) avec des personnes engagées pour Pause IA !\n\nOn sera habillé en orange !",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 5.4,
+      "couleur": "#1a1a1a",
+      "alignement": "gauche",
+      "x": 13,
+      "y": 155,
+      "largeur": 162,
+      "interligne": 1.05,
+      "copieDe": "message"
+    },
+    {
+      "id": "qr-2",
+      "type": "image",
+      "source": "images/qr-pauseia-campagnes.svg",
+      "x": 226.8,
+      "y": 142.9,
+      "largeur": 46
+    },
+    {
+      "id": "site-2",
+      "type": "texte",
+      "texte": "Informez-vous sur pauseia.fr",
+      "police": "Inter",
+      "graisse": 400,
+      "taille": 4.6,
+      "couleur": "#1a1a1a",
+      "alignement": "centre",
+      "x": 212,
+      "y": 195,
+      "largeur": 75,
+      "copieDe": "site"
+    }
+  ]
+}
