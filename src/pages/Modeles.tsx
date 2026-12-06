@@ -22,7 +22,7 @@ async function vignette(id: string): Promise<string> {
 }
 
 const decrireFormat = (f: ResumeTemplate['format']) =>
-  f.unite === 'mm' ? `${f.largeur / 10} × ${f.hauteur / 10} cm` : `${f.largeur} × ${f.hauteur} px`
+  f.unite === 'mm' ? `${(f.largeur / 10).toLocaleString('fr-FR')} × ${(f.hauteur / 10).toLocaleString('fr-FR')} cm` : `${f.largeur} × ${f.hauteur} px`
 
 export function Modeles({ manifeste, volet }: { manifeste: Manifeste; volet: string }) {
   const modeles = liste.filter((m) => m.volet === volet && m.statut === 'officiel')
